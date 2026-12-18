@@ -43,4 +43,7 @@ def install(target):
 
 
 if __name__ == '__main__':
-    install(Path(__file__).resolve().parents[1] / 'dist' / 'py')
+    from lab.preview import publish
+    root = Path(__file__).resolve().parents[1]
+    install(root / 'dist' / 'py')
+    publish(root)

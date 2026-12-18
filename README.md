@@ -2,6 +2,8 @@
 
 [打开网页](https://qy-777.github.io/megumi-lab/) · [引擎仓库](https://github.com/qy-777/megumi) · [MEGUMI 项目家族](https://github.com/topics/megumi-simulation) · [下载渡轮世界](lab/dispatch.yaml)
 
+[手机试玩 · 夜市停电](https://qy-777.github.io/megumi-lab/preview/) · [直接改编](https://qy-777.github.io/megumi-lab/preview/create/?demo=night&mode=edit) · [Benchmark 条件对照](https://qy-777.github.io/megumi-lab/preview/#bench)
+
 ## 第一次玩，先试试四人寝
 
 [四人寝，五个群](https://qy-777.github.io/megumi-lab/#life/dorm/normal/4) · [听说你对我没意思](https://qy-777.github.io/megumi-lab/#life/date/normal/3) · [我们到底算什么](https://qy-777.github.io/megumi-lab/#life/last/normal/11) · [这一页，谁来讲？](https://qy-777.github.io/megumi-lab/#life/work/normal/10)

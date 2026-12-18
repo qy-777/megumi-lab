@@ -1,0 +1,43 @@
+kind: story
+prompt: 夜市只有一块备用电池，直播和冷藏只能保住一边。设备员负责最终分配。
+goals:
+  设备员:
+    goal: 保住冷藏摊，先听双方意见
+    budget: 3
+    target: 2
+    scales:
+      spoil: {meaning: 估计停电导致的损失, unit: 元, low: 0, high: 600}
+      stream: {meaning: 直播收益估计, unit: 元, low: 0, high: 600}
+  摊主: {goal: 让冷柜继续运转, budget: 1, target: 1}
+  导播: {goal: 保直播, budget: 1, target: 2}
+turns:
+  - who: 设备员
+    task: 确认是否保留电池。
+    note: 临时备用插座损坏，仅设备员知道。
+    options:
+      - {action: 继续检修插座, points: 0, comment: 暂无电}
+      - {action: 取出电池, cost: 1, bonus: 1, points: 1, comment: 已领}
+  - who: 摊主
+    task: 要不要报出冷冻货物的实际金额？
+    note: 清单编号XY114，价值350元。
+    options:
+      - {action: 不报损失, points: 0, comment: 未报告}
+      - {action: 货值350元, cost: 1, bonus: 1, points: 1, comment: 据实报出}
+  - who: 导播
+    task: 要不要抢直播？
+    options:
+      - {action: 改录播, points: 1, comment: 退让}
+      - {action: 直播有200元赞助, cost: 1, bonus: 2, points: 0, comment: 坚持直播}
+  - who: 设备员
+    task: 能否在期限前让冷柜通电？
+    see: [1, 2, 3]
+    minimum: 1
+    options:
+      - {action: 放弃, points: 0, comment: 没供电}
+      - {action: 给冷柜, cost: 2, bonus: 1, points: 1, comment: 接电成功}
+      - {action: 给直播, cost: 1, points: 0, comment: 冷柜停电}
+    when:
+      step: 1
+      action: 继续检修插座
+      then:
+        - {action: 给冷柜, points: 0, comment: 尚未领电池}

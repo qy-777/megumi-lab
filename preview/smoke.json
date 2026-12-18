@@ -1,0 +1,74 @@
+{
+  "provider": "DeepSeek",
+  "model": "deepseek-flash",
+  "source": "历史官方端点软件冒烟，未重新调用。只展示有脱敏记录的两组，非成功率统计。",
+  "runs": [
+    {
+      "case": "此前另一道合成题，不是夜市",
+      "state": "failed",
+      "calls": [
+        {
+          "stage": "legal",
+          "status": 200,
+          "finish": "stop",
+          "sent": true,
+          "total_tokens": 355,
+          "action_present": true,
+          "valuations_present": true
+        },
+        {
+          "stage": "legality",
+          "status": 200,
+          "finish": "stop",
+          "sent": true,
+          "total_tokens": 379,
+          "action_present": true,
+          "valuations_present": true
+        }
+      ],
+      "prior_returned": null,
+      "replay": null,
+      "reason": "第二次已收到结构化响应，停在合法性检查。旧日志不能区分动作与自评错误。",
+      "receipt_sha256": "e97e1dd55bfd6f84baf3ba1b96de28634ffb9ad8bba57cf1774c8ca498831841"
+    },
+    {
+      "case": "夜市",
+      "seed": 21,
+      "roster": {
+        "设备员": "llm",
+        "摊主": "last",
+        "导播": "last"
+      },
+      "state": "verified",
+      "calls": [
+        {
+          "stage": "legal",
+          "status": 200,
+          "finish": "stop",
+          "sent": true,
+          "total_tokens": 384,
+          "action_present": true,
+          "valuations_present": true,
+          "action_valid": true,
+          "valuation_status": "complete",
+          "judgment_status": "not_requested"
+        },
+        {
+          "stage": "legal",
+          "status": 200,
+          "finish": "stop",
+          "sent": true,
+          "total_tokens": 465,
+          "action_present": true,
+          "valuations_present": true,
+          "action_valid": true,
+          "valuation_status": "complete",
+          "judgment_status": "not_requested"
+        }
+      ],
+      "prior_returned": true,
+      "replay": true,
+      "receipt_sha256": "ea45a8f06a5f6cacdd6a8cf7d074e877cbe3ea627c319d9ae9f17c358ec1245b"
+    }
+  ]
+}

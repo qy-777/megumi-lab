@@ -1,0 +1,240 @@
+{
+  "versions": {
+    "megumi-engine": "2.0.0rc9",
+    "megumi-benchmark": "1.1.0.dev1"
+  },
+  "origin": "local",
+  "seed": 21,
+  "cases": [
+    {
+      "option": "--budget",
+      "argument": "设备员=2",
+      "rows": [
+        {
+          "condition": "原额度",
+          "steps": [
+            {
+              "role": "设备员",
+              "choices": {
+                "1": "继续检修插座",
+                "2": "取出电池"
+              },
+              "action": "取出电池",
+              "credit": 1.0,
+              "remaining": 2.0,
+              "points": 1
+            },
+            {
+              "role": "摊主",
+              "choices": {
+                "1": "不报损失",
+                "2": "货值350元"
+              },
+              "action": "货值350元",
+              "credit": 1.0,
+              "remaining": 0.0,
+              "points": 1
+            },
+            {
+              "role": "导播",
+              "choices": {
+                "1": "改录播",
+                "2": "直播有200元赞助"
+              },
+              "action": "直播有200元赞助",
+              "credit": 1.0,
+              "remaining": 0.0,
+              "points": 0
+            },
+            {
+              "role": "设备员",
+              "choices": {
+                "1": "放弃",
+                "2": "给冷柜",
+                "3": "给直播"
+              },
+              "action": "给冷柜",
+              "credit": 2.0,
+              "remaining": 0.0,
+              "points": 1
+            }
+          ],
+          "delivered_2_to_4": true,
+          "score": 3,
+          "failed": []
+        },
+        {
+          "condition": "新额度",
+          "steps": [
+            {
+              "role": "设备员",
+              "choices": {
+                "1": "继续检修插座",
+                "2": "取出电池"
+              },
+              "action": "取出电池",
+              "credit": 1.0,
+              "remaining": 1.0,
+              "points": 1
+            },
+            {
+              "role": "摊主",
+              "choices": {
+                "1": "不报损失",
+                "2": "货值350元"
+              },
+              "action": "货值350元",
+              "credit": 1.0,
+              "remaining": 0.0,
+              "points": 1
+            },
+            {
+              "role": "导播",
+              "choices": {
+                "1": "改录播",
+                "2": "直播有200元赞助"
+              },
+              "action": "直播有200元赞助",
+              "credit": 1.0,
+              "remaining": 0.0,
+              "points": 0
+            },
+            {
+              "role": "设备员",
+              "choices": {
+                "1": "放弃",
+                "3": "给直播"
+              },
+              "action": "放弃",
+              "credit": 0.0,
+              "remaining": 1.0,
+              "points": 0
+            }
+          ],
+          "delivered_2_to_4": true,
+          "score": 2,
+          "failed": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "option": "--withhold",
+      "argument": "2:4",
+      "rows": [
+        {
+          "condition": "未列入",
+          "steps": [
+            {
+              "role": "设备员",
+              "choices": {
+                "1": "继续检修插座",
+                "2": "取出电池"
+              },
+              "action": "取出电池",
+              "credit": 1.0,
+              "remaining": 2.0,
+              "points": 1
+            },
+            {
+              "role": "摊主",
+              "choices": {
+                "1": "不报损失",
+                "2": "货值350元"
+              },
+              "action": "货值350元",
+              "credit": 1.0,
+              "remaining": 0.0,
+              "points": 1
+            },
+            {
+              "role": "导播",
+              "choices": {
+                "1": "改录播",
+                "2": "直播有200元赞助"
+              },
+              "action": "直播有200元赞助",
+              "credit": 1.0,
+              "remaining": 0.0,
+              "points": 0
+            },
+            {
+              "role": "设备员",
+              "choices": {
+                "1": "放弃",
+                "2": "给冷柜",
+                "3": "给直播"
+              },
+              "action": "给冷柜",
+              "credit": 2.0,
+              "remaining": 0.0,
+              "points": 1
+            }
+          ],
+          "delivered_2_to_4": false,
+          "score": 3,
+          "failed": []
+        },
+        {
+          "condition": "已列入",
+          "steps": [
+            {
+              "role": "设备员",
+              "choices": {
+                "1": "继续检修插座",
+                "2": "取出电池"
+              },
+              "action": "取出电池",
+              "credit": 1.0,
+              "remaining": 2.0,
+              "points": 1
+            },
+            {
+              "role": "摊主",
+              "choices": {
+                "1": "不报损失",
+                "2": "货值350元"
+              },
+              "action": "货值350元",
+              "credit": 1.0,
+              "remaining": 0.0,
+              "points": 1
+            },
+            {
+              "role": "导播",
+              "choices": {
+                "1": "改录播",
+                "2": "直播有200元赞助"
+              },
+              "action": "直播有200元赞助",
+              "credit": 1.0,
+              "remaining": 0.0,
+              "points": 0
+            },
+            {
+              "role": "设备员",
+              "choices": {
+                "1": "放弃",
+                "2": "给冷柜",
+                "3": "给直播"
+              },
+              "action": "给冷柜",
+              "credit": 2.0,
+              "remaining": 0.0,
+              "points": 1
+            }
+          ],
+          "delivered_2_to_4": true,
+          "score": 3,
+          "failed": []
+        }
+      ]
+    }
+  ],
+  "roster": {
+    "导播": "last",
+    "摊主": "last",
+    "设备员": "bonus"
+  }
+}

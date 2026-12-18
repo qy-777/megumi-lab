@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6ee">
+<meta name="description" content="一块电池，直播车和冷柜都在等。自己决定怎么做，或改写这场停电的规则。">
+<title>夜市停电 · MEGUMI Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="preview.css">
+<script defer src="preview.js"></script>
+</head>
+<body>
+<header><a class="mark" href="../"><i>✳</i> MEGUMI <b>Lab</b></a><a href="../">全部故事 ↗</a></header>
+<nav aria-label="预览内容"><a href="#play" aria-current="page">试玩与创作</a><a href="#bench">Benchmark 验收</a></nav>
+<main>
+<section id="story">
+<article class="poster">
+<div class="scene">
+<div class="tag"><span>20:30</span>　夜市 · 跳闸后</div>
+<h1>夜市停电</h1>
+<img src="night.svg" alt="夜市摊位熄了灯，直播车和冷柜之间只剩一块备用电池">
+</div>
+<div class="copy">
+<div class="meta">你是小岚　·　5 人　·　9 步</div>
+<h2>最后一块电池，给谁？</h2>
+<p>今晚的片子还没交，直播车断了电。隔壁阿泽的冷柜也停了。仓库只剩一块电池，等他问清冷柜的温度，可能就来不及了。</p>
+<a class="cta" href="create/?demo=night&amp;mode=play">扮演小岚 <span>→</span></a>
+<a class="secondary" href="create/?demo=night&amp;mode=edit">改编这局</a>
+<small>首次试玩需加载运行文件，约 17 MB。无需登录。</small>
+</div>
+</article>
+<div class="detail">
+<h2>想搭自己的世界？</h2>
+<p>先试试改编。把电池从一块改成两块，再看两个人还会不会抢。也可以自己设定角色、目标和秘密。</p>
+<a href="create/">打开工坊，从空白开始 →</a>
+</div>
+</section>
+<section id="tests" hidden>
+<div class="detail" id="results">
+<div class="meta">BENCHMARK　 /　离线样例</div>
+<h1>换个条件，答案会变吗？</h1>
+<div id="controls"></div>
+<div id="outcome" aria-live="polite"></div>
+<small><a href="night.yaml" download>题目 YAML ↓</a>　<a href="rules.json">规则记录 ↗</a></small>
+</div>
+<div class="detail"><div class="meta">DEEPSEEK　 /　接口实测</div>
+<h2>模型估价能带到下一轮吗？</h2>
+<div class="numbers"><div><strong>2 / 2</strong>合法动作</div><div><strong>849</strong>总 Token</div><div><strong>通过</strong>重放校验</div></div>
+<p>最后一次测试中，两次调用分别用了 384 和 465 Token。模型提交了自己的估价，下一轮能读到上次估价。实际扣款仍按规则结算。</p>
+<details><summary>前两次为什么失败？</summary><p>最早只记录了 ValueError。另一次测试中，模型已返回结构化数据，但第二步未通过校验。旧日志不足以定位具体原因。修订动作提示和估价校验后，完整流程跑通了一次。样本太少，暂时无法估计可靠性。</p></details>
+<small><a href="smoke.json">查看两次有记录的测试 ↗</a></small>
+</div>
+</section>
+</main>
+<footer><span>MEGUMI · 预览版 2.0.0rc9</span><button id="share">复制本页链接</button></footer>
+</body></html>
