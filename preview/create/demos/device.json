@@ -1,0 +1,170 @@
+{
+  "type": "project",
+  "runtime": "2.0.0rc12",
+  "world": {
+    "format": "megumi-lab-creator/2",
+    "title": "山口中继站",
+    "intro": "网关在奇数步轮询。探头只能在下一步发送，电量与带宽分别扣除。接收缓存能否容纳整包，要等这一步结算才知道。",
+    "rounds": 6,
+    "travel": 1,
+    "resource": "电量",
+    "unit": "已存包",
+    "seat": 0,
+    "stock": [
+      {
+        "name": "带宽",
+        "id": 0,
+        "type": "supply",
+        "start": {
+          "r0": 2,
+          "r1": 3
+        },
+        "target": {}
+      }
+    ],
+    "places": [
+      {
+        "id": 0,
+        "name": "北坡"
+      }
+    ],
+    "people": [
+      {
+        "id": 0,
+        "name": "雨量探头",
+        "start": 0,
+        "team": "传感器",
+        "mission": -1,
+        "opening": "收到轮询后发送雨量数据。一次发送用 2 电量和 2 带宽，失败仍消耗。",
+        "energy": 3,
+        "goal": 1,
+        "mode": "wait",
+        "chance": 100,
+        "normal": "在线",
+        "other": "维护中",
+        "rules": [
+          {
+            "kind": "task",
+            "action": 1,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "weight": 1,
+            "priority": 9,
+            "value": 0,
+            "place": -1,
+            "checks": [
+              {
+                "kind": "energy",
+                "ref": -1,
+                "value": 2
+              },
+              {
+                "kind": "goods",
+                "ref": 0,
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "name": "中继网关",
+        "start": 0,
+        "team": "接收端",
+        "mission": -1,
+        "opening": "每两步可轮询一次。发出轮询无需对方口头确认。",
+        "energy": 4,
+        "goal": 0,
+        "mode": "task",
+        "chance": 50,
+        "normal": "缓存充足",
+        "other": "缓存已满"
+      }
+    ],
+    "actions": [
+      {
+        "name": "轮询",
+        "kind": "task",
+        "id": 0,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": false,
+        "requires": -1,
+        "owners": [
+          1
+        ],
+        "targets": [],
+        "place": 0,
+        "near": false,
+        "public": true,
+        "cost": 1,
+        "gain": 0,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "请求当前雨量数据。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "every": 2,
+        "spend": {
+          "s0": 1
+        }
+      },
+      {
+        "name": "发送雨量包",
+        "kind": "task",
+        "id": 1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": false,
+        "requires": -1,
+        "owners": [
+          0
+        ],
+        "targets": [],
+        "place": 0,
+        "near": false,
+        "public": true,
+        "cost": 2,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "发送一份雨量包。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "hiddenBy": 1,
+        "spend": {
+          "s0": 2
+        },
+        "checks": [
+          {
+            "kind": "here",
+            "ref": 1,
+            "value": 1
+          },
+          {
+            "kind": "since",
+            "ref": -1,
+            "value": 2
+          },
+          {
+            "kind": "inbox",
+            "ref": 0,
+            "sender": 1,
+            "value": 1
+          }
+        ]
+      }
+    ]
+  }
+}

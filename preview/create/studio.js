@@ -1,23 +1,23 @@
 import {openSample,playback} from './instant.js'
 let sample=null,sampleDoc=null
-function highlight(id){
- for(const item of document.querySelectorAll('.lab-nav [data-view]')){
-   if(item.dataset.view===id)item.setAttribute('aria-current','page')
-   else item.removeAttribute('aria-current')
- }
-}
+import {timetable,sizes} from './schedule.js'
+import {verifyDialog} from './proof.js'
+import {editChecks} from './checks.js'
+import {workshop} from './guide.js'
 import {estimates,report,externalDecision} from './estimates.js'
 import {stocks,goods,terms} from './stocks.js'
 import {behavior} from './behavior.js'
 import {assignments} from './assign.js'
-import {deadlineWarnings,blank,action,esc as e,get,parseDoc,person,picture,role,seed} from './model.js'
+import {configureBuild,cycleBudget,deadlineWarnings,blank,action,esc as e,get,parseDoc,person,picture,role,seed} from './model.js'
 import {editor,tabs} from './editor.js'
 import {renderGame} from './play.js'
 import {importCard} from './card.js'
 const $=id=>document.getElementById(id),app=$('app'),storage='megumi.creation.v1.'
 const build=await (await fetch('build.json',{cache:'no-cache'})).json()
 $('sdk').textContent='候选 '+build.version
-const trade=build.version==='2.0.0rc9'
+configureBuild(build.version)
+const pacts=cycleBudget||build.version==='2.0.0rc11'
+const trade=build.version==='2.0.0rc9'||pacts
 let doc,tab,mode='home',open=new Set(),game,scroll=0,id,dirty=false,serial=0,busy=false,asset,timeout
 const notify=(msg,delay=3800)=>{
  clearTimeout(timeout)
@@ -37,16 +37,22 @@ function library(){
  return entries.sort((a,b)=>b.date-a.date).map(x=>'<div class="panel spread"><div><b>'+e(x.title)+'</b><br><small>'+new Date(x.date).toLocaleString()+'</small></div><button data-load="'+e(x.id)+'">继续编辑 →</button></div>').join('')
 }
 function home(){
- highlight('create')
  if(new URLSearchParams(location.search).has('demo'))history.replaceState(null,'',location.pathname)
  mode='home'
- app.innerHTML=`<div class="lead"><h1>从一个选择，写出一个世界</h1><p>决定谁在场、谁能帮忙、他们要付出什么。按下试玩，看看事情会怎样发展。</p></div>
- <div class="grid"><button class="launch primary" data-do="new"><strong>＋ 从空白新建</strong><small>从两个可改名的角色和一个地点开始</small></button>
+ app.innerHTML=`<div class="lead"><h1>你来定规则，换个人试试</h1><p>从一次求助、一笔交易或一班调度开始。</p></div>
+ <button class="launch primary guided-start" data-do="guided"><strong>跟着做第一局　→</strong><small>安排谁先行动，选对象和份数，再换个视角看消息有没有送到。</small></button>
+ <div class="grid"><button class="launch" data-do="new"><strong>＋ 从空白新建</strong><small>从两个可改名的角色和一个地点开始</small></button>
  <button class="launch" data-do="sample"><strong>改编《开演前的最后一盏灯》 ↗</strong><small>借灯、回应、接上电源。看看一个请求怎样改变三个人的选择。</small></button></div>
+ ${pacts?'<div class="panel"><b>先试玩，或直接改一份</b><div id="featured"></div></div>':''}
  <div class="panel spread"><div><b>收到一个世界？</b><br><small>打开工程继续编辑，或载入试玩包直接游玩。</small></div><button data-do="open">打开文件</button></div>
  <div class="spread"><h2>本机作品库</h2>${doc?'<button data-do="resume">返回当前作品</button>':''}</div>
  ${library()||'<p>尚未保存作品。保存只写入这个浏览器，下载工程可长期保留。</p>'}`
  scrollTo(0,0)
+ const list=$('featured')
+ if(list)fetch('./demos/index.json').then(r=>r.json()).then(entries=>{
+  if(!list.isConnected)return
+  list.innerHTML=entries.filter(row=>/^[a-z0-9]+$/i.test(row.id)).map(row=>'<div class="spread"><span>'+e(row.title)+'</span><div class="row"><a href="?demo='+row.id+'&mode=play">试玩</a><a href="?demo='+row.id+'&mode=edit">改编</a></div></div>').join('')
+ }).catch(()=>{list.textContent='示例清单暂时无法下载'})
  if(location.search==='?open=1'){
    app.querySelector('[data-do=open]').focus()
    history.replaceState(null,'',location.pathname)
@@ -56,9 +62,8 @@ function start(d,key,section='world',editing=true){
  doc=d;tab=section;id=key||crypto.randomUUID();dirty=false;open=new Set();game=null;scroll=0;if(editing)edit()
 }
 function edit(){
- highlight('create')
  mode='edit'
- app.innerHTML=editor(doc,tab,open,!!game,trade)
+ app.innerHTML=editor(doc,tab,open,!!game,trade,pacts)
  scale()
 }
 function warnings(){
@@ -82,6 +87,11 @@ function scale(){
    })
  }
  actions.forEach((a,i)=>{
+   if(a.pledge){
+     const p=a.pledge,name=id=>people.find(x=>x.id===id)?.name||'未指定'
+     links.push('<div class="jobPreview"><button data-warn="actions.'+i+'.name">'+e(a.name)+'</button> '+e(name(p.to))+' 申请 → '+e(name(p.from))+' 决定 → 双方看实付与余额。最多 '+p.amount+' 份，授权后 '+p.term+' 步有效。</div>')
+     return
+   }
    const actionName=id=>actions.find(x=>x.id===id)?.name||'已失效'
    const sources=group(a,'owners').filter(p=>p.id!==a.offer?.seller)
    const direct=sources.map(p=>p.name).join('、')
@@ -91,10 +101,10 @@ function scale(){
    const advice=[]
    if(a.kind!=='deal'&&sources.length&&sources.every(p=>p.energy<a.cost||(doc.stock||[]).some(x=>(a.spend?.['s'+x.id]||0)>(x.start['r'+p.id]||0))))advice.push('发起人的初始资源都不够，请提高存量或调低成本。')
    if(a.kind==='ask'&&group(a,'targets').every(p=>p.energy<a.price))advice.push('无人付得起同意成本，请调整同意消耗。')
-   const flow=a.kind==='deal'?terms(doc,a)+' → '+direct+' 下一步可接受或谢绝。只有实际成交才换手。':
-    direct+' · '+cost.join('，')+(a.kind==='ask'?' → 下一步由 '+group(a,'targets').map(p=>p.name).join('、')+' 中被请求的人答复。同意方 '+doc.resource+' −'+a.price+'、'+doc.unit+' +'+a.reward+'。'+(a.follow?'再下一步发起人收尾才得':'同意即得'):' → 完成获得')+a.gain+' '+doc.unit
-   links.push('<div class="jobPreview"><button data-warn="actions.'+i+'.name">'+e(a.name)+' ↗</button> <small>'+(a.public?'全员可见':a.kind==='ask'?'仅双方':a.kind==='deal'?'承诺给受邀者，响应与收据仅双方':'仅本人')+'</small>'+
-     (requires.length?'<p>先等 '+e(requires.join(' 和 '))+'</p>':'')+'<div>'+e(flow)+'</div>'+
+   const flow=a.kind==='deal'?((a.sellerNeeds||[]).length?'报价前需 '+a.sellerNeeds.map(dep=>(people.find(x=>x.id===dep.person)?.name||'已删除')+'完成'+actionName(dep.action)).join('、')+'。':'')+terms(doc,a)+' → '+direct+' 下一步可接受或谢绝。只有实际成交才换手。':
+    direct+' · '+cost.join('，')+(a.kind==='ask'?' → 下一步由 '+group(a,'targets').map(p=>p.name).join('、')+' 中被请求的人答复。同意方 '+doc.resource+' −'+a.price+'、'+doc.unit+' +'+a.reward+'。'+(a.follow?'再下一步发起人收尾才得':'同意即得'):a.sizes?' → 每份成功获得':' → 完成获得')+a.gain+' '+doc.unit
+   links.push('<div class="jobPreview"><button data-warn="actions.'+i+'.name">'+e(a.name)+' ↗</button> <small>'+(a.public?'全员可见':a.kind==='ask'||a.directed?(a.trace?'第三人只见往来':'仅双方'):a.kind==='deal'?'承诺给受邀者，响应与收据仅双方':'仅本人')+'</small>'+
+     (requires.length?'<p>'+(a.kind==='deal'?'接受前需 ':'先等 ')+e(requires.join(' 和 '))+'</p>':'')+'<div>'+e(flow)+'</div>'+
      (next.length?'<small>后续可用于 '+e(next.map(x=>x.name).join('、'))+'</small>':'')+
      (advice.length?'<div class="warning">'+e(advice.join(' '))+'</div>':'')+'</div>')
    const issue=(f,msg)=>issues.push(['actions.'+i+'.'+f,a.name+' · '+msg])
@@ -156,10 +166,48 @@ function download(play){
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  notify('已生成本地文件。它包含作者设置的全部私人条件。')
 }
+let planMenu,picks=[]
+function basket(){
+ if(!$('basket'))return
+ const {next,exact}=planMenu(null,picks,game.frames[game.step].space)
+ const frame=game.frames[game.step]
+ const choice=id=>frame.choices.find(x=>x.id===id)
+ const selected=picks.map(choice)
+ // Quote only. SDK planMenu controls appendability and submission.
+ const axes=[['行动名额',doc.slots,x=>x.kind==='idle'?0:1],[doc.resource,frame.energy,x=>x.cost],
+   ...(doc.stock||[]).filter(x=>x.type==='supply').map(x=>[x.name,frame.inventory['s'+x.id],a=>a.fees?.['s'+x.id]||0])]
+ const totals=axes.map(([name,limit,fee])=>{
+   const used=selected.reduce((sum,x)=>sum+fee(x),0)
+   return {name,fee,used,left:limit-used}
+ })
+ $('planQuote').textContent=totals.map(x=>x.name+' 占用 '+x.used+' / 余 '+x.left).join('　')
+ const buttons=Array.from(app.querySelectorAll('[data-pick]'))
+ for(const el of buttons){
+   el.disabled=!next.has(el.dataset.pick)
+   const chosen=picks.includes(el.dataset.pick)
+   el.classList.toggle('selected',chosen)
+   el.setAttribute('aria-pressed',String(chosen))
+   el.querySelector('.whyPlan')?.remove()
+   if(el.disabled){
+    const msg=document.createElement('small')
+    msg.className='whyPlan'
+    const x=choice(el.dataset.pick)
+    const shortage=totals.filter(axis=>axis.fee(x)>axis.left).map(axis=>axis.name+'不足')
+    if(x.kind==='task'&&selected.some(a=>a.kind==='task'&&x.index===a.index&&(x.peer===a.peer||doc.actions[x.index].once)))shortage.push('这项已选数量')
+    msg.textContent=chosen?'已在计划中':shortage.join('、')||'不能与已选行动一起执行'
+    el.append(msg)
+   }
+ }
+ $('cart').textContent=picks.map(id=>buttons.find(x=>x.dataset.pick===id).querySelector('b').textContent).join(' ＋ ')||'选一项或多项，再一起执行。'
+ app.querySelector('[data-do=commit]').disabled=!exact
+ app.querySelector('[data-do=undo]').disabled=!picks.length
+ for(const k of ['wait','until']){
+   const el=app.querySelector('[data-do='+k+']')
+   if(el)el.disabled=!!picks.length
+ }
+}
 function playView(){
- highlight('play')
- mode='play'
- app.innerHTML=renderGame(doc,game)
+ mode='play';picks=[];app.innerHTML=renderGame(doc,game);basket();
  if(game.instant&&game.package){
    if(game.step===doc.rounds&&game.verified){
      const pivotal=game.path.findIndex((id,i)=>game.frames[i].choices.some(x=>x.id===id&&['take','pass','yes','no'].includes(x.kind)))
@@ -177,8 +225,7 @@ function playView(){
    info.innerHTML='<summary>快速试玩 · 两种开局，所有选择均可改</summary>每一步取自引擎预先算好的本席记录。填写估价、改编或自由抽取将加载完整引擎。<button data-do="reroll">自由抽取新局</button>'
    app.append(info)
  }
- scrollTo(0,0)
-}
+scrollTo(0,0)}
 // A host can resolve an exact, authorized SDK frame here instead of starting
 // the worker. The job contains local private inputs and must never be uploaded.
 let worker
@@ -293,11 +340,15 @@ async function compute(next,after='play',docToCheck=doc){
  }
  if(after==='assign')return result
  if(result.error)return fail(result.error,result.field)
+ if(result.frames.some(x=>x.space)&&!planMenu){
+   try{planMenu=(await import('../engine/action_menu.js')).planMenu}
+   catch{return fail('组合菜单下载失败，请重新加载。')}
+ }
  if(after==='play'&&mode==='edit')demoMode('play')
  if(loading)start(docToCheck,null,'world',false)
  if(after==='check'){
    const count=result.frames[0].choices.filter(a=>a.kind!=='idle').length
-   const extra=count?'有 '+count+' 个开场选项。':'只有等待可选。请检查发起人、资源和地点。'
+   const extra=result.frames[0].active===false?'首阶段无需本席行动，可快进至本席决策点。':count?'有 '+count+' 个开场选项。':'只有等待可选。请检查发起人、资源和地点。'
    $('issues').innerHTML='<div class="hint">'+(deadlineWarnings(doc).length?'有截止警告，规则仍可开局。':'规则已通过 SDK 开局检查，')+extra+' 走完一局可验证重放。</div>'
    $('issues').scrollIntoView({block:'center'});return
  }
@@ -315,13 +366,24 @@ const initFor=d=>({seat:'r'+d.seat,seed:seed(),path:[],eye:null,package:false})
 const init=(pkg=false)=>({...initFor(doc),package:pkg})
 function goTab(k){tab=k;edit();scrollTo(0,0)}
 async function submit(pick,values){
- const path=game.path.slice(0,game.step).concat(pick)
+ const path=game.path.slice(0,game.step).concat([pick])
  const reports=(game.reports||[]).slice(0,game.step)
  reports[game.step]=values
  await compute({...game,path,reports,step:path.length})
 }
+function author(source){
+ workshop(doc,source,next=>compute(initFor(next),'assign',next),next=>{
+   doc=next;touch();open.clear();goTab('world');notify('已通过开局检查。点「试玩」验证回应，再返回修改。')
+ },()=>verifyDialog(job=>withRecovery(job,false)))
+}
 const commands={
- swapSample:()=>compute({...initFor(doc),seed:sample.seeds.find(x=>x!==game.seed),instant:true,package:true}),
+ guide:()=>author(false),source:()=>author(true),
+ undo:()=>{picks.pop();basket()},
+ commit:async()=>{
+   const {exact}=planMenu(null,picks,game.frames[game.step].space)
+   const values=report()
+   if(exact&&values)await submit(exact,values)
+ },
  copyPrompt:async()=>{
    const text=renderGame(doc,game,true)
    $('prompt').value=text;$('prompt').hidden=false
@@ -349,14 +411,16 @@ const commands={
    })
  },
  home,save,open:()=>$('open').click(),
+ guided:()=>{if(leave()){start(blank());author(false)}},
  new:()=>{if(leave())start(blank())},
  sample:async()=>{if(leave())start(parseDoc(await (await fetch('sample.json')).json()),null,'actions')},
  resume:()=>{if(game?.package)playView();else edit()},
- edit:()=>{demoMode('edit');if(game.package){game.package=false;notify('正在改编副本，不会改变原文件。')}edit();scrollTo(0,scroll)},
+ edit:()=>{demoMode('edit');if(game.package){game=null;notify('已复制作品设定。作者试玩将从新局开始，不继承玩家对局。')}edit();scrollTo(0,scroll)},
  test:()=>{scroll=scrollY;if(game){demoMode('play');playView()}else return compute(init())},
  check:()=>compute(init(),'check'),export:()=>download(false),package:()=>compute(init(),'package'),
  authorize:()=>compute({...game,authorized:true}),
  hideReports:()=>compute({...game,authorized:false}),
+ swapSample:()=>compute({...initFor(doc),seed:sample.seeds.find(x=>x!==game.seed),instant:true,package:true}),
  restart:()=>compute({...game,path:[],reports:[],authorized:false,eye:null,step:0}),reroll:()=>compute(init(game.package)),
  until:()=>compute({...game},'until'),
  wait:()=>compute({...game},'wait'),
@@ -375,7 +439,7 @@ function batch(){
  touch();edit()
 }
 function add(k,source){
- if(k==='deal'&&!goods(doc).length){
+ if(['deal','pledge'].includes(k)&&!goods(doc).length){
    notify('请先添加可转交物品，设置各自持有量。')
    return commands.stocks()
  }
@@ -383,11 +447,14 @@ function add(k,source){
  const cap={people:10,places:8,actions:16}[tab]
  if(idx>=cap)return notify('当前表单最多 '+cap+' 项。')
  const next=Math.max(-1,...list.map(p=>p.id??-1))+1
- const label=k==='people'?'角色':k==='places'?'地点':k==='task'?'独自行动':k==='deal'?'交接物品':'请求帮助'
+ const label=k==='people'?'角色':k==='places'?'地点':k==='task'?'独自行动':k==='pledge'?'分次授权':k==='deal'?'交接物品':'请求帮助'
  let j=idx+1
  while(list.some(p=>p.name===label+j))j++
  const name=label+j
  if(source)list.push({...structuredClone(source),id:next,name:source.name+' 副本'+next})
+ else if(k==='pledge'){
+   list.push({...action(k,name),id:next,once:true,cost:0,gain:0,reward:0,price:0,say:'可以分次提供给我吗？',pledge:{to:doc.seat,from:doc.people.find(x=>x.id!==doc.seat).id,asset:goods(doc)[0].id,amount:3,wait:1,reply:2,term:4,priority:0,claim:false}})
+ }
  else if(k==='deal'){
    const q=goods(doc)
    list.push({...action(k,name),id:next,once:true,cost:0,price:0,gain:0,reward:0,say:'有需要的人可以向我领取。',
@@ -400,13 +467,14 @@ function add(k,source){
 }
 function remove(path){
  const [k,i]=path.split('.'),x=doc[k][i]
+ if(doc.actions.some(a=>k==='people'&&a.hiddenBy===x.id)||[...doc.actions,...doc.people.flatMap(p=>p.rules||[])].some(a=>a.checks?.some(c=>k==='people'?(c.kind==='here'&&c.ref===x.id)||c.sender===x.id:k==='places'?c.kind==='at'&&c.ref===x.id:['done','inbox'].includes(c.kind)&&c.ref===x.id)))return notify('请先移除此项关联的组合条件或结算条件。')
  if(doc.people.some(p=>p.rules?.some(r=>(k==='places'?[r.place]:k==='people'?[r.peer,r.source]:[r.event,r.action]).includes(x.id))))return notify('该项仍被角色条件行为引用，请先修改相应规则。')
  if(k==='places'&&doc.actions.some(a=>a.offer?.acceptPlace===x.id))return notify('请先修改交易的接受地点。')
  if(k==='places'&&doc.places.length===1)return notify('请保留一个地点。')
  if(k==='people'&&doc.people.length<=2)return notify('请保留两位角色。')
- if(k==='people'&&doc.actions.some(a=>a.offer?.seller===x.id||a.needs.some(dep=>dep.person===x.id)||['owners','targets'].some(key=>a[key].length===1&&a[key][0]===x.id)))return notify('请先解除该角色的协作前置或唯一参与范围。')
+ if(k==='people'&&doc.actions.some(a=>a.offer?.seller===x.id||[a.pledge?.from,a.pledge?.to].includes(x.id)||[...a.needs,...(a.sellerNeeds||[])].some(dep=>dep.person===x.id)||['owners','targets'].some(key=>a[key].length===1&&a[key][0]===x.id)))return notify('请先解除该角色的协作前置或唯一参与范围。')
  if(k==='actions'&&doc.people.some(p=>p.mission===x.id))return notify('请先更换角色的个人目标。')
- if(k==='actions'&&doc.actions.some(a=>a.requires===x.id||a.needs.some(dep=>dep.action===x.id)))return notify('它是其他行动的前置条件，请先解除依赖。')
+ if(k==='actions'&&doc.actions.some(a=>a.requires===x.id||[...a.needs,...(a.sellerNeeds||[])].some(dep=>dep.action===x.id)))return notify('它是其他行动的前置条件，请先解除依赖。')
  const msg=k==='places'?'以此为起点的角色将移到第一个地点，限定在这里的行动会变为不限地点。':
  k==='people'?'会从参与范围移除该角色。若移除后范围为空，行动将适用于所有人。':''
  if(!confirm('删除「'+x.name+'」？'+msg))return
@@ -417,6 +485,7 @@ function remove(path){
  }
  if(k==='people'){
    for(const a of doc.stock||[]){delete a.start['r'+x.id];delete a.target['r'+x.id]}
+   for(const phase of doc.cycle?.phases||[])phase.active=phase.active.filter(id=>id!==x.id)
    if(doc.seat===x.id)doc.seat=doc.people[0].id
    for(const a of doc.actions)for(const f of ['owners','targets'])a[f]=a[f].filter(id=>id!==x.id)
  }
@@ -428,6 +497,13 @@ app.addEventListener('toggle',({target})=>{
 },true)
 app.oninput=({target:t})=>{
  if(mode!=='edit')return
+ if(t.dataset.fee){
+   const {fee,row,item}=t.dataset,a=doc.actions[row]
+   const charges=fee==='move'?(doc.moveSpend??={}):fee==='offer'?(a.spend??={}):((a.fees??={})[fee]??={})
+   if(!t.value||t.value==='0')delete charges[item]
+   else charges[item]=Number(t.value)
+   touch();return
+ }
  if(t.dataset.spend!==undefined){
   const a=doc.actions[+t.dataset.spend]
   a.spend??={}
@@ -438,7 +514,7 @@ app.oninput=({target:t})=>{
  const path=t.dataset.field
  if(!path)return
  const parts=path.split('.'),k=parts.pop(),obj=parts.reduce((v,n)=>v[n],doc)
- obj[k]=t.type==='checkbox'?t.checked:typeof obj[k]==='number'||k==='acceptPlace'||t.type==='number'?(t.value===''?null:Number(t.value)):t.value
+ obj[k]=t.type==='checkbox'?t.checked:typeof obj[k]==='number'||(t.tagName==='SELECT'&&!['ownersTeam','targetsTeam','mode','kind','reception'].includes(k))||t.type==='number'?(t.value===''?null:Number(t.value)):t.value
  if(path.endsWith('.name')){
    const [group,index]=path.split('.'),id=doc[group][index].id
    const selector=group==='people'?'select[data-field="seat"]':group==='actions'?'select[data-field$=".requires"]':'select[data-field$=".start"],select[data-field$=".place"]'
@@ -455,6 +531,7 @@ app.onchange=({target:t})=>{
  }
  if(t.id==='eye')return compute({...game,eye:t.value===game.seat?null:t.value})
  if(t.dataset.need){
+   if(t.dataset.need.endsWith('.sellerNeeds'))doc.actions[t.dataset.need.split('.')[1]].sellerNeeds??=[]
    const list=get(doc,t.dataset.need),[person,action]=t.value.split(',').map(Number)
    if(t.checked)list.push({person,action})
    else list.splice(list.findIndex(r=>r.action===action&&r.person===person),1)
@@ -467,6 +544,13 @@ app.onchange=({target:t})=>{
   if(doc.people.length>4||t.dataset.list.endsWith('.owners'))edit()
  }
  if(t.dataset.field){
+  const [group,idx,key]=t.dataset.field.split('.')
+  if(group==='actions'&&key==='public'&&t.checked)delete doc.actions[idx].trace
+  if(group==='actions'&&key==='kind'&&t.value==='ask'){for(const prop of ['hiddenBy','directed','sizes'])delete doc.actions[idx][prop]}
+  if(group==='actions'&&key==='kind'&&t.value==='task'){
+   delete doc.actions[idx].hold;delete doc.actions[idx].trace;delete doc.actions[idx].fees
+  }
+  if(key==='hold'){if(!t.value)delete doc.actions[idx].holdSteps;edit();return}
   const pos=scrollY
   if(t.closest('.brief')&&t.type==='number'){
     const brief=t.closest('.brief'),i=+brief.dataset.sheet.split('.')[1],p=doc.people[i]
@@ -492,6 +576,22 @@ app.onclick=async ev=>{
     else delete doc.people[+k.estimates].estimates
     touch();edit()
   })
+  if(k.schedule!==undefined)return timetable(doc,()=>{touch();edit()})
+  if(k.sizes!==undefined)return sizes(doc,doc.actions[k.sizes],()=>{touch();edit()})
+  if(k.checks!==undefined){
+    const a=doc.actions[+k.checks]
+    return editChecks(doc,a,false,(rows,any)=>{a.checks=rows;a.anyCheck=any;touch();edit()})
+  }
+  if(k.pact!==undefined){
+    const a=doc.actions[+k.pact],p=doc.people.find(x=>x.id===a.pledge.from)
+    if(a.pledge.from===a.pledge.to)return notify('请指定不同的申请方与提供方。')
+    const list=p.rules||[]
+    if(list.some(r=>r.action===a.id&&['agree','pay'].includes(r.kind)))return notify('已有授权或交付策略，请在角色中调整。')
+    if(list.length>18)return notify('请为提供方留出两条规则。')
+    const r={action:a.id,event:-1,source:-1,peer:a.pledge.to,value:1,priority:7,weight:1,place:-1}
+    p.rules=list.concat([{...r,kind:'agree',when:'ready'},{...r,kind:'pay',when:'above',stock:a.pledge.asset,value:0}])
+    touch();notify('已为'+p.name+'添加两条条件行为。');return
+  }
   if(k.behavior!==undefined||k.suggest!==undefined){
    const suggested=doc.actions[k.suggest]
    const selected=suggested?doc.people.findIndex(p=>p.id===Number(app.querySelector('[data-candidate="'+k.suggest+'"]').value)):+k.behavior
@@ -516,8 +616,15 @@ app.onclick=async ev=>{
   if(k.close){open.delete(k.close);edit();return}
   if(k.card||k.image){asset=k.card||k.image;$(k.card?'card':'pic').click();return}
   if(k.clear){delete get(doc,k.clear).image;touch();edit();return}
+  if(k.auditstep!==undefined&&!game.package){
+    game.step=+k.auditstep;playView()
+    $('inspectSteps').open=true
+    $('inspectSteps').scrollIntoView({block:'start'})
+    return
+  }
   if(k.frame!==undefined){game.step=+k.frame;return playView()}
   if(k.pick&&!game.eye){
+    if($('basket')){picks.push(k.pick);basket();return}
     const values=report()
     if(values)await submit(k.pick,values)
   }
@@ -595,14 +702,14 @@ async function loadDemo(){
      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
      if(digest!==entry.sha256)throw Error('示例文件已更新，请刷新重试。')
      const source=parse(bytes)
-     if(source.type!=='project'||source.runtime!==build.version)throw Error('示例版本不匹配。')
+     if(source.type!=='project'||(source.runtime!==build.version&&!(pacts&&['2.0.0rc9','2.0.0rc11'].includes(source.runtime))))throw Error('示例版本不匹配。')
      d=parseDoc(source.world)
      if(intent==='play'){
        sample=null;sampleDoc=d
-       const maxWait=setTimeout(()=>controller.abort(),9000)
+       const timer=setTimeout(()=>controller.abort(),9000)
        try{sample=await openSample(name,digest,build.files['world.py'],read)}
        catch{sample=null}
-       finally{clearTimeout(maxWait)}
+       finally{clearTimeout(timer)}
      }
    }catch(err){
      if(cancelled)return

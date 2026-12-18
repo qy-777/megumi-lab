@@ -1,6 +1,6 @@
 # Regenerate the workshop sample
 
-With megumi-engine 2.0.0rc9 installed, copy freeze.py and pack.py to a fresh
+With megumi-engine 2.0.0rc12 installed, copy freeze.py and pack.py to a fresh
 scratch directory beside the exact dist/preview/create/world.py and
 dist/preview/create/demos/night.json bytes. Run python freeze.py 0 1 then
 python pack.py. Compare night.frames.json with preview/create/demos and the

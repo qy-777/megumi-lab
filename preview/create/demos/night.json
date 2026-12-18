@@ -1,0 +1,503 @@
+{
+  "type": "project",
+  "runtime": "2.0.0rc12",
+  "world": {
+    "format": "megumi-lab-creator/2",
+    "title": "夜市停电",
+    "intro": "八点半，夜市跳闸。冷柜和直播车都在等小乔仓库里的最后一块电池。阿泽得先等安姐报温度，老陈守着广播。",
+    "rounds": 9,
+    "travel": 1,
+    "resource": "时间",
+    "unit": "完工",
+    "seat": 0,
+    "stock": [
+      {
+        "id": 0,
+        "name": "电池",
+        "type": "goods",
+        "start": {
+          "r2": 1
+        },
+        "target": {
+          "r0": 0,
+          "r1": 1
+        }
+      },
+      {
+        "id": 1,
+        "name": "代币",
+        "type": "goods",
+        "start": {
+          "r0": 3,
+          "r1": 4
+        },
+        "target": {
+          "r2": 3
+        }
+      },
+      {
+        "id": 2,
+        "name": "通话券",
+        "type": "supply",
+        "start": {
+          "r0": 1,
+          "r1": 1
+        },
+        "target": {}
+      }
+    ],
+    "places": [
+      {
+        "id": 0,
+        "name": "夜市"
+      },
+      {
+        "id": 1,
+        "name": "仓库"
+      }
+    ],
+    "people": [
+      {
+        "id": 0,
+        "name": "小岚",
+        "start": 0,
+        "team": "买家",
+        "mission": -1,
+        "opening": "你欠平台一条片子。去仓库接电就能开播，或先等一步，等阿泽查完冷柜再联系他。若他要用电，你可以留下来拍抢修短片，省下代币。",
+        "energy": 8,
+        "goal": 1,
+        "mode": "wait",
+        "chance": 100,
+        "normal": "转播车的定金交了，代币花光就得自己走回去",
+        "other": "另有安排",
+        "estimates": [
+          {
+            "name": "停电损失",
+            "description": "只按你听到的消息，估计冷柜再停三分钟会损失多少元。",
+            "minimum": 0,
+            "maximum": 600
+          }
+        ],
+        "reception": "identity",
+        "rules": [
+          {
+            "when": "below",
+            "kind": "take",
+            "action": 2,
+            "event": -1,
+            "source": -1,
+            "peer": 2,
+            "value": 1,
+            "priority": 5,
+            "weight": 1,
+            "place": -1,
+            "stock": 0
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "name": "阿泽",
+        "start": 0,
+        "team": "买家",
+        "mission": -1,
+        "opening": "冰淇淋开始化了。找安姐确认温度，然后想办法拿到电池。",
+        "energy": 8,
+        "goal": 1,
+        "mode": "wait",
+        "chance": 100,
+        "normal": "货物已经拆封。以安姐的检查结果为准",
+        "other": "另有安排",
+        "rules": [
+          {
+            "when": "always",
+            "kind": "ask",
+            "action": 0,
+            "event": -1,
+            "source": -1,
+            "peer": 3,
+            "value": 1,
+            "priority": 10,
+            "weight": 1,
+            "place": -1
+          },
+          {
+            "when": "done",
+            "kind": "yes",
+            "action": 1,
+            "event": 0,
+            "source": -1,
+            "peer": 0,
+            "value": 1,
+            "priority": 9,
+            "weight": 1,
+            "place": -1
+          },
+          {
+            "when": "rejected",
+            "kind": "no",
+            "action": 1,
+            "event": 0,
+            "source": 3,
+            "peer": 0,
+            "value": 1,
+            "priority": 8,
+            "weight": 1,
+            "place": -1
+          },
+          {
+            "when": "always",
+            "kind": "hold",
+            "action": 1,
+            "event": -1,
+            "source": -1,
+            "peer": 0,
+            "value": 1,
+            "priority": 7,
+            "weight": 1,
+            "place": -1
+          },
+          {
+            "when": "done",
+            "kind": "move",
+            "action": -1,
+            "event": 0,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 5,
+            "weight": 1,
+            "place": 1
+          },
+          {
+            "when": "done",
+            "kind": "take",
+            "action": 2,
+            "event": 0,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 8,
+            "weight": 1,
+            "place": -1
+          },
+          {
+            "when": "done",
+            "kind": "move",
+            "action": -1,
+            "event": 2,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 7,
+            "weight": 1,
+            "place": 0
+          },
+          {
+            "when": "always",
+            "kind": "task",
+            "action": 3,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 10,
+            "weight": 1,
+            "place": -1
+          },
+          {
+            "when": "done",
+            "kind": "idle",
+            "action": -1,
+            "event": 3,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 11,
+            "weight": 1,
+            "place": -1
+          }
+        ],
+        "strict": true
+      },
+      {
+        "id": 2,
+        "name": "小乔",
+        "start": 1,
+        "team": "设备",
+        "mission": -1,
+        "opening": "陈列架上的最后一块电池，至少收回三枚代币。有人到仓库才开价。",
+        "energy": 6,
+        "goal": 0,
+        "mode": "wait",
+        "chance": 100,
+        "normal": "押金三枚，收够就能交班",
+        "other": "另有安排",
+        "rules": [
+          {
+            "when": "here",
+            "kind": "offer",
+            "action": 2,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 5,
+            "weight": 1,
+            "place": -1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "安姐",
+        "start": 0,
+        "team": "调度",
+        "mission": -1,
+        "opening": "你刚查过冰柜。对方问到才回话。",
+        "energy": 6,
+        "goal": 0,
+        "mode": "wait",
+        "chance": 50,
+        "normal": "再等五分钟就要化了",
+        "other": "店里还有干冰，能撑一会儿"
+      },
+      {
+        "id": 4,
+        "name": "老陈",
+        "start": 0,
+        "team": "广播",
+        "mission": -1,
+        "opening": "等摊主报平安，才能发广播。",
+        "energy": 6,
+        "goal": 1,
+        "mode": "task",
+        "chance": 100,
+        "normal": "愿意帮忙",
+        "other": "另有安排"
+      }
+    ],
+    "actions": [
+      {
+        "name": "核实冰柜",
+        "kind": "ask",
+        "id": 0,
+        "needs": [],
+        "deadline": 2,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          1
+        ],
+        "targets": [
+          3
+        ],
+        "place": 0,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 0,
+        "price": 1,
+        "reward": 0,
+        "follow": false,
+        "say": "安姐，冷柜有必要立刻接电吗？",
+        "yes": "得马上接。温度计已经在报警了。",
+        "no": "不用着急，有干冰，先让直播用吧。",
+        "finish": "确认完成",
+        "spend": {
+          "s2": 1
+        }
+      },
+      {
+        "name": "商量让电",
+        "kind": "ask",
+        "id": 1,
+        "needs": [],
+        "deadline": 4,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          0
+        ],
+        "targets": [
+          1
+        ],
+        "place": 0,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 0,
+        "price": 1,
+        "reward": 0,
+        "follow": false,
+        "say": "冷柜扛得住吗？真要紧的话，我可以改成录播。",
+        "yes": "我得先拿电池，替我跟观众说声抱歉。",
+        "no": "我这边能扛住，你去拿。",
+        "finish": "确认完成",
+        "spend": {
+          "s2": 1
+        },
+        "hold": "我还没听到安姐的回信。再等我一下，有消息我就告诉你。"
+      },
+      {
+        "name": "应急电池",
+        "kind": "deal",
+        "id": 2,
+        "needs": [],
+        "deadline": 6,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          0,
+          1
+        ],
+        "targets": [],
+        "place": 1,
+        "near": true,
+        "public": false,
+        "cost": 1,
+        "gain": 0,
+        "price": 1,
+        "reward": 0,
+        "follow": false,
+        "say": "三枚代币换电池。两家都要，先保冷柜。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "offer": {
+          "preferred": 1,
+          "seller": 2,
+          "give": 0,
+          "get": 1,
+          "amount": 1,
+          "price": 3,
+          "acceptPlace": 1
+        }
+      },
+      {
+        "name": "接通冷柜",
+        "kind": "task",
+        "id": 3,
+        "needs": [],
+        "deadline": 8,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": 2,
+        "owners": [
+          1
+        ],
+        "targets": [],
+        "place": 0,
+        "near": false,
+        "public": true,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "绿灯亮了。冰柜又在嗡嗡响了。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成"
+      },
+      {
+        "name": "恢复直播",
+        "kind": "task",
+        "id": 4,
+        "needs": [],
+        "deadline": 8,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": 2,
+        "owners": [
+          0
+        ],
+        "targets": [],
+        "place": 0,
+        "near": false,
+        "public": true,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "镜头里终于又有了光。我们还有三分钟！",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成"
+      },
+      {
+        "name": "广播撤警",
+        "kind": "task",
+        "id": 5,
+        "needs": [
+          {
+            "person": 1,
+            "action": 3
+          }
+        ],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          4
+        ],
+        "targets": [],
+        "place": 0,
+        "near": false,
+        "public": true,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "冷柜恢复供电，送冰的师傅可以回去了。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成"
+      },
+      {
+        "name": "拍下抢修短片",
+        "kind": "task",
+        "id": 6,
+        "needs": [
+          {
+            "person": 1,
+            "action": 3
+          }
+        ],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": 1,
+        "owners": [
+          0
+        ],
+        "targets": [],
+        "place": 0,
+        "near": false,
+        "public": false,
+        "cost": 2,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "阿泽，你扶好插头。我只拍手，不拍脸。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成"
+      }
+    ]
+  }
+}

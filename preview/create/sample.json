@@ -1,0 +1,16 @@
+{
+  "format":"megumi-lab-creator/1",
+  "title":"开演前的最后一盏灯",
+  "intro":"小剧场停电了。观众已经入场，抢在开演前，把备用灯送到舞台。问问谁有空，或者自己去仓库找。",
+  "rounds":6,"travel":1,"resource":"体力","unit":"就位的灯","seat":0,
+  "places":[{"id":0,"name":"舞台"},{"id":1,"name":"仓库"}],
+  "people":[
+    {"id":0,"name":"小夏","start":0,"energy":5,"goal":3,"mode":"ask","chance":100,"normal":"愿意搭手","other":"忙于别的演出"},
+    {"id":1,"name":"老齐","start":1,"energy":4,"goal":2,"mode":"task","chance":65,"normal":"可以借出工具","other":"在赶维修单"},
+    {"id":2,"name":"安安","start":0,"energy":4,"goal":2,"mode":"wait","chance":100,"normal":"有空支援","other":"正在接待观众"}
+  ],
+  "actions":[
+    {"name":"借一盏应急灯","kind":"ask","owners":[],"targets":[],"place":-1,"near":false,"public":false,"cost":1,"gain":2,"price":1,"reward":1,"follow":true,"say":"备用灯能匀给我吗？我来接电。","yes":"灯给你，插头还得你自己接。","no":"抱歉，我这里周转不开。","finish":"接好电源"},
+    {"name":"在仓库找灯","kind":"task","owners":[],"targets":[],"place":1,"near":false,"public":true,"cost":1,"gain":1,"price":0,"reward":0,"follow":false,"say":"我从仓库找出一盏能用的灯。","yes":"可以。","no":"不行。","finish":"完成"}
+  ]
+}

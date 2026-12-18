@@ -45,7 +45,7 @@ def test_sample_all_choices_and_receipts():
         assert len(node[1]) == len(frame['choices']) > 0
         assert all(depth + jump <= 9 for jump in node[2:])
         return sum(visit(child, depth + 1) for child in node[1])
-    assert sum(visit(root, 0) for root in pack['roots']) == pack['branches'] == 4541
+    assert sum(visit(root, 0) for root in pack['roots']) == pack['branches'] == 4868
 
 
 def test_ring_swap_and_legal_actions():

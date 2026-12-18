@@ -1,4 +1,4 @@
-"""Build the opt-in workshop preview without changing the stable engine pin."""
+"""Stage a pinned browser SDK beside the authoring surface and the public sample."""
 from hashlib import sha256
 from io import BytesIO
 from json import loads, dumps
@@ -8,8 +8,9 @@ import time
 import urllib.request
 from zipfile import ZipFile
 
-URL = 'https://github.com/qy-777/megumi-lab/releases/download/lab-web-preview-rc9/workshop.zip'
-DIGEST = 'c0b96a09b11b84e77b7cfb6e6e9097109fe24fa26b77aaa08f64383b8d731c43'
+VERSION = '2.0.0rc12'
+URL = 'https://github.com/qy-777/megumi-lab/releases/download/lab-web-preview-rc12/browser-sdk.zip'
+DIGEST = 'd1f1bdb530cc456f47317174b39a684146985869e3c7ca8f704329cab43ef361'
 
 
 def download():
@@ -26,34 +27,47 @@ def download():
 def unpack(data, target):
     if sha256(data).hexdigest() != DIGEST:
         raise ValueError('workshop preview checksum mismatch')
+    manifest = Path(__file__).with_name('workshop.lock.json').read_bytes()
+    meta = loads(manifest)
+    if meta['version'] != VERSION:
+        raise ValueError('unexpected workshop SDK')
+    hashes = {p: h for p, h in meta['sha256'].items() if not p.endswith('.whl')}
+    engine = target / 'engine'
+    engine.mkdir(parents=True, exist_ok=True)
     with ZipFile(BytesIO(data)) as z:
-        for path in z.namelist():
-            dest = (target / path).resolve()
-            if not dest.is_relative_to(target.resolve()) or path.split('/')[0] not in ('engine', 'create'):
-                raise ValueError('invalid preview path')
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(z.read(path))
+        if sorted(hashes) != sorted(z.namelist()):
+            raise ValueError('unexpected browser SDK file')
+        for name, expected in hashes.items():
+            body = z.read(name)
+            if not name or Path(name).name != name or sha256(body).hexdigest() != expected:
+                raise ValueError('invalid preview asset')
+            (engine / name).write_bytes(body)
+    (engine / 'manifest.json').write_bytes(manifest)
+    return sha256(manifest).hexdigest()
 
 
-def publish(root: Path):
+def publish(root: Path, archive=None):
     dist = root / 'dist'
     target = dist / 'preview'
-    data = download()
-    unpack(data, target)
-    shutil.copytree(root / 'preview', target, dirs_exist_ok=True)
-    # Preserve SDK bytes, hash the final application files (including optional quick player).
+    if target.exists():
+        if target.is_symlink() or target.resolve().parent != dist.resolve():
+            raise ValueError('invalid staging directory')
+        shutil.rmtree(target)
+    manifest = unpack(download() if archive is None else archive, target)
+    shutil.copytree(root / 'preview', target, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     app = target / 'create'
-    build = loads((app / 'build.json').read_bytes())
-    for f in app.iterdir():
-        if f.is_file() and f.name != 'build.json':
-            build['files'][f.name] = sha256(f.read_bytes()).hexdigest()
-    (app / 'build.json').write_text(dumps(build), encoding='utf8')
-    shutil.copytree(dist / 'py', target / 'py', dirs_exist_ok=True)
-    demo = loads((target / 'create/demos/index.json').read_bytes())
-    night = (target / 'create/demos/night.json').read_bytes()
-    if not any(d['id'] == 'night' and d['sha256'] == sha256(night).hexdigest() for d in demo):
-        raise ValueError('night market example mismatch')
-    pack = loads((app / 'demos/night.frames.json').read_bytes())
-    if pack['source'] != sha256(night).hexdigest() or pack['adapter'] != build['files']['world.py']:
+    files = {f.name: sha256(f.read_bytes()).hexdigest() for f in sorted(app.iterdir()) if f.is_file()}
+    demos = app / 'demos'
+    for item in loads((demos / 'index.json').read_bytes()):
+        if not item['id'].isalnum():
+            raise ValueError('invalid demo name')
+        raw = (demos / (item['id'] + '.json')).read_bytes()
+        if sha256(raw).hexdigest() != item['sha256'] or loads(raw)['runtime'] != VERSION:
+            raise ValueError('unexpected demo ' + item['id'])
+    pack = loads((demos / 'night.frames.json').read_bytes())
+    if pack['source'] != sha256((demos / 'night.json').read_bytes()).hexdigest() or pack['adapter'] != files['world.py']:
         raise ValueError('night market fast path out of date')
-    print('Verified workshop web preview', DIGEST)
+    (app / 'build.json').write_text(dumps(dict(version=VERSION, files=files, manifest=manifest)), encoding='utf8')
+    shutil.copytree(dist / 'py', target / 'py', dirs_exist_ok=True)
+    print('Verified workshop web preview', VERSION, DIGEST)
