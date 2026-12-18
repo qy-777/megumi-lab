@@ -62,23 +62,35 @@ export function theater({root,stories,catalog,modal,esc,download,notify,showLife
   }
   // One shelf regardless of how many stories are installed.
   const shelf=[...items,{id:'watch',title:'雾港夜航',tag:'救援',hook:'最后一班船要走了。你收到的雾情，和码头听到的一样吗？'}]
-  let cursor=0
+  const workshop={id:'night-market',title:'夜市停电',tag:'资源争夺',role:'小岚',art:'./preview/night.svg',
+    prompt:'最后一块电池，给谁？',hook:'今晚的片子还没交，直播车断了电。隔壁阿泽的冷柜也停了。仓库只剩一块电池，你是先去拿，还是等他查完温度？',
+    play:'./preview/create/?demo=night&mode=play',edit:'./preview/create/?demo=night&mode=edit'}
+  shelf.push(workshop)
+  let cursor=shelf.length-1
   function gallery(){
     const story=shelf[cursor]
     const night=story.id==='watch'
+    const who=story.role||(night?'灯塔值守员':story.names[0])
+    const primary=story.play?'<a class="start" href="'+story.play+'">扮演'+esc(who)+'　→</a>':
+      '<button class="start" '+(night?'data-life="watch"':'data-story="'+story.id+'"')+'>扮演'+esc(who)+'　→</button>'
     return `<section class="life-index">
       <div class="shelf"><label>换个故事<select id="stories" aria-label="选择故事">
-        ${shelf.map((x,j)=>`<option value="${x.id}" ${cursor===j?'selected':''}>${esc(x.title)} · ${x.tag}</option>`).join('')}
+        ${shelf.map((x,j)=>`<option value="${x.id}" ${cursor===j?'selected':''}>${esc(x.title)}</option>`).join('')}
       </select></label><div><button data-slide="-1" aria-label="上一个故事">←</button>
       <button data-slide="1" aria-label="下一个故事">→</button></div></div>
-      <div class="feature" style="--art:url(./${night?'../harbor':story.id}.svg)">
-        <span class="chapter">${story.tag}　/　${night?'你值守灯塔':'你是'+esc(story.names[0])}</span>
-        <h1>${esc(story.title)}</h1>
-        <p>${esc(story.hook)}</p>
-        <button ${night?'data-life="watch"':'data-story="'+story.id+'"'}>进入故事　→</button>
-        <small>${story.reservation?'三位室友各有主意，可选 AI 参演':night?'听无线电，决定要不要放行':'换一句话，再看另一种结局'}</small>
+      <div class="spotlight feature">
+       <div class="cover"><img alt="" src="${story.art||(night?'./harbor.svg':'./life/'+story.id+'.svg')}"><div><small>${story.tag}　/　你是${esc(who)}</small><h1>${esc(story.title)}</h1></div></div>
+       <div class="choice"><h2>${esc(story.prompt||(night?'船能开吗？':'你会怎么回？'))}</h2>
+        <p>${esc(story.hook)}</p>${primary}
+        <div class="extras">${story.edit?'<a href="'+story.edit+'">改编这局</a>':night?'':'<button data-gallery="edit">改写对白</button>'}<button data-gallery="share">分享给朋友 ↗</button></div>
+       </div>
+      </div>
+      <div class="paths">
+        <a href="./preview/create/"><strong>创造一个世界　↗</strong><span>设定谁想要什么，谁能听见谁说话。</span></a>
+        <a href="./preview/arena/"><strong>看策略对战　↗</strong><span>选两位对手，先猜输赢，再看每一招。</span></a>
       </div></section>`
   }
+
   root.addEventListener('change',e=>{
     if(e.target.id==='stories'){
       cursor=e.target.selectedIndex
@@ -163,8 +175,8 @@ export function theater({root,stories,catalog,modal,esc,download,notify,showLife
   }
   function share(){
     const card=s??shelf[cursor]
-    const base=url()+(s?`#life/${s.id}/${mode}/${seed}`:card.id==='watch'?'#night/':'#life/'+card.id+'/normal/'+card.seeds[0])
-    modal(s?'同一句话，朋友会怎么回？':'把剧场发给朋友',`<p>${s?'朋友从开场开始，本地随机条件相同。不会带上选择、结局、AI 设置或 Key。':'把当前选中的故事发给朋友。'}</p>
+    const base=card.play?new URL(card.play,url()).href:url()+(s?`#life/${s.id}/${mode}/${seed}`:card.id==='watch'?'#night/':'#life/'+card.id+'/normal/'+card.seeds[0])
+    modal(s?'同一句话，朋友会怎么回？':'把这个故事发给朋友',`<p>${s?'朋友从开场开始，本地随机条件相同。不会带上选择、结局、AI 设置或 Key。':'把当前选中的故事发给朋友。'}</p>
       ${patch?'<label><input type="checkbox" id="words"> 包含我改的名字和台词（拿到链接的人都能读到）</label>':''}
       <input readonly id="life-url" aria-label="分享链接"><button class="solid" id="copy-life">复制链接</button>
       ${navigator.share?'<button id="send-life" class="wide">分享到其他应用</button>':''}
@@ -214,6 +226,8 @@ export function theater({root,stories,catalog,modal,esc,download,notify,showLife
     if(!btn||!document.body.classList.contains('living'))return
     const {story,say,alt,life}=btn.dataset
     try{
+      if(btn.dataset.gallery==='edit')return edit()
+      if(btn.dataset.gallery==='share')return share()
       if(btn.dataset.slide){
         cursor=(cursor+shelf.length+Number(btn.dataset.slide))%shelf.length
         return render()

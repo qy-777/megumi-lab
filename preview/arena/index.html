@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三回合擂台 · MEGUMI Lab</title>
+<meta name="description" content="重拳只有一次。猜谁会赢，再逐招揭晓，换个对手看看。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shell.css"><link rel="stylesheet" href="arena.css">
+</head><body class="arena">
+<header class="lab-shell"><nav class="lab-nav" data-surface="arena" aria-label="主导航"></nav><script src="../../shell.js"></script></header>
+<main>
+<nav class="tabs"><a href="#ring">策略擂台</a><a href="#bench">条件测试</a></nav>
+<section id="ring" aria-live="polite"><p>正在打开擂台…</p></section>
+<section id="bench" hidden>
+<article><small>Benchmark　/　三人规则样例</small>
+<h1>少一格预算，谁会断电？</h1>
+<p>夜市只剩一块电池。摊主想保住货，导播想保住赞助。设备员负责分配。</p>
+<div id="controls"></div>
+<div id="outcome" aria-live="polite"></div>
+<small><a href="../night.yaml" download>题目 YAML ↓</a>　<a href="../rules.json">规则记录 ↗</a></small>
+</article>
+<article><small>DeepSeek　/　历史接口检查</small>
+<h2>模型估价能带到下一轮吗？</h2>
+<div class="numbers"><div><b>2 / 2</b>合法动作</div><div><b>849</b>总 Token</div><div><b>通过</b>重放校验</div></div>
+<p>最后一次测试用了 384 和 465 Token。模型下一轮读到了自己的估价。实际扣款由题目规则结算。</p>
+<details><summary>前两次为什么失败？</summary><p>最早只记录了 ValueError。另一题的模型返回了结构化数据，但第二步未通过校验。旧日志不足以区分动作和估价错误。新版细分了两类报错，随后完整跑通一次，尚不能估计可靠性。</p></details>
+<small><a href="../smoke.json">查看保留了调用记录的两次测试 ↗</a></small>
+</article></section>
+</main><script type="module" src="arena.js"></script></body></html>

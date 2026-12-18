@@ -1,0 +1,63 @@
+// Keep the one-response protocol for raw SDK vector runners. Only the
+// interactive client opts into progress messages.
+async function read(url){
+ const response=await fetch(url,{cache:'no-cache'})
+ if(!response.ok)throw Error(url+' HTTP '+response.status)
+ return response
+}
+async function verified(url,sha){
+ const b=await (await read(url)).arrayBuffer()
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')
+ if(digest!==sha)throw Error(url+' 校验失败')
+ return b
+}
+async function boot(stage){
+ stage('检查 WebAssembly 支持')
+ if(typeof WebAssembly!=='object'||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0])))
+   throw Error('WebAssembly 不可用')
+ if(!self.crypto?.subtle)throw Error('此页面无法安全校验文件，请使用 HTTPS')
+ stage('加载 Python 启动脚本')
+ importScripts('../py/pyodide.js')
+ stage('校验版本和世界规则')
+ const build=await (await read('build.json')).json()
+ const manifest=JSON.parse(new TextDecoder().decode(await verified('../engine/manifest.json',build.manifest)))
+ if(manifest.version!==build.version)throw Error('引擎版本不匹配')
+ const [archive,mod]=await Promise.all([
+   verified('../engine/megumi_browser_runtime.zip',manifest.sha256['megumi_browser_runtime.zip']),
+   verified('world.py',build.files['world.py'])])
+ stage('下载并启动 WebAssembly 运行环境')
+ const py=await loadPyodide({indexURL:new URL('../py/',location.href).href})
+ stage('加载计算依赖')
+ let failed=false
+ await py.loadPackage(manifest.requires,{errorCallback:()=>{failed=true}})
+ if(failed)throw Error('依赖包下载或解压失败')
+ stage('初始化本地引擎')
+ py.unpackArchive(archive,'zip')
+ py.FS.writeFile('world.py',new Uint8Array(mod))
+ py.runPython(`from world import run, Problem, json
+async def respond(raw):
+    try:
+        return await run(**json.loads(raw))
+    except Problem as e:
+        return dict(error=str(e),field=e.field)`)
+ return py
+}
+let runtime,tail=Promise.resolve()
+onmessage=({data})=>{
+ tail=tail.then(async()=>{
+  const id=data.id
+  let phase='启动计算线程'
+  const stage=value=>{phase=value;if(data.progress)postMessage({id,stage:value})}
+  try{
+   runtime??=await boot(stage)
+   stage('核对行动并计算本席所见')
+   runtime.globals.set('input_text',JSON.stringify(data.job))
+   const result=JSON.parse(await runtime.runPythonAsync('json.dumps(await respond(input_text))'))
+   postMessage({id,result})
+  }catch(e){
+   const detail=runtime?String(e).split('\n').filter(x=>/Error:/.test(x)).at(-1)?.slice(0,150):
+     (e.name==='NetworkError'?'模块下载失败':String(e.message||e).slice(0,140))
+   postMessage({id,result:{retryable:!runtime,error:phase+'失败。'+(detail||'请检查世界设置。')}})
+  }
+ })
+}

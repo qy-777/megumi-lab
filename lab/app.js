@@ -469,13 +469,14 @@ async function init(){
   night=watchGame({root:$('#root'),data,modal,replay:inspectShift,download,pickSeat})
   life=theater({root:$('#root'),stories,catalog,modal,esc,download,notify,showLife,
     watch:()=>mode(true),inspect:inspectStory,playback:compute})
-  $('#home').onclick=()=>{life.home();showLife()}
+  $('#home').onclick=()=>{life.home();history.replaceState(null,'',location.pathname);showLife()}
   $('#craft').onclick=()=>life.edit()
   night.start(location.hash)
 
   $('#explore').onclick=()=>mode(false)
   $('#status').textContent='本机推演 · 题目已核对重放'
-  if(!location.hash||location.hash.startsWith('#life/')){
+  if(!location.hash&&new URLSearchParams(location.search).get('view')==='sandbox')mode(false)
+  else if(!location.hash||location.hash.startsWith('#life/')){
     showLife()
     if(location.hash)life.restore(location.hash)
   }else if(location.hash.startsWith('#night/'))mode(true)

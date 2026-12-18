@@ -1,0 +1,36 @@
+body.living:has(.life-index) .wrap{max-width:960px}
+body.living:has(.life-index) footer.wrap{border-color:#dbdfde}
+body.living:has(.life-index) footer a{color:var(--pine)}
+.life-index .shelf{margin:0 0 14px;gap:5px}
+.life-index .shelf label{color:#4f5e74;gap:6px}
+.life-index .shelf :is(select,button){background:white;border-color:#d6dedb;color:var(--navy);border-radius:10px}
+.life-index .shelf button{min-width:42px;min-height:42px;padding:5px}
+.life-index .shelf button:hover{background:#fff2c7}
+.life-index .shelf div{gap:5px}
+.life-index .spotlight.feature{padding:0;display:grid;grid-template-columns:1fr 1fr;background:white;overflow:hidden;text-align:left;border:1px solid #19264516;border-radius:22px;box-shadow:0 7px 20px #1b2b3e08;min-height:0;margin:0;width:100%}
+.spotlight.feature:before,.spotlight.feature:after{display:none}
+.cover{position:relative;isolation:isolate;overflow:hidden;background:#11203a;min-height:315px}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#111e36c9,transparent 75%);z-index:-1}
+.cover div{padding:26px}
+.living .cover div small{color:#ffdb98;font-size:14px;letter-spacing:.05em}
+.cover div h1{margin:2px 0;font-size:clamp(28px,6vw,42px);line-height:1.26;color:#fff8e4}
+.spotlight.feature .choice{padding:30px;align-self:center;color:var(--navy)}
+.spotlight .choice h2{margin:0;font-size:23px}
+.living .spotlight .choice p{font-size:16px;line-height:1.7;color:#34455b;max-width:none;margin:10px 0 18px;text-wrap:pretty}
+.spotlight .choice .start{display:block;text-align:center;font:bold 18px/1.5 system-ui,sans-serif;padding:13px;width:100%;border:none;background:var(--amber);color:var(--navy);border-radius:13px;text-decoration:none;margin:0}
+.spotlight .extras,.paths{display:flex;gap:12px;margin-top:13px}
+.spotlight .choice .extras :is(a,button){background:none;font:650 15px/1.5 system-ui,sans-serif;color:var(--pine);border:1px solid #dbe4e0;border-radius:10px;flex:1;padding:11px 0;text-align:center;box-shadow:none;text-decoration:none;margin:0}
+.paths a{flex:1;text-decoration:none;background:#fff;border:1px solid #19264516;padding:18px;border-radius:15px;color:var(--navy)}
+.paths a span{font-size:14px;line-height:1.55;color:#536272;display:block;margin-top:5px}
+.paths a:hover,.spotlight .choice .extras :is(a,button):hover{background:#eaf4f1}
+@media(max-width:730px){
+ .life-index .spotlight.feature{grid-template-columns:1fr}
+ .cover{min-height:0;aspect-ratio:1.66}
+ .cover div{padding:15px 18px}
+ .cover div h1{font-size:clamp(25px,8vw,36px)}
+ .spotlight.feature .choice{padding:20px}
+ .paths{gap:8px}.paths a{padding:13px;font-size:14px}
+ .life-index .shelf select{max-width:45vw;padding:8px 3px;font-size:14px}
+}
+@media(max-width:360px){.life-index .shelf select{max-width:41vw}.spotlight.feature .choice{padding:14px}.spotlight .choice h2{font-size:20px}}

@@ -1,0 +1,33 @@
+/* Shared navigation and workshop controls. Story art stays local to each title. */
+:root{--navy:#17243b;--paper:#f7f6f1;--amber:#ffca66;--pine:#08635e}
+body header.lab-shell{background:var(--navy);border:0;color:#fff6e5;padding:0}
+.lab-nav{display:flex;align-items:center;max-width:1080px;width:94%;margin:auto;gap:clamp(3px,1vw,14px);min-height:62px;padding:0;flex-wrap:nowrap}
+.lab-nav a,.lab-nav button{box-sizing:border-box;font:600 15px/1.2 system-ui,sans-serif;background:none;color:#d3dbeb;white-space:nowrap;padding:12px 15px;border:none;min-height:40px;border-radius:10px;cursor:pointer;text-decoration:none}
+.lab-nav .lab-brand{font-size:18px;font-weight:820;letter-spacing:.025em;color:#fff;display:flex;align-items:center;padding:0;margin-right:auto;gap:6px}
+.lab-brand :is(svg,b){color:var(--amber);font-weight:500}
+.lab-nav [aria-current],.lab-nav button[aria-pressed=true]{color:var(--amber);background:#ffffff14}
+.lab-nav :is(a,button):hover{color:white;background:#ffffff17}
+.lab-shell .head{min-height:48px;height:auto;padding:6px 0;gap:9px}
+body.living:has(.life-index) .head{display:none}
+.lab-shell .head button{font-size:14px;min-height:36px;padding:5px 12px}
+body.living:has(.life-index),body.workshop,body.arena{background:var(--paper);color:var(--navy);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+.workshop{--green:var(--pine);--text:var(--navy);--tint:#e6f3f1;--muted:#516477}
+.workshop .bar{background:var(--paper)}
+.workshop .playbar button[data-do=edit],.workshop .bar button.primary{background:var(--amber);border-color:var(--amber);color:var(--navy)}
+.workshop .panel,.workshop .lead{border-radius:17px}
+.workshop .action{color:var(--navy)}
+.workshop .action b{font-size:17px}
+.workshop .action:active{background:#fff0cb}
+.workshop .lead h1{color:var(--navy)}
+.workshop .launch.primary{background:var(--navy);color:white}
+.workshop .launch.primary strong{color:var(--amber)}
+.workshop .launch.primary small{color:#dbe1ec}
+.workshop #sdk{display:none}
+.workshop .sample-note{font-size:13px;color:#506573;margin:6px auto 10px}
+@media(max-width:650px){
+ .lab-nav{min-height:51px;gap:1px}
+ .lab-nav .lab-brand{font-size:14px;gap:3px}
+ .lab-nav .lab-brand svg{width:20px}
+ .lab-nav :is(button,a):not(.lab-brand){padding:11px 9px;font-size:14px}
+}
+@media(max-width:360px){.lab-brand b{display:none}.lab-nav :is(button,a):not(.lab-brand){padding:11px 7px}}

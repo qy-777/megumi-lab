@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,sans-serif}
+main{max-width:690px;margin:0 auto;padding:18px 13px 45px}
+nav.tabs{display:flex;gap:24px;border-bottom:1px solid #ced5da}
+.tabs a{padding:0 3px 10px;color:#5a6778;border-bottom:3px solid transparent}
+.tabs [aria-current]{color:var(--navy);border-color:#e89827}
+a,button,summary{color:var(--pine);font-weight:650;text-decoration:none;cursor:pointer}
+article{background:white;border:1px solid #e5e5df;border-radius:21px;padding:clamp(15px,4vw,28px);margin:16px 0 10px}
+h1,h2{margin:7px 0;line-height:1.32;font-size:clamp(21px,5.8vw,27px)}
+p{margin:10px 0 16px;line-height:1.57;color:#405068}
+small{display:block;color:#526173;font-size:13px;line-height:1.6}
+.pair{display:grid;grid-template-columns:1fr 58px 1fr;background:linear-gradient(120deg,#472431,#1a243b 48%,#193e5c);color:white;padding:16px 10px;border-radius:16px;align-items:stretch}
+.score{align-self:center;text-align:center;font:800 22px system-ui;color:#ffda8e;white-space:nowrap}
+.player{min-width:0;display:flex;flex-direction:column}
+.player small{font-weight:650;color:#ffb9a8}
+.player.blue small{color:#85e0ff}
+.player p{font-size:14px;color:#edf3fc;margin:7px 0;flex:1}
+.player strong{font-size:24px;margin:8px 0}
+.player select,.player h3{width:100%;margin:6px 0;padding:7px;border-radius:10px;font:bold 17px system-ui;min-height:44px;border:none;background:white;color:var(--navy)}
+.player h3{background:none;color:#fff;padding-left:0;font-size:22px}
+.rule{text-align:center;font-size:clamp(12px,3.4vw,14px)}
+.pick,.numbers,#controls{display:flex;gap:6px}
+button{font-size:15px;background:#f3f6f6;border:none;border-radius:11px;padding:10px 4px;min-height:46px;flex:1}
+.pick button,.next{color:var(--navy);background:var(--amber)}
+.pick button:nth-child(2){background:#e9edf1}
+.next,.share{display:block;width:100%}
+.share{background:none;margin-top:12px}
+button:hover{filter:brightness(.94)}
+details{border-top:1px solid #dde4e6;padding:12px 0 0;margin-top:14px}
+details p{font-size:14px;margin:7px 0}
+.numbers{justify-content:space-around;text-align:center;background:#ecf4f1;border-radius:14px;padding:15px 3px}
+.numbers b{display:block;color:var(--pine);font-size:21px}
+#controls [aria-pressed=true]{background:var(--navy);color:white}
+#outcome,article>small:last-child{margin-top:16px}
+@media(max-width:360px){.pair{grid-template-columns:1fr 38px 1fr}.pick button,#controls button{font-size:13px}.score{font-size:18px}}

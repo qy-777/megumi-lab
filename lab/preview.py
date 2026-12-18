@@ -1,7 +1,7 @@
 """Build the opt-in workshop preview without changing the stable engine pin."""
 from hashlib import sha256
 from io import BytesIO
-from json import loads
+from json import loads, dumps
 from pathlib import Path
 import shutil
 import time
@@ -41,9 +41,19 @@ def publish(root: Path):
     data = download()
     unpack(data, target)
     shutil.copytree(root / 'preview', target, dirs_exist_ok=True)
+    # Preserve SDK bytes, hash the final application files (including optional quick player).
+    app = target / 'create'
+    build = loads((app / 'build.json').read_bytes())
+    for f in app.iterdir():
+        if f.is_file() and f.name != 'build.json':
+            build['files'][f.name] = sha256(f.read_bytes()).hexdigest()
+    (app / 'build.json').write_text(dumps(build), encoding='utf8')
     shutil.copytree(dist / 'py', target / 'py', dirs_exist_ok=True)
     demo = loads((target / 'create/demos/index.json').read_bytes())
     night = (target / 'create/demos/night.json').read_bytes()
     if not any(d['id'] == 'night' and d['sha256'] == sha256(night).hexdigest() for d in demo):
         raise ValueError('night market example mismatch')
+    pack = loads((app / 'demos/night.frames.json').read_bytes())
+    if pack['source'] != sha256(night).hexdigest() or pack['adapter'] != build['files']['world.py']:
+        raise ValueError('night market fast path out of date')
     print('Verified workshop web preview', DIGEST)
