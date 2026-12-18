@@ -57,7 +57,7 @@ def build():
         world, _, _, _, ui, *_ = prepare(item['raw'], item['id'], {})
         validate_example(checks, world, ui, item['initial'])
         print(item['id'], item['initial']['bundle']['fingerprint'], flush=True)
-    print('Validated S1 contracts', flush=True)
+    print('Validated SDK contracts', manifest['version'], flush=True)
     for f in ('index.html','lab.css','app.js','worker.js','night.css','night.js','harbor.svg','night-preview.png'):
         shutil.copyfile(HERE/f,OUT/f)
     shutil.copytree(HERE/'life',OUT/'life',dirs_exist_ok=True)

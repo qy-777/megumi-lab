@@ -60,7 +60,7 @@
 
 ## 三个入口，各管一件事
 
-- **Lab** 让访客免安装探索机制。时间轴、信号网络、席位记录和分叉对照读取同一次推演。网页随附首局记录，重新计算使用浏览器工作线程中的 Pyodide 和独立发布的 S1 浏览器运行时。首次加载还会下载约 17 MB 运行文件。
+- **Lab** 让访客免安装探索机制。时间轴、信号网络、席位记录和分叉对照读取同一次推演。网页随附首局记录，重新计算使用浏览器工作线程中的 Pyodide 和独立发布的 SDK 浏览器运行时。首次加载还会下载约 17 MB 运行文件。
 - **Studio** 面向本地创作者，负责世界编写、交互游玩、调试和分发。需要私有资源、模型或本地代码时使用它。公开网页无需运行 Studio 服务。
 - **MEGUMI Benchmark** 独立批量评估。网页导出的计划从初始规则和种子出发，对照 scripted 与 random_legal，排除人工改写与临时席位设置。将计划与同名世界 YAML 放在仓库根目录，执行 `python -m megumi_benchmark validate plan.json` 核对条件。
 
@@ -105,6 +105,6 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## 引擎版本与发布
 
-[锁定清单](vendor/s1/manifest.json) 对应 SDK 发行版。bootstrap.py 下载固定版本的构建输入，校验后缓存到当前工作区。Python 构建环境安装锁定的 wheel。构建程序核对安装版本、wheel 和浏览器 ZIP，按 world、ui、player_view、replay 四份 JSON Schema 校验示例。浏览器原样加载 ZIP、独立适配器和动作菜单。wheel 不进入站点。升级时整套替换发布物与 requirements-sdk.txt，复核八个物理指纹。
+[锁定清单](vendor/s1/manifest.json) 对应 [Engine 1.1.0](https://github.com/qy-777/megumi/releases/tag/engine-v1.1.0)。示例输入单独锁定在 1.0.0 发布的 reference-inputs.zip，便于跨版本比较。bootstrap.py 下载固定版本的构建输入，校验后缓存到当前工作区。Python 构建环境安装锁定的 wheel。构建程序核对安装版本、wheel 和浏览器 ZIP，按 world、ui、player_view、replay 四份 JSON Schema 校验示例。浏览器原样加载 ZIP、独立适配器和动作菜单。wheel 不进入站点。升级时整套替换发布物与 requirements-sdk.txt，复核八个物理指纹。
 
 [部署工作流](.github/workflows/pages.yml) 在拉取请求及 main 推送时运行测试。只有 main 分支的构建可以发布到 Pages。

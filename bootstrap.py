@@ -12,12 +12,14 @@ import json
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "vendor/s1"
-RELEASE = "https://github.com/qy-777/megumi/releases/download/engine-v1.0.0/"
+RELEASES = "https://github.com/qy-777/megumi/releases/download/"
+INPUT_TAG = "engine-v1.0.0"
 INPUT_SHA256 = "e2c2b9f366763cc0d752e746cd133916f67271d772de7b67a2799356bd677755"
-BROWSER_SHA256 = "42721171a848210688d142e54b20253e5f3d4b836dde14906c649a8330a79e2e"
+BROWSER_SHA256 = "74d5bf1c449d647704ffd73215a868a25f82cb4de9838921edf69948ce228dca"
 
 WHEEL_PATH, PIN = (ROOT / "requirements-sdk.txt").read_text("utf8").strip().split(" --hash=sha256:")
 WHEEL = Path(WHEEL_PATH).name
+SDK_TAG = "engine-v" + WHEEL.split("-")[1]
 
 
 def publish(target, data):
@@ -29,8 +31,9 @@ def publish(target, data):
     Path(f.name).replace(target)
 
 
-def read(name, digest):
-    target = CACHE / name
+def read(name, digest, tag):
+    # The browser bundle has the same name in every release.
+    target = CACHE / tag / name if name == "browser-sdk.zip" else CACHE / name
     if target.is_file():
         payload = target.read_bytes()
     else:
@@ -38,7 +41,7 @@ def read(name, digest):
             raise FileNotFoundError(target)
         for attempt in range(3):
             try:
-                with urlopen(RELEASE + name, timeout=60) as response:
+                with urlopen(f"{RELEASES}{tag}/{name}", timeout=60) as response:
                     payload = response.read()
                 break
             except (URLError, TimeoutError):
@@ -52,8 +55,10 @@ def read(name, digest):
 
 
 def browser():
-    release = read("browser-sdk.zip", BROWSER_SHA256)
     manifest = json.loads((CACHE / "manifest.json").read_bytes())
+    if manifest["sha256"].get(WHEEL) != PIN or SDK_TAG != "engine-v" + manifest["version"]:
+        raise ValueError("wheel and browser manifest refer to different SDKs")
+    release = read("browser-sdk.zip", BROWSER_SHA256, SDK_TAG)
     with ZipFile(BytesIO(release)) as z:
         names = set(manifest["sha256"]) - {WHEEL}
         if names != set(z.namelist()):
@@ -66,7 +71,7 @@ def browser():
 
 
 def examples():
-    with ZipFile(BytesIO(read("reference-inputs.zip", INPUT_SHA256))) as z:
+    with ZipFile(BytesIO(read("reference-inputs.zip", INPUT_SHA256, INPUT_TAG))) as z:
         for key in ("megumi_prototype", "hierarchy_report"):
             for doc in ("scenario.yaml", "ui.yaml"):
                 name = key + "/" + doc
@@ -77,7 +82,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true")
     OFFLINE = parser.parse_args().offline
-    read(WHEEL, PIN)
+    read(WHEEL, PIN, SDK_TAG)
     browser()
     examples()
     print("Verified", WHEEL, PIN)
