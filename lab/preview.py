@@ -8,9 +8,9 @@ import time
 import urllib.request
 from zipfile import ZipFile
 
-VERSION = '2.0.0rc12'
-URL = 'https://github.com/qy-777/megumi-lab/releases/download/lab-web-preview-rc12/browser-sdk.zip'
-DIGEST = 'd1f1bdb530cc456f47317174b39a684146985869e3c7ca8f704329cab43ef361'
+VERSION = '2.0.0rc13'
+URL = 'https://github.com/qy-777/megumi-lab/releases/download/lab-web-preview-rc13/browser-sdk.zip'
+DIGEST = '90853da14e607ef2efedc5ef4299a0d358376b50dfc1d813dbc6e030dbc9f0fe'
 
 
 def download():

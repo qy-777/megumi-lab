@@ -35,11 +35,12 @@ async function boot(stage){
  py.unpackArchive(archive,'zip')
  py.FS.writeFile('world.py',new Uint8Array(mod))
  py.runPython(`from world import run, Problem, json, inspect_wire
+cursor={}
 async def respond(raw):
     try:
         job=json.loads(raw)
         if "audit" in job:return await inspect_wire(**job)
-        return await run(**job)
+        return await run(cursor=cursor,**job)
     except Problem as e:
         return dict(error=str(e),field=e.field)`)
  return py

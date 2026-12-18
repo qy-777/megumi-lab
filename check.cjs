@@ -15,8 +15,8 @@ async function check(page){
   await page.waitForSelector('.feature')
   assert.equal(await page.locator('.feature').count(),1)
   await page.screenshot({path:artifacts+'home.png'})
-  assert.equal(await page.locator('#stories option').count(),6)
-  assert.deepEqual((await page.locator('#stories option').evaluateAll(xs=>xs.map(x=>x.value))).sort(), ['date','dorm','last','night-market','watch','work'])
+  assert.equal(await page.locator('#stories option').count(),8)
+  assert.deepEqual((await page.locator('#stories option').evaluateAll(xs=>xs.map(x=>x.value))).sort(), ['court','date','dorm','last','night-market','signal','watch','work'])
   const enter=async id=>{
     await page.selectOption('#stories',id)
     await click(id==='watch'?'[data-life=watch]':'[data-story='+id+']')
@@ -306,6 +306,7 @@ async function main(){
     let heavy=0
     await page.route('**/preview/py/**',r=>{heavy++;return r.abort()})
     await page.goto(preview.href)
+    await page.selectOption('#stories','night-market')
     await page.locator('.start').first().click()
     await page.locator('[data-turn="0"]').waitFor()
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
@@ -369,6 +370,52 @@ async function main(){
     assert.equal(await page.locator('#eye').count(),1)
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
     console.log('PASS: guided authoring, phase budgets, targeted batches, terminal replay, fresh remix')
+    // The same player projection must yield the same quote regardless of private history.
+    const unchanged=await page.evaluate(async()=>{
+      const {rankOptions}=await import('./insight.js')
+      const participant={kind:'task',id:'go',gain:1,cost:1}
+      const options=[participant,{kind:'task',id:'save',gain:0,cost:0}]
+      const first=rankOptions(options,1)
+      return first[0].id==='go'&&rankOptions(options,1,true)[0].id==='save'&&options[0]===participant
+    })
+    assert.ok(unchanged)
+    for(const [key,last] of [['court',12],['signal',16]]){
+      await page.goto(new URL('?demo='+key+'&mode=play',creation).href)
+      await at(0)
+      await page.locator('#coach summary').click()
+      const first=await page.locator('#advice li b').first().innerText()
+      await doIt('delegate')
+      await at(1)
+      const receipt=await page.locator('.receipt').filter({hasText:'代打执行'}).innerText()
+      assert.ok(receipt.includes(first))
+      await doIt('restart')
+      await at(0)
+      await page.locator('[data-pick]').filter({hasText:first}).first().click()
+      await at(1)
+      const manual=await page.locator('.receipt').filter({hasText:'本步提交'}).innerText()
+      assert.equal(receipt.replace('代打执行','本步提交'),manual)
+      for(let t=2;t<=last;t++){
+        await page.locator('[data-pick=idle]').click()
+        await at(t)
+      }
+      assert.match(await body(),/物理指纹一致/)
+      assert.equal(await page.locator('.after').count(),1)
+      assert.equal(await page.locator('#coach').count(),0)
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+      await page.locator('#timeline>summary').click()
+      await page.locator('#timeline .beat summary').first().click()
+      await page.locator('[data-branch="0"]').click()
+      await at(0)
+      assert.equal(await page.locator('.after').count(),0)
+      await doIt('edit')
+      await doIt('test')
+      await at(0)
+      await page.locator('#eye').selectOption('r1')
+      await page.getByText('回到本人',{exact:true}).waitFor()
+      assert.equal(await page.locator('#coach,.after').count(),0)
+    }
+    console.log('PASS: two workshop projects, same-action delegation, recap, branch, seat isolation')
+
     if(errors.length)throw Error(errors.join('\n'))
   }finally{await browser.close()}
 }

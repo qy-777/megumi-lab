@@ -1,11 +1,12 @@
-import {blank,action,person,parseDoc,esc as e} from './model.js'
+import {nativeConditions,action,person,parseDoc,esc as e} from './model.js'
 export function workshop(d,source,check,commit,verify){
- const fresh=JSON.stringify(d)===JSON.stringify(blank())
+ const fresh=!d.actions.length&&!d.stock?.length&&!d.cycle&&d.people.every(x=>x.goal===3&&!x.rules?.length&&!x.strict&&x.mode==='ask'&&x.mission===-1&&!x.motives?.length&&!x.endings?.length)
+ const unplanned=!d.cycle&&!d.actions.length
  const box=document.createElement('dialog')
  box.className='assign behavior'
  const opt=d.people.map(p=>'<option value="'+p.id+'">'+e(p.name)+'</option>').join('')
- const guide='<h2>搭一段能亲自验证的互动</h2><p>选择人物，再添加一组普通行动。以后可在可视编辑或声明中逐项修改。</p>'+
- '<label>想试什么？<select id="recipe">'+(fresh?'<option value="cycle">分阶段接单，按份办理</option>':'')+'<option value="consult">先转询，再答复</option><option value="pool">同时找多人帮忙</option><option value="gift">请求后交付一件物品</option></select></label>'+
+ const guide='<h2>谁想做什么？</h2><p>选好人物和这件事，再决定遇到什么怎样回应、之后会怎样。所有内容都能在角色和行动页修改。</p>'+
+ '<label>想试什么？<select id="recipe">'+(unplanned?'<option value="cycle">分阶段接单，按份办理</option>':'')+''+(nativeConditions?'<option value="due">收齐两条消息，再办理和补救</option>':'')+'<option value="race">两人争同一件东西</option><option value="motives">先了解对方，再争取支持</option><option value="consult">先转询，再答复</option><option value="pool">同时找多人帮忙</option><option value="gift">请求后交付一件物品</option></select></label>'+
  '<div class="grid"><label>我扮演<select id="asker">'+opt+'</select></label><label>找谁<select id="helper">'+opt+'</select></label></div>'+
  '<label id="third">向谁核实<select id="expert">'+opt+'<option value="-1">新建一位核实人</option></select></label>'+
  '<label>这次需要什么？<input id="item" maxlength="35" value="备用车"></label><div id="explain" class="hint"></div>'
@@ -22,8 +23,11 @@ export function workshop(d,source,check,commit,verify){
   const update=()=>{
     const r=by('recipe').value
     by('helper').parentElement.hidden=r==='pool'
-    by('third').hidden=r!=='consult'
-    by('explain').textContent=({cycle:'第 1 步对方发信，第 2 步选办理数量，可同时登记。每份扣 1 单位资源，得 1 进度。第 3 步无人操作。共两个周期，去世界页改排期、行动页改条件与份数，试玩中展开「逐步验真」。',consult:'每步至少两项。第 1 步发问，第 2 步对方回待确认并私下转询。你只看见往来。等到对方收到核实结果，才会答复。',pool:'每步至少两项。所有其他人都可收到你的请求，每次发起消耗 1 单位精力，分别答复。',gift:'对方答应后才能确认请求。其后对方报价、你接受，收到成交收据才算拿到。新增一份库存，不改原来的持有量。'})[r]+(r==='cycle'?'':fresh?(r==='gift'?' 只考核主角收到 1 件，其他人不计分。':' 主角获一次同意即达标，其余人不计分。'):' 保留已有目标与策略，可能需要你调整。追加规则并切换主角。')+(r==='pool'&&d.people.length===2?' 会补一位可求助的人。':'')
+    by('third').hidden=!['race','consult','due'].includes(r)
+    by('third').firstChild.textContent=r==='race'?'另一位买家':'向谁核实'
+    by('expert').lastElementChild.textContent=r==='race'?'新建另一位买家':'新建一位核实人'
+    by('helper').parentElement.firstChild.textContent=r==='race'?'谁是卖家':'找谁'
+    by('explain').textContent=({due:'两人分别送来消息，收齐才可开始。你可以提前补救、最后一刻取消，或等待复查。成功得 3，失败扣 2，取消不加分。',race:'卖家只有一件，两个买家各有一枚代币。另一位买家可能留着代币，也可能抢先购买。你也可以谢绝。不改已有资源，新建物品和支付目标。',motives:'对方可能重视速度，也可能想先看准备。你可以先申请，或花一步做准备。对方看到准备的消息后会答应。同意会提高你的信誉。',cycle:'第 1 步对方发信，第 2 步选办理数量，可同时登记。每份扣 1 单位资源，得 1 进度。第 3 步无人操作。共两个周期，去世界页改排期、行动页改条件与份数，试玩中展开「逐步验真」。',consult:'每步至少两项。第 1 步发问，第 2 步对方回待确认并私下转询。你只看见往来。等到对方收到核实结果，才会答复。',pool:'每步至少两项。所有其他人都可收到你的请求，每次发起消耗 1 单位精力，分别答复。',gift:'对方答应后才能确认请求。其后对方报价、你接受，收到成交收据才算拿到。新增一份库存，不改原来的持有量。'})[r]+(['cycle','motives','race','due'].includes(r)?'':fresh?(r==='gift'?' 只考核主角收到 1 件，其他人不计分。':' 主角获一次同意即达标，其余人不计分。'):' 保留已有目标与策略，可能需要你调整。追加规则并切换主角。')+(r==='pool'&&d.people.length===2?' 会补一位可求助的人。':'')
   }
   by('recipe').onchange=update;update()
  }
@@ -32,7 +36,7 @@ export function workshop(d,source,check,commit,verify){
   const w=structuredClone(d),a=val('asker'),b=val('helper'),r=by('recipe').value,item=by('item').value.trim()
   if(!item||a===b&&r!=='pool')throw Error('请填入需要的东西，并选两位不同人物。')
   if(r==='pool'&&d.people.length===2)w.people.push({...person(Math.max(...d.people.map(x=>x.id))+1,'另一位帮手',d.places[0].id),mode:'wait',goal:0})
-  if(fresh)for(const x of w.people){x.goal=x.id===a&&r!=='gift'?1:0;x.mode='wait'}
+  if(fresh)for(const x of w.people){x.goal=x.id===a&&!['gift','race'].includes(r)?1:0;x.mode='wait'}
   const p=w.people.find(x=>x.id===b)
   let c=val('expert')
   w.seat=a
@@ -45,13 +49,74 @@ export function workshop(d,source,check,commit,verify){
     p.rules??=[]
     p.rules.push({when,kind,action:act,event,source:from,peer,value:1,priority,weight:1,place:-1})
   }
-  if(r==='cycle'&&fresh){
+  if(r==='due'){
+   if(w.rounds<4)throw Error('请先设置至少 4 步。')
+   if(c===-1){
+    c=Math.max(...w.people.map(x=>x.id))+1
+    w.people.push({...person(c,'核实人',p.start),mode:'wait',goal:0})
+   }
+   if([a,b].includes(c))throw Error('核实消息需要两名不同的发送人。')
+   const meter=Math.max(-1,...(w.meters||[]).map(m=>m.id))+1
+   w.meters??=[]
+   w.meters.push({id:meter,name:item+'准备度',start:0})
+   if(fresh)w.people.find(x=>x.id===a).goal=3
+   const evidence=[b,c].map((owner,i)=>{
+     const name=i?'复核':'初审'
+     const ref=add('task',item+name,{owners:[owner],directed:true,targets:[a],once:true,cost:0,say:name+'消息发给你了。'})
+     const author=w.people.find(x=>x.id===owner)
+     author.rules??=[]
+     author.rules.push({when:'always',kind:'task',action:ref,event:-1,source:-1,peer:a,value:1,priority:80,weight:1,place:-1})
+     return {kind:'inbox',sender:owner,ref,value:2}
+   })
+   add('task','办理'+item,{owners:[a],once:true,gain:3,say:'已申请，等待复查。',condition:{all:[...evidence,{any:[{kind:'at',ref:w.people.find(x=>x.id===a).start,value:1},{kind:'meter',ref:meter,value:1}]}]},process:{duration:2,meter,minimum:1,failure:-2,cancel:true,cancelGain:0}})
+   add('task','补齐'+item+'材料',{owners:[a],once:true,say:'补充了材料。',checks:[{kind:'since',ref:-1,value:3}],changes:[{on:'task',who:'self',meter,delta:1}]})
+   return parseDoc(w)
+  }
+  if(r==='race'){
+   if(w.rounds<2)throw Error('至少需要两步才能成交。')
+   if(c===-1){
+    c=Math.max(...w.people.map(x=>x.id))+1
+    w.people.push({...person(c,'另一位买家',p.start),mode:'wait',goal:0})
+   }
+   if([a,b].includes(c))throw Error('两位买家和卖家需分别指定。')
+   const rival=w.people.find(x=>x.id===c)
+   if(rival.motives?.length)throw Error('另一位买家已有动机。请另选一人，或在行动页添加交易。')
+   rival.motives=[{id:0,name:'优先买到'+item,weight:1},{id:1,name:'保留代币',weight:1}]
+   w.stock??=[]
+   const key=Math.max(-1,...w.stock.map(x=>x.id))+1
+   w.stock.push({id:key,name:item,type:'goods',start:{['r'+b]:1},target:{['r'+a]:1}})
+   w.stock.push({id:key+1,name:item+'代币',type:'goods',start:{['r'+a]:1,['r'+c]:1},target:{['r'+b]:1}})
+   const deal=add('deal','出售'+item,{owners:[a,c],once:true,cost:0,price:0,say:'只剩一件，同时接受时另一位买家优先。',offer:{seller:b,give:key,get:key+1,price:1,amount:1,preferred:c,acceptPlace:-1}})
+   rule('always','offer',deal,-1,70)
+   rival.rules??=[]
+   for(const [motive,kind] of ['take','pass'].entries())rival.rules.push({when:'always',kind,action:deal,event:-1,source:-1,peer:b,value:1,priority:70,weight:1,place:-1,motive})
+   return parseDoc(w)
+  }
+  if(r==='motives'){
+   if(p.motives?.length)throw Error('对方已有动机。请换一个角色，或在角色页编辑原有动机。')
+   if(w.rounds<3)throw Error('这组互动至少需要 3 步。')
+   const player=w.people.find(x=>x.id===a)
+   const meter=Math.max(-1,...(w.meters||[]).map(m=>m.id))+1
+   w.meters??=[]
+   w.meters.push({id:meter,name:'信誉 · '+item,start:0})
+   p.motives=[{id:0,name:'想尽快办成',weight:1},{id:1,name:'需要先看到准备',weight:1}]
+   const evidence=add('task','准备'+item,{owners:[a],public:true,say:'准备工作做完了。'})
+   const request=add('ask','申请'+item,{owners:[a],targets:[b],say:'能支持我办这件事吗？',yes:'好，我们一起办。',no:'我还没把握，能先准备一下吗？',gain:1,once:true,changes:[{on:'yes',who:'peer',meter,delta:1}]})
+   rule('received','yes',request,a,90,request,a);p.rules.at(-1).motive=0
+   rule('received','yes',request,a,95,request,a)
+   p.rules.at(-1).checks=[{kind:'inbox',sender:a,ref:evidence,value:w.rounds}]
+   rule('received','no',request,a,89,request,a);p.rules.at(-1).motive=1
+   if(!player.endings?.length)player.endings=[{goal:'any',meter,op:'gte',value:1,title:'有人愿意一起办',text:'这次，你拿到了对方的支持。'},{goal:'any',title:'还没谈妥',text:'最后一次机会过去了，申请仍未得到同意。'}]
+   return parseDoc(w)
+  }
+  if(r==='cycle'&&unplanned){
+   w.rounds=6
    w.cycle={name:'班',phases:[{name:'发单',active:[b]},{name:'办理',active:[a]},{name:'交班',active:[]}]}
-   w.slots=2
-   w.people.find(x=>x.id===a).goal=3
+   w.slots=Math.max(2,w.slots||1)
+   if(fresh)w.people.find(x=>x.id===a).goal=3
    const notice=add('task',item+'通知',{owners:[b],cost:0,public:true,say:'本班可以接单。'})
    rule('always','task',notice,-1,9)
-   add('task','办理'+item,{owners:[a],directed:true,targets:[b],sizes:[1,2,3],gain:1,say:'我提交了办理申请。',checks:[{kind:'inbox',sender:b,ref:notice,value:1},{kind:'at',ref:w.places[0].id,value:1}]})
+   add('task','办理'+item,{owners:[a],directed:true,targets:[b],sizes:[1,2,3],gain:1,say:'我提交了办理申请。',checks:[{kind:'inbox',sender:b,ref:notice,value:1},{kind:'at',ref:w.people.find(x=>x.id===a).start,value:1}]})
    add('task','登记本班记录',{owners:[a],cost:1,say:'已经登记。'})
    return parseDoc(w)
   }

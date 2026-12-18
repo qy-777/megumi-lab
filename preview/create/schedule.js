@@ -17,25 +17,28 @@ function sheet(title,content,apply){
 export function timetable(d,commit){
  const defaultPhases=['准备','行动','休整'].map((name,i)=>({name,active:i===2?[]:d.people.map(p=>p.id)}))
  const phases=structuredClone(d.cycle?.phases||defaultPhases)
+ const original=[...phases]
  const count=d.cycle?d.rounds/phases.length:Math.max(1,Math.floor(d.rounds/3))
  const box=sheet('安排周期与阶段',
   '<p>每阶段占一步。勾选的人同时决定，步末一起结算。消息最快下一步可用。无人行动也会消耗一步。</p>'+
-  '<div class="grid"><label>周期名称<input id="cycleName" maxlength="24" value="'+e(d.cycle?.name??'天')+'"></label><label>重复几次<input type="number" min="1" max="12" value="'+count+'" id="repeats"></label></div>'+
+  '<div class="grid"><label>周期名称<input id="cycleName" maxlength="24" value="'+e(d.cycle?.name??'天')+'"></label><label>重复几次<input type="number" min="1" max="2147483647" value="'+count+'" id="repeats"></label></div>'+
   (cycleBudget?'<label class="inline"><input type="checkbox" id="refill" '+(d.cycle?.refill?'checked':'')+'>每个周期开始补满「'+e(d.resource)+'」</label><small>不勾选则全局共用。勾选后不结转余量，最后结算完不补。其他消耗品不补。</small>':'')+
   '<div id="phases"></div><button id="addPhase">＋ 阶段</button><p>每步重新分配行动名额，常规求助只能在紧接着的一步答复，记得安排接收者行动。</p><button id="flat">取消排期，恢复每步全员行动</button><p class="hint" id="schedulePreview"></p>',()=>{
    const name=find('#cycleName').value.trim(),n=+find('#repeats').value
    if(!name||phases.some(p=>!p.name.trim()))throw Error('请为周期与每个阶段起名')
-   if(!Number.isInteger(n)||total()<3||total()>12)throw Error('请用整数次重复，总步数为 3 至 12')
+   if(!Number.isInteger(n)||n<1||total()>2147483647)throw Error('请填写正整数，总步数须在整数范围内。')
+   const shifts=d.people.flatMap(x=>x.rules||[]).filter(x=>x.phase!=null)
+   if(shifts.some(x=>phases.indexOf(original[x.phase])<0))throw Error('有行为规则引用了移除的阶段，请先调整角色行为。')
    if(d.actions.some(a=>a.deadline>total()||a.checks?.some(c=>c.kind==='since'&&c.value>total())))throw Error('总步数过短，请先调整行动的开始或截止步数')
+   for(const rule of shifts)rule.phase=phases.indexOf(original[rule.phase])
    d.cycle={name,phases};if(find('#refill')?.checked)d.cycle.refill=true;d.rounds=total();commit()
  })
  const find=s=>box.querySelector(s),total=()=>+find('#repeats').value*phases.length
  function preview(){
-   find('#schedulePreview').textContent='共 '+total()+' 步（允许 3–12） · '+phases.map(p=>p.name+' '+(p.active.length?p.active.length+' 位':'仅结算')).join(' → ')
+   find('#schedulePreview').textContent='共 '+total()+' 步（检查时核对工作量） · '+phases.map(p=>p.name+' '+(p.active.length?p.active.length+' 位':'仅结算')).join(' → ')
  }
  function draw(){
    find('#phases').innerHTML=phases.map((p,i)=>'<section class="policy"><label>第 '+(i+1)+' 阶段<input data-phase="'+i+'" maxlength="32" value="'+e(p.name)+'"></label><div class="row">'+d.people.map(person=>'<label class="inline"><input type="checkbox" data-active="'+i+'" value="'+person.id+'" '+(p.active.includes(person.id)?'checked':'')+'>'+e(person.name)+'</label>').join('')+'</div><button data-cut="'+i+'" '+(phases.length<2?'disabled':'')+'>移除阶段</button></section>').join('')
-   find('#addPhase').disabled=phases.length>=12
    preview()
  }
  box.oninput=({target:t})=>{
@@ -47,7 +50,7 @@ export function timetable(d,commit){
   preview()
  }
  box.onclick=({target:t})=>{
-  if(t.id==='flat'){delete d.cycle;box.close();commit()}
+  if(t.id==='flat'){if(d.people.some(x=>x.rules?.some(r=>r.phase!=null)))return box.querySelector('[role=alert]').textContent='仍有角色行为指定了阶段，请先调整行为。';delete d.cycle;box.close();commit()}
   if(t.id==='addPhase'){phases.push({name:'新阶段',active:d.people.map(p=>p.id)});draw()}
   if(t.dataset.cut!=null){phases.splice(+t.dataset.cut,1);draw()}
  }

@@ -1,7 +1,7 @@
-import {describeChecks} from './checks.js'
+import {describeChecks,describeCondition} from './checks.js'
 import {supplies,goods,terms} from './stocks.js'
 import {describe} from './behavior.js'
-import {esc as e,get,photo} from './model.js'
+import {nativeConditions,esc as e,get,photo} from './model.js'
 export const tabs={world:'世界',places:'地点',people:'角色',actions:'行动',send:'导出'}
 const copy={places:'角色每步可去一个地点。移动会花掉这一步和你设定的资源。',people:'角色也可以是设备、组织或 Agent。切换主角即可换位试玩。其他人只按自己知道的情况行动。',actions:'在世界页设置每步行动数。可让多人复用同一项行动，或只让指定角色使用。'}
 export function editor(d,tab,open,playing,trade,pacts){
@@ -65,7 +65,8 @@ export function editor(d,tab,open,playing,trade,pacts){
  const world=overview+`<div class="panel"><h2>想让人体验什么？</h2>
  ${input('title','世界名称')}${input('intro','共用开场 · 所有人可见，建议第三人称',{area:true,placeholder:'例如，开演只剩十分钟，灯却灭了。'})}
  <div class="grid compact">${input('resource','消耗的资源叫什么')}${input('unit','目标用什么计量')}
- ${d.cycle?'<p>'+d.rounds+' 步 · '+(d.rounds/d.cycle.phases.length)+' '+e(d.cycle.name)+'</p>':num('rounds','总步数 · 3 至 12',12)}${num('travel','每次移动消耗多少资源')}</div>
+ ${d.cycle?'<p>'+d.rounds+' 步 · '+(d.rounds/d.cycle.phases.length)+' '+e(d.cycle.name)+'</p>':num('rounds','总步数 · 按世界工作量检查',2147483647)}${num('travel','每次移动消耗多少资源')}</div>
+ <button class="soft" data-dynamics="meters">个人数值 · ${d.meters?.length||'添加'}</button>
  <button class="soft" data-schedule>安排周期与阶段</button>${d.cycle?'<p>'+(d.rounds/d.cycle.phases.length)+' 轮 × '+d.cycle.phases.map(p=>e(p.name)+' · '+(p.active.map(id=>e(d.people.find(x=>x.id===id)?.name)).join('、')||'仅结算')).join(' → ')+'</p><small>'+(d.cycle.refill?'每轮补满'+resource+'。':'')+'新增角色或设备后请在排期里勾选其行动阶段。</small>':'<small>　默认每步全员行动，步末同时结算。</small>'}
  ${seat}
  <details class="scope" data-sheet="flow" ${open.has('flow')?'open':''}><summary>同时办几件事 · 消息送达 · 移动消耗</summary>
@@ -96,6 +97,9 @@ export function editor(d,tab,open,playing,trade,pacts){
        ${trade?'<button data-estimates="'+i+'">本人估值 · '+(x.estimates?.length||'可选')+'</button>':''}
        ${trade?sel(k+'reception','收信方式',[['standard','按世界规则'],['identity','跳过本人二次解码'],['faithful','收到原始符号']])+'<small>均遵守收件权限。收信处理无法找回未被察觉的消息。</small>':''}
        ${input(k+'opening','自己的开场 / 目标说明 · 可选，仅本人开场显示',{area:true,placeholder:'我负责检票。想办法在发车前核实两张票。'})}
+       <button data-endings="${i}">本人结局 · ${x.endings?.length||'添加短句'}</button>
+       <button class="soft" data-dynamics="motives" data-index="${i}">随机私人动机 · ${x.motives?.length||'设置'}</button>
+       ${x.motives?.length?'<p>'+x.motives.map(m=>e(m.name)+' × '+m.weight).join('　')+'<br>打开条件行为，设置不同动机下的选择。</p>':''}
        <h3 style="margin-top:20px">私下抽取的处境 · 以下两种说法都能改</h3>
        <p>可以把「愿意帮忙」改成符合题材的描述。每局抽取一次。默认策略下，自动角色有余力时会同意，没有余力或不够支付时会拒绝。真人可以自己决定。</p>
        <div class="grid">${input(k+'normal','有余力时的说明')}${input(k+'other','没余力时的说明')}</div>
@@ -109,7 +113,7 @@ export function editor(d,tab,open,playing,trade,pacts){
       <div class="hint">先申请，再决定是否授权。授权不会冻结或转移存量。双方按实付记账，已付部分无法撤销。此单只办一次，复制可另开一笔。</div>
       <div class="grid">${sel(q+'to','申请方 · 收取',who)}${sel(q+'from','提供方 · 付出',who)}
       ${sel(q+'asset','交付什么',goods(d).map(x=>[x.id,x.name]))}${num(q+'amount','最多交付几份 · 每次 1',9999)}
-      ${num(q+'wait','等几步后提醒',12)}${num(q+'reply','可答复几步',12)}${num(q+'term','同意后有效几步',12)}
+      ${num(q+'wait','等几步后提醒',9999)}${num(q+'reply','可答复几步',9999)}${num(q+'term','同意后有效几步',9999)}
       ${num(k+'cost','每项操作消耗的'+resource)}${num(q+'priority','争抢同一库存 · 大的优先')}</div>
       ${check(q+'claim','允许申请方获授权后主动支取')}
       <p>撤回优先于同轮同意，撤销优先于同轮支取。双方同时收付只算提供方的交付。普通交易先结算。成本不退。</p>
@@ -133,7 +137,7 @@ export function editor(d,tab,open,playing,trade,pacts){
       <small>只限制发出地点时，允许远程接受。接收人须在收到承诺的下一步决定，临时移动会错过。持有人要等这一步结算完才能重发同一报价。</small>
       ${input(k+'say','承诺时说什么')}
       <details class="scope" data-sheet="${id}.costs" ${open.has(id+'.costs')?'open':''}><summary>截止、条件和不可退回的成本</summary>
-      ${sel(k+'deadline','交割截止',[[0,'到世界结束'],...Array.from({length:Math.min(12,Math.max(0,d.rounds||0))},(_,i)=>[i+1,'第 '+(i+1)+' 步'])])}
+      ${d.rounds>60?num(k+'deadline','完成截止步 · 0 到世界结束',d.rounds):sel(k+'deadline','交割截止',[[0,'到世界结束'],...Array.from({length:Math.min(60,Math.max(0,d.rounds||0))},(_,i)=>[i+1,'第 '+(i+1)+' 步'])])}
       ${sel(k+'requires','接收者本人先完成',[[-1,'无需前置'],...d.actions.filter(a=>a!==x&&!a.pledge).map(a=>[a.id,a.name])])}
       ${joint(x,k,'sellerNeeds','报价人发出前必须等')}${joint(x,k,'needs','接收人接受前必须等')}
       <div class="grid compact">${num(k+'cost','承诺消耗 · '+resource)}${num(k+'price','尝试接受消耗 · '+resource)}</div>
@@ -143,20 +147,22 @@ export function editor(d,tab,open,playing,trade,pacts){
      const ask=x.kind==='ask'
      hint=(x.ownersTeam?x.ownersTeam+' · ':'')+(x.once?'仅一次 · ':'')+(ask?'请求别人':x.directed?'定向发送':'独自行动')+' · '+(x.public?'所有人可见':ask||x.directed?'双方可见':'仅自己可见')
      fields=`${input(k+'name','行动名称')}${sel(k+'kind','行动方式',[['ask','请求他人回应'],['task','直接行动 / 发消息']])}
-       <div class="row"><button data-checks="${i}" class="soft">条件 · ${x.checks?.length?(x.anyCheck?'任选一项':'全部满足')+' ('+x.checks.length+')':'添加限制'}</button>
+       <div class="row"><button data-checks="${i}" class="soft">条件 · ${x.condition?'编辑分组':x.checks?.length?(x.anyCheck?'任选一项':'全部满足')+' ('+x.checks.length+')':'添加限制'}</button>
        ${!ask?'<button class="soft" data-sizes="'+i+'">每次办几份 · '+(x.sizes?.join(' / ')||'单份')+'</button>':''}</div>
-       <small>${e(describeChecks(d,x.checks,x.anyCheck))}</small>
+       <small>${e(x.condition?describeCondition(d,x.condition):describeChecks(d,x.checks,x.anyCheck))}</small>
+       <button data-dynamics="changes" data-index="${i}">之后怎样 · 个人数值变化 ${x.changes?.length||''}</button>
        ${check(k+'public',ask?'全员可见请求、回复与收尾':'所有人可以看见这次行动')}
        ${multi(k+'owners','谁能发起')}${!ask?check(k+'directed','向指定对象发送（无需回复）'):''}
        ${ask||x.directed?multi(k+'targets','可以找谁（自动排除自己）'):''}
        ${sel(k+'place','发起地点',[[-1,'任何地点'],...where])}
-       ${ask?check(k+'near','发起时必须在同一地点，之后可远程回复'):''}
+       ${ask||x.directed?check(k+'near',ask?'发起时必须在同一地点，之后可远程回复':'只能发送给同一地点的对象'):''}
        ${check(k+'once','本人只可完成一次（换对象也算同一件事）')}
        ${sel(k+'requires','需要本人已完成某行动',[[-1,'无需前置行动'],...d.actions.filter(y=>y.id!==x.id&&!y.pledge).map(y=>[y.id,y.name])])}
        ${joint(x,k)}
-       ${!ask?sel(k+'hiddenBy','结算时才检查 · 指定角色或设备处于第一种私下状态才成功',[[-1,'正常结算'],...who])+'<small>执行者结算后立即知道成败，尝试仍消耗资源。公开消息只描述尝试。需等回执才知结果的规则仅限专业验真。</small>':''}
-       <details data-sheet="${k}timing" ${open.has(k+'timing')||x.every>1?'open':''}><summary>发起周期 · ${x.every>1?'每 '+x.every+' 步':'每步'}</summary><label>每隔多少个同步决策步开放一次<input type="number" min="1" max="12" data-field="${k}every" value="${x.every??1}"></label><small>从第 1 步起。填 2 则只在第 1、3、5…步可发起。回应和收尾按各自窗口。每步只结算一次。</small></details>
-       ${sel(k+'deadline','最晚第几步完成',[ [0,'到世界结束'],...Array.from({length:Math.min(12,Math.max(0,d.rounds||0))},(_,i)=>[i+1,'第 '+(i+1)+' 步'])])}
+       ${!ask&&nativeConditions?'<button class="soft" data-delay="'+i+'">'+(x.process?'发起后 '+x.process.duration+' 步复查':'立即结算 · 改为到期复查')+'</button>':''}
+       ${!ask?sel(k+'hiddenBy','结算时才检查 · 指定角色或设备处于第一种私下状态才成功',[[-1,'正常结算'],...who])+'<small>执行者在结果结算后得知成败，尝试仍消耗资源。公开消息只描述尝试。需等回执才知结果的规则仅限专业验真。</small>':''}
+       <details data-sheet="${k}timing" ${open.has(k+'timing')||x.every>1?'open':''}><summary>发起周期 · ${x.every>1?'每 '+x.every+' 步':'每步'}</summary><label>每隔多少个同步决策步开放一次<input type="number" min="1" max="9999" data-field="${k}every" value="${x.every??1}"></label><small>从第 1 步起。填 2 则只在第 1、3、5…步可发起。回应和收尾按各自窗口。每步只结算一次。</small></details>
+       ${d.rounds>60?num(k+'deadline','完成截止步 · 0 到世界结束',d.rounds):sel(k+'deadline','最晚第几步完成',[ [0,'到世界结束'],...Array.from({length:Math.min(60,Math.max(0,d.rounds||0))},(_,i)=>[i+1,'第 '+(i+1)+' 步'])])}
        <small>独自行动完成、请求获同意或按要求收尾后才算办成。拒绝与过期不算。</small>
        ${input(k+'say',ask?'发起时说什么':x.hiddenBy>=0?'尝试时发出的消息':'完成时留下的消息')}
        <div class="grid compact">${num(k+'cost',(x.sizes?'每份消耗 · ':'发起消耗 · ')+resource)}${num(k+'gain',(x.sizes?'每份成功获得 · ':'完成获得 · ')+unit)}</div>
@@ -184,7 +190,7 @@ export function editor(d,tab,open,playing,trade,pacts){
  <small>本地服务只能在这台电脑打开。其他人需要自己运行兼容的 Lab。</small></div>`
  const add=tab==='actions'?'<div class="row"><button class="soft" data-add="ask">＋ 新增请求</button><button data-add="task">＋ 直接行动 / 发消息</button>'+(trade?'<button data-add="deal">＋ 交易或赠与</button>':'')+(pacts?'<button data-add="pledge">＋ 分次授权</button>':'')+'</div>':'<button class="soft" data-add="'+tab+'">＋ 新增'+tabs[tab]+'</button>'
  return `<div class="bar"><b>${e(d.title)}</b><div class="row"><button data-do="home">作品库</button><button data-do="save">保存</button><button data-do="check">检查</button><button class="primary" data-do="test">${playing?'继续试玩':'试玩 →'}</button></div></div>
- <div class="row levels"><button data-do="guide">引导搭建</button><b>可视编辑</b><button data-do="source">专业声明</button></div>
+ <div class="row levels"><button data-do="guide">引导搭建 · 谁想做什么</button><b>可视编辑</b><button data-do="source">专业声明</button></div>
  <div class="pills">${Object.entries(tabs).map(([k,v])=>'<button data-tab="'+k+'" class="'+(tab===k?'selected':'')+'">'+v+(Array.isArray(d[k])?' '+d[k].length:'')+'</button>').join('')}</div><div id="scale" class="muted"></div><div id="issues"></div>
  ${['world','people','actions'].includes(tab)?'<div class="row"><button data-do="stocks">资源与目标 · '+(d.stock?.length||0)+'</button><small>'+e((d.stock||[]).map(s=>s.name).join(' · ')||'可选 · 设置个人存量和消耗')+'</small></div>':''}
  ${tab==='world'?world:tab==='send'?send:`<div class="spread" style="margin-top:20px"><h2>${tabs[tab]}</h2>${add}</div>

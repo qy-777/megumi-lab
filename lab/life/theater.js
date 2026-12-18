@@ -1,3 +1,4 @@
+import {workshopShelf} from './shelf.js'
 import {checkout} from './checkout.js'
 
 // The live view uses only the player's prefix. The terminal record unlocks the debrief.
@@ -62,10 +63,7 @@ export function theater({root,stories,catalog,modal,esc,download,notify,showLife
   }
   // One shelf regardless of how many stories are installed.
   const shelf=[...items,{id:'watch',title:'雾港夜航',tag:'救援',hook:'最后一班船要走了。你收到的雾情，和码头听到的一样吗？'}]
-  const workshop={id:'night-market',title:'夜市停电',tag:'资源争夺',role:'小岚',art:'./preview/night.svg',
-    prompt:'最后一块电池，给谁？',hook:'今晚的片子还没交，直播车断了电。隔壁阿泽的冷柜也停了。仓库只剩一块电池，你是先去拿，还是等他查完温度？',
-    play:'./preview/create/?demo=night&mode=play',edit:'./preview/create/?demo=night&mode=edit'}
-  shelf.push(workshop)
+  shelf.push(...workshopShelf)
   let cursor=shelf.length-1
   function gallery(){
     const story=shelf[cursor]

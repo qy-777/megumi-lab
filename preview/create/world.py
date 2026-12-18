@@ -38,13 +38,26 @@ def predicates(d,clauses,at,policy=False,any_mode=False):
         check(type(value) is int and 0<=value<=9999 and type(ref) is int,at,'请检查条件数量和对象')
         if kind=='here':ok=any(p['id']==ref for p in d['people'])
         elif kind=='at':ok=any(p['id']==ref for p in d['places'])
+        elif kind=='meter':ok=any(x['id']==ref for x in d.get('meters',[]))
         elif kind=='goods':ok=any(p['id']==ref and (policy or p['type']=='goods') for p in d.get('stock',[]))
         elif kind=='done':ok=any(a.get('id',i)==ref and a['kind']!='pledge' for i,a in enumerate(d['actions']))
-        elif kind=='inbox':ok=any(a.get('id',i)==ref and (a['kind']=='ask' or a['kind']=='task' and a['public']) for i,a in enumerate(d['actions'])) and any(p['id']==row.get('sender') for p in d['people']) and 1<=value<=12
+        elif kind=='inbox':ok=any(a.get('id',i)==ref and (a['kind']=='ask' or a['kind']=='task' and (a['public'] or a.get('directed'))) for i,a in enumerate(d['actions'])) and any(p['id']==row.get('sender') for p in d['people']) and 1<=value<=9999
         elif kind=='since':ok=1<=value<=d['rounds']
         else:ok=kind=='score' or (policy and kind=='energy')
         check(ok,at,'组合条件的类型、范围或对象已失效，请检查')
     if not policy and not any_mode:check(sum(x['kind']=='inbox' for x in clauses)<=1,at,'行动门禁当前最多一条送达证据')
+
+def leaves(tree,depth=0):
+    if not tree and depth==0:return
+    check(type(tree) is dict and depth<16,'actions','条件分组不能超过 16 层')
+    if 'kind' in tree:
+        yield tree
+        return
+    check(len(tree)==1 and next(iter(tree)) in ('all','any','not'),'actions','条件组结构无效')
+    op,items=next(iter(tree.items()))
+    if op=='not':items=[items]
+    check(isinstance(items,list) and items,'actions','条件组不可为空')
+    for node in items:yield from leaves(node,depth+1)
 
 def validate_rules(d,by_id):
     people={p['id'] for p in d['people']}
@@ -55,6 +68,8 @@ def validate_rules(d,by_id):
         for j,r in enumerate(rules):
             def valid(ok,why):check(ok,path,f'第 {j+1} 条行为 · '+why)
             valid(type(r) is dict,'格式损坏')
+            if 'motive' in r:valid(type(r['motive']) is int and r['motive'] in [x['id'] for x in p.get('motives',[])],'请重新选择本人的动机')
+            if 'phase' in r:valid(type(r['phase']) is int and 0<=r['phase']<len(d.get('cycle',{}).get('phases',[])),'阶段已移除，请重新排期')
             predicates(d,r.get('checks',[]),path,True)
             valid(r.get('when') in ('sentYes','stock','above','below','always','ready','busy','low','seen','rejected','accepted','here','done','received'),'请重新选择条件')
             for key in ('peer','action','place','value','priority','weight','source','event'):
@@ -62,9 +77,10 @@ def validate_rules(d,by_id):
             valid(0<=r['value']<=9999 and 1<=r['priority']<=99 and 1<=r['weight']<=99,'优先级和权重须在 1 到 99 内')
             if r['when'] in ('stock','above','below'):valid(r.get('stock') in [x['id'] for x in d.get('stock',[])],'请指定资源')
             kind=r.get('kind')
-            valid(kind in PLEDGE+('ask','task','yes','no','hold','finish','move','idle','offer','take','pass'),'请选择行动')
+            valid(kind in PLEDGE+('ask','task','cancel','yes','no','hold','finish','move','idle','offer','take','pass'),'请选择行动')
             valid(all(r[k]==-1 or r[k] in people-{p['id']} for k in ('peer','source')),'指定的对象已删除或是自己')
-            valid(r['action']==-1 or r['action'] in by_id and by_id[r['action']]['kind']==('pledge' if kind in PLEDGE else 'task' if kind=='task' else 'deal' if kind in ('take','pass','offer') else 'ask'),'行动已删除或类型已变')
+            valid(r['action']==-1 or r['action'] in by_id and by_id[r['action']]['kind']==('pledge' if kind in PLEDGE else 'task' if kind in ('task','cancel') else 'deal' if kind in ('take','pass','offer') else 'ask'),'行动已删除或类型已变')
+            if kind=='cancel' and r['action']!=-1:valid(by_id[r['action']].get('process',{}).get('cancel'),'该行动不允许取消')
             if r['when']=='done' or r['event']!=-1:valid(r['event'] in by_id,'请选择要检查的行动')
             if kind=='hold' and r['action']!=-1:valid(by_id[r['action']].get('hold'),'请先给该请求设置待确认回复')
             if kind=='move':valid(r['place'] in [x['id'] for x in d['places']],'目的地已删除')
@@ -76,7 +92,15 @@ def validate(d):
     def text(x,at):
         check(type(x) is str and 0<len(x.strip())<=120,at,'请填写文字，最多 120 字')
     text(d['title'],'title')
-    number(d['rounds'],'rounds',3,12)
+    number(d['rounds'],'rounds',1,2**31-1)
+    def catalog(rows,path,key):
+        check(type(rows) is list and len(rows)<=16,path,'每组最多 16 项')
+        check(len({x['id'] for x in rows})==len(rows)==len({x['name'].strip() for x in rows}),path,'编号或名称不能重复')
+        for x in rows:
+            number(x['id'],path,0,999999)
+            number(x[key],path,1 if key=='weight' else -9999,9999)
+            text(x['name'],path)
+    catalog(d.get('meters',[]),'people','start')
     number(d['travel'],'travel')
     number(d.get('slots',1),'slots',1,8)
     number(d.get('detection',100),'detection',0,100)
@@ -99,12 +123,16 @@ def validate(d):
         check(type(cycle.get('refill',False)) is bool,'rounds','请检查资源补满设置')
         phases=cycle['phases']
         text(cycle['name'],'rounds')
-        check(1<=len(phases)<=12 and d['rounds']%len(phases)==0,'rounds','周期须完整覆盖总步数')
+        check(len(phases)>0 and d['rounds']%len(phases)==0,'rounds','周期须完整覆盖总步数')
         for phase in phases:
             text(phase['name'],'rounds')
             check(isinstance(phase['active'],list) and set(phase['active'])<=people,'rounds','阶段安排含已删除实体，请重新排期')
     for i,r in enumerate(d['people']):
         at=f'people.{i}.'
+        for ending in r.get('endings',[]):
+            check(ending['goal'] in ('any','met','missed') and ending['title'].strip() and ending['text'].strip(),at+'name','请补全结局条件和文字')
+            if 'meter' in ending:check(ending['meter'] in [x['id'] for x in d.get('meters',[])] and ending.get('op') in ('gte','lt') and type(ending.get('value')) is int,at+'name','结局引用的数值无效')
+        catalog(r.get('motives',[]),at+'name','weight')
         check(r['start'] in locations,at+'start','请选择一个存在的起点')
         check(r['mode'] in ('ask','task','wait'),at+'mode','请选择自主策略')
         number(r['energy'],at+'energy',1)
@@ -146,6 +174,14 @@ def validate(d):
         if goal!=-1:
             check(goal in by_id and by_id[goal]['kind']!='pledge' and p['id'] in (by_id[goal]['owners'] or people),
                 f'people.{i}.mission','本人无法发起目标行动，请修改目标或发起范围')
+    def require_owner(ref,owners,at):
+        src=by_id.get(ref)
+        check(src and src['kind']!='pledge' and set(owners).issubset(src['owners'] or people),at,'本人完成条件引用了无权发起的行动，请核对双方发起范围')
+    for i,p in enumerate(d['people']):
+        for rule in p.get('rules',[]):
+            if rule['when']=='done':require_owner(rule['event'],[p['id']],f'people.{i}.rules')
+            for c in rule.get('checks',[]):
+                if c['kind']=='done':require_owner(c['ref'],[p['id']],f'people.{i}.rules')
     visited=set()
     for i,a in enumerate(d['actions']):
         at=f'actions.{i}.'
@@ -157,7 +193,24 @@ def validate(d):
                 check(all(set(a['targets'] or people)-{n} for n in a['owners'] or people),at+'name','每位发起者需有一个本人以外的目标')
         if 'every' in a:
             check(a['kind'] in ('task','ask'),at+'name','只有独立行动和求助可设置周期')
-            number(a['every'],at+'every',1,12)
+            number(a['every'],at+'every',1,9999)
+        # Legacy "requires" may be attached to a shared action. The original
+        # target must exist, and at least one initiator must own both actions.
+        # visit() and the owner intersection below validate this separately.
+        for c in a.get('checks',[])+list(leaves(a.get('condition'))):
+            if c['kind']=='done':require_owner(c['ref'],a['owners'] or people,at+'name')
+        if 'condition' in a:
+            check(a['kind'] in ('task','ask') and a['condition'] and not a.get('checks'),at+'name','请选择一组行动条件')
+            for leaf in leaves(a['condition']):
+                check(leaf['kind'] not in ('here','energy'),at+'name','同场和硬预算在行动卡单独设置')
+                predicates(d,[leaf],at+'name')
+        if 'process' in a:
+            proc=a['process']
+            check(a['kind']=='task' and not a.get('directed') and not a.get('sizes'),at+'name','到期复查限非定向单份行动。请分开设置发送与后续处理。')
+            number(proc['duration'],at+'name',1,9999)
+            check(type(proc['cancel']) is bool,at+'name','请选择是否允许取消')
+            for field in ('failure','cancelGain','minimum'):number(proc[field],at+'name',-9999,9999)
+            check(proc['meter']==-1 or any(x['id']==proc['meter'] for x in d.get('meters',[])),at+'name','请重新选择复查数值')
         if a.get('checks'):
             check(a['kind'] in ('task','ask'),at+'name','此类行动不支持额外门禁')
             predicates(d,a['checks'],at+'name',any_mode=a.get('anyCheck'))
@@ -184,6 +237,11 @@ def validate(d):
         for key in ('owners','targets'):
             ids=a[key]
             check(type(ids) is list and len(ids)==len(set(ids)) and set(ids)<=people,at+key,'请重新选择参与者')
+        for change in a.get('changes',[]):
+            tags=['task'] if a['kind']=='task' else ['ask','yes','no']+(['finish'] if a['follow'] else []) if a['kind']=='ask' else []
+            check(change['on'] in tags and change['who'] in (['self','peer'] if a.get('directed') or a['kind']=='ask' else ['self']),at+'name','变化的时机或接收者无效，请检查行动方式')
+            check(change['meter'] in [x['id'] for x in d.get('meters',[])],at+'name','请重新选择个人数值')
+            number(change['delta'],at+'name',-9999,9999)
         number(a['cost'],at+'cost')
         number(a['gain'],at+'gain')
         text(a['say'],at+'say')
@@ -192,7 +250,7 @@ def validate(d):
             check(o['from'] in people and o['to'] in people and o['from']!=o['to'],at+'pledge.from','请指定不同的申请方与提供方')
             check(o['asset'] in [x['id'] for x in stock if x['type']=='goods'],at+'pledge.asset','需要已配置的可转交物品')
             check(not (a['public'] or a.get('requires',-1)!=-1 or a.get('needs') or a.get('spend') or a['gain'] or a['reward'] or a['owners'] or a['targets'] or a['place']!=-1 or a['near'] or a.get('deadline')),at+'name','授权使用独立双方、金额和期限，请勿叠加普通行动条件')
-            for k in ('amount','term','reply','wait'):number(o[k],at+'pledge.'+k,1,9999 if k=='amount' else 12)
+            for k in ('amount','term','reply','wait'):number(o[k],at+'pledge.'+k,1,9999)
             number(o['priority'],at+'pledge.priority')
             check(o['wait']<=o['reply'],at+'pledge.wait','提醒时限不能晚于答复期限')
         if a['kind']=='deal':
@@ -240,13 +298,19 @@ def compile_world(d):
     pairs={}
     accounts,exchanges,pledges={},{},{}
     slots=d.get('slots',1)
-    if any(c['kind']=='since' for a in d['actions'] for c in a.get('checks',[])):
+    processes=[]
+    if any(c['kind']=='since' for a in d['actions'] for c in a.get('checks',[])+list(leaves(a.get('condition')))):
         initial['calendar']=1
         effects.append(dict(add={'calendar':1}))
     traces={}
     def cost_map(tag,idx,cost):
         extra=costs_for(d,tag,idx)
         return {'slot':1,**({'energy':cost} if cost else {}),**extra}
+    def apply_changes(a,tag,owner,target,add):
+        for row in a.get('changes',[]):
+            if row['on']==tag:
+                key='meter'+str(row['meter'])+(owner if row['who']=='self' else target)
+                add[key]=add.get(key,0)+row['delta']
     def family(i,a):
         owners=[n for n,r in zip(names,roles) if not a['owners'] or r['id'] in a['owners']]
         targets=[n for n,r in zip(names,roles) if (not a['targets'] or r['id'] in a['targets']) and any(n!=x for x in owners)]
@@ -260,6 +324,9 @@ def compile_world(d):
                 fields.update(public=True,signal={n:signal((kind,i,n)) for n in recv})
             else:fields['signal']=signal((kind,i,recv[0]))
             if slots>1:fields['max_per_step']=1
+            changes=fields.get('add',{})
+            apply_changes(a,kind,'{owner}','{target}',changes)
+            if changes:fields['add']=changes
             pairs[name]=dict(owners=send,targets=recv,cost=cost_map(kind,i,cost),**fields)
             for n in send:
                 for m in recv:
@@ -287,7 +354,7 @@ def compile_world(d):
 
     def put(n,tag,idx,peer,cost,gate=None,effect=None,private=False,quantity=None):
         aid='a'+str(len(acts))
-        target=None if tag=='move' or tag in PLEDGE[1:] else signal((tag,idx,peer,quantity) if quantity else (tag,idx,peer))
+        target=None if tag in ('move','cancel') or tag in PLEDGE[1:] else signal((tag,idx,peer,quantity) if quantity else (tag,idx,peer))
         fees=cost_map(tag,idx,cost)
         if quantity:
             fees={k:v if k=='slot' else v*quantity for k,v in fees.items()}
@@ -302,6 +369,11 @@ def compile_world(d):
                 others=[k for k in names if k not in groups[aid]]
                 if others:traces[aid]=others
         if gate:gates[aid]=gate
+        if tag in ('task','ask','yes','no','finish') and d['actions'][idx].get('changes') and not d['actions'][idx].get('process'):
+            effect=dict(effect or {})
+            add=dict(effect.get('add',{}))
+            apply_changes(d['actions'][idx],tag,n,peer,add)
+            if add:effect['add']=add
         if effect:effects.append(dict(actions=[aid],**effect))
         return aid
     for n,p in zip(names,roles):
@@ -317,6 +389,15 @@ def compile_world(d):
                 initial[visible_goal]=x['target'].get(n,0)
         initial.update({'loc'+n:p['start'],'score'+n:0,'ready'+n:0,'goal'+n:p['goal']})
         visible[n]=['loc'+n,'score'+n,'ready'+n,'goal'+n]
+        for x in d.get('meters',[]):
+            field='meter'+str(x['id'])+n
+            visible[n].append(field)
+            initial[field]=x['start']
+        if p.get('motives'):
+            field='motive'+n
+            visible[n].append(field)
+            initial[field]=0
+            draws[field]=dict(rows={'*':{'type'+str(x['id']):dict(weight=x['weight'],state={field:x['id']}) for x in p['motives']}})
         if p.get('reception'):actors[n]['reception']=p['reception']
         for key,account in accounts.items():
             if account['owner']==n:visible[n].extend([key,'want'+key])
@@ -338,9 +419,13 @@ def compile_world(d):
         initial[key]=1
         for fields in visible.values():fields.append(key)
         effects.extend([dict(below={key:period},add={key:1}),dict(at_least={key:period},set_state={key:1})])
+    # A shared follow-up can explicitly read the initiator's own prior flag
+    # even when that initiator cannot set it. Keep just these read dependencies.
+    required={(owner,a['requires']) for a in d['actions'] if a.get('requires',-1)!=-1
+              for owner in (a['owners'] or [p['id'] for p in roles])}
     # One private completion flag per initiator and authored action, independent of recipient.
     for i,a in enumerate(d['actions']):
-        use_family=d.get('format')=='megumi-lab-creator/2' and a['kind']=='ask' and not (a.get('hold') or a.get('trace') or a.get('checks'))
+        use_family=d.get('format')=='megumi-lab-creator/2' and a['kind']=='ask' and not (a.get('hold') or a.get('trace') or a.get('checks') or a.get('condition'))
         if use_family:family(i,a)
         if a['kind']=='pledge':
             o=a['pledge']
@@ -374,9 +459,11 @@ def compile_world(d):
         for n,r in zip(names,roles):
             done=f'done{n}_{a.get("id",i)}'
             pending=f'pending{n}_{a.get("id",i)}'
-            initial[done]=0
-            visible[n].append(done)
-            if a['owners'] and r['id'] not in a['owners']:continue
+            eligible=a['kind']!='pledge' and (not a['owners'] or r['id'] in a['owners'])
+            if eligible or (r['id'],a.get('id',i)) in required or d.get('completionLayout')=='dense':
+                initial[done]=0
+                visible[n].append(done)
+            if not eligible:continue
             gate={}
             if a.get('once'):
                 gate['below']={done:1}
@@ -413,6 +500,32 @@ def compile_world(d):
                 continue
             if a.get('every',1)>1:gate.setdefault('below',{})['cycle'+str(a['every'])]=2
             clauses=a.get('checks',[])
+            def received_clause(c):
+                ref,value=c['ref'],c['value']
+                j=next(j for j,src in enumerate(d['actions']) if src.get('id',j)==ref)
+                sender='r'+str(c['sender'])
+                check(sender!=n,'actions','不能接收自己的求助，请指定发起范围')
+                src=d['actions'][j]
+                check(not src['owners'] or c['sender'] in src['owners'],'actions','证据发送者须有权发起对应行动')
+                tag=('task',j,None) if src['kind']=='task' else ('ask',j,n)
+                if src['kind']=='task':
+                    peer=n if src.get('directed') else None
+                    if peer:check(not src['targets'] or r['id'] in src['targets'],'actions','本席不在这条定向消息的接收范围')
+                    tags=[('task',j,peer,q) for q in src['sizes']] if src.get('sizes') else [('task',j,peer)]
+                else:tags=[tag]
+                return dict(sender=sender,symbols=[str(signal(x)) for x in tags],within=value)
+            def compile_condition(node):
+                if 'not' in node:return {'not':compile_condition(node['not'])}
+                for op in ('all','any'):
+                    if op in node:return {op:[compile_condition(x) for x in node[op]]}
+                kind,ref,value=node['kind'],node['ref'],node['value']
+                if kind=='inbox':return dict(received=received_clause(node))
+                field={'at':f'at{n}_{ref}','meter':'meter'+str(ref)+n,'score':'score'+n,'goods':'s'+str(ref)+n,'done':f'done{n}_{ref}','since':'calendar'}[kind]
+                return dict(at_least={field:1 if kind in ('done','at') else value})
+            if a.get('condition'):gate['condition']=compile_condition(a['condition'])
+            if a.get('process') and a.get('anyCheck') and clauses:
+                gate['condition']=compile_condition({'any':clauses})
+                clauses=[]
             variants=[]
             base=gate
             for clauses in ([[c] for c in clauses] if clauses and a.get('anyCheck') else [clauses]):
@@ -426,26 +539,41 @@ def compile_world(d):
                         check('r'+str(ref)!=n,'actions','同地条件不可指定发起者本人，请缩小范围')
                         present.append('r'+str(ref))
                     elif kind=='inbox':
-                        j=next(j for j,src in enumerate(d['actions']) if src.get('id',j)==ref)
-                        sender='r'+str(c['sender'])
-                        check(sender!=n,'actions','不能接收自己的求助，请指定发起范围')
-                        src=d['actions'][j]
-                        check(not src['owners'] or c['sender'] in src['owners'],'actions','证据发送者须有权发起对应行动')
-                        tag=('task',j,None) if src['kind']=='task' else ('ask',j,n)
-                        if src['kind']=='task':
-                            peer=n if src.get('directed') else None
-                            if peer:check(not src['targets'] or r['id'] in src['targets'],'actions','本席不在这条定向消息的接收范围')
-                            tags=[('task',j,peer,q) for q in src['sizes']] if src.get('sizes') else [('task',j,peer)]
-                        else:tags=[tag]
-                        gate['received']=dict(sender=sender,symbols=[str(signal(x)) for x in tags],within=value)
+                        gate['received']=received_clause(c)
                     else:
-                        field={'score':'score'+n,'goods':'s'+str(ref)+n,'done':f'done{n}_{ref}','since':'calendar'}[kind]
+                        field={'meter':'meter'+str(ref)+n,'score':'score'+n,'goods':'s'+str(ref)+n,'done':f'done{n}_{ref}','since':'calendar'}[kind]
                         needed=gate.setdefault('at_least',{})
                         needed[field]=max(needed.get(field,0),1 if kind=='done' else value)
                 variants.append((gate,present))
             success=dict(add={'score'+n:a['gain']},set_state={done:1})
             private=not a['public']
             if a['kind']=='task':
+                if a.get('process'):
+                    proc=a['process']
+                    suffix=f'{n}_{i}'
+                    timer='timer'+suffix
+                    ok,bad,abort=['proc'+x+suffix for x in ('OK','Fail','Cancel')]
+                    for field in (timer,ok,bad,abort):
+                        initial[field]=0
+                        visible[n].append(field)
+                    (gate,present),=variants
+                    gate.setdefault('below',{})[timer]=1
+                    gate['remaining']=d['rounds']-deadline+proc['duration']+1
+                    task=put(n,'task',i,None,a['cost'],gate,private=private)
+                    if present:meetings[task]=dict(require=sorted(set(present)))
+                    add={'score'+n:a['gain'],ok:1}
+                    apply_changes(a,'task',n,None,add)
+                    process=dict(timer=timer,start=task,duration=proc['duration'],success={done:1},
+                                 success_add=add,failure_add={bad:1,'score'+n:proc['failure']})
+                    if proc['cancel']:
+                        process['cancel']=put(n,'cancel',i,None,0,dict(at_least={timer:1}))
+                        process['cancel_add']={abort:1,'score'+n:proc['cancelGain']}
+                    limits={}
+                    if a.get('hiddenBy',-1)!=-1:limits['readyr'+str(a['hiddenBy'])]=1
+                    if proc['meter']!=-1:limits['meter'+str(proc['meter'])+n]=proc['minimum']
+                    if limits:process['at_least']=limits
+                    processes.append(process)
+                    continue
                 if a.get('hiddenBy',-1)!=-1:
                     success['at_least']={'readyr'+str(a['hiddenBy']):1}
                     receipt=f'ack{n}_{i}'
@@ -458,7 +586,8 @@ def compile_world(d):
                         outcome=dict(success,add={**success['add'],'score'+n:a['gain']*(q or 1)})
                         for gate,present in variants:
                             task=put(n,'task',i,peer,a['cost'],gate,outcome,private,q)
-                            if present:meetings[task]=dict(require=sorted(set(present)))
+                            required=present+([peer] if peer and a['near'] else [])
+                            if required:meetings[task]=dict(require=sorted(set(required)))
                 continue
             for m,b in zip(names,roles):
                 if m==n or a['targets'] and b['id'] not in a['targets']:continue
@@ -496,6 +625,7 @@ def compile_world(d):
         if a['public'] and a.get('needs'):
             for n in names:
                 key=f'done{n}_{a.get("id",i)}'
+                if key not in initial:continue
                 for fields in visible.values():
                     if key not in fields:fields.append(key)
         for dep in a.get('needs',[])+a.get('sellerNeeds',[]):
@@ -503,11 +633,12 @@ def compile_world(d):
             for fields in visible.values():
                 if key not in fields:fields.append(key)
     edges=[dict(source=n,target=m,detection=d.get("detection",100)/100,disclosure=1) for n in names for m in names if m!=n]
-    runtime=dict(phases=[dict(id=f'step{i}',active=names) for i in range(d['rounds'])],
+    short='cycle' not in d and d['rounds']<=12
+    runtime=dict(phases=[dict(id=f'step{i}',active=names) for i in range(d['rounds'] if short else 1)],
         renewable=['slot'],initial_state=initial,visible_fields=visible,initial_distribution=draws,
         groups=groups,channels=channels,effects=effects,availability=gates,
         social=dict(positions={n:'loc'+n for n in names},requests=requests,meetings=meetings))
-    raw=dict(rounds=1,signal_count=max(2,len(signals)),actors=actors,noise=[1,1,1],actions=acts,
+    raw=dict(rounds=1 if short else d['rounds'],signal_count=max(2,len(signals)),actors=actors,noise=[1,1,1],actions=acts,
              edges=edges,runtime=runtime)
     if d.get('cycle'):
         phases=d['cycle']['phases']
@@ -534,15 +665,18 @@ def compile_world(d):
         runtime['mutex']=mutex
     if accounts:
         runtime['systems']=dict(accounts=accounts,exchanges=exchanges)
+    if processes:runtime.setdefault('systems',{})['processes']=processes
     if pledges:runtime['systems']['commitments']=pledges
     if pairs:raw['blueprint']={'pairs':pairs}
     try:w=World.from_yaml(json.dumps(raw))
     except Exception as exc:
+        if 'initial state exceeds replay capacity' in str(exc):raise Problem('actions','初始状态超出 SDK 重放容量，请缩小行动的发起范围或减少个人数值。') from exc
         if 'sandbox' in str(exc).lower() or type(exc).__name__=='SandboxLimitError':
+            if 'max_turns' in str(exc):raise Problem('rounds',f'当前 SDK 拒绝了 {d["rounds"]} 步的安排：{str(exc)[:120]}') from exc
             advice='请缩小发起人或对象范围，或减少人数、步数与行动。'
             if pairs and len(signals)>32:
                 advice='公开请求的每个阶段都要区分对象。可减少步数、缩小参与范围或减少其他行动。'
-            raise Problem('actions',f'当前展开为 {sum(map(len,menu.values()))} 个动作、{len(signals)} 个信号。超出沙箱限制。'+advice) from exc
+            raise Problem('actions',f'当前共 {d["rounds"]} 步，展开为 {sum(map(len,menu.values()))} 个动作、{len(signals)} 个信号。超出沙箱限制。'+advice+' '+str(exc)[:120]) from exc
         raise
     return w,names,menu,signals
 
@@ -577,6 +711,8 @@ class Local(SeatPolicy):
         v=info['visible']
         n=self.name
         def applies(r):
+            if 'motive' in r and v['motive'+n]!=r['motive']:return False
+            if 'phase' in r and info['turn']%self.width!=r['phase']:return False
             when=r['when']
             source='r'+str(r['source'])
             if when=='always':return True
@@ -604,6 +740,7 @@ class Local(SeatPolicy):
             if k=='at':return v['loc'+n]==ref
             if k=='here':return 'r'+str(ref) in (info.get('present') or [])
             if k=='since':return info['turn']+1>=num
+            if k=='meter':return v['meter'+str(ref)+n]>=num
             if k=='score':return v['score'+n]>=num
             if k=='done':return bool(v[f'done{n}_{ref}'])
             if k=='inbox':
@@ -722,6 +859,7 @@ def snapshot(w,s,n,menu,signals,d):
             continue
         if not view.active or kind=='move' and location==a['index']:continue
         rule=None if kind=='move' else d['actions'][a['index']]
+        if kind=='cancel':continue
         if kind in PLEDGE:continue # avoid revealing unreceived requests through hints
         if kind in ('take','pass'):
             sender=next(j for j,r in enumerate(d['people']) if 'r'+str(r['id'])==a['peer'])
@@ -751,6 +889,9 @@ def snapshot(w,s,n,menu,signals,d):
             ident=rule.get('id',a['index'])
             deadline=rule.get('deadline') or d['rounds']
             duration=1 if kind in ('task','take') else 3 if rule['follow'] else 2
+            if rule.get('process'):
+                duration+=rule['process']['duration']
+                if v[f"timer{n}_{a['index']}"]:reasons.append('仍在办理，等到期或取消后再发起')
             if info.turn+duration>deadline:reasons.append(f'第 {deadline} 步截止，已来不及完成')
             for dep in rule.get('sellerNeeds' if kind=='offer' else 'needs',[]):
                 if not v[f"doner{dep['person']}_{dep['action']}"]:
@@ -767,6 +908,7 @@ def snapshot(w,s,n,menu,signals,d):
                 title=next(row['name'] for j,row in enumerate(d['actions']) if row.get('id',j)==parent)
                 reasons.append('本人需先完成「'+title+'」')
             if kind!='take' and rule['place'] not in (-1,location):reasons.append('需前往指定地点')
+        if kind=='task' and rule.get('directed') and rule['near'] and a['peer'] not in (info.present or []):reasons.append('发送时需与对象同地')
         if kind=='ask':
             if rule['near'] and a['peer'] not in (info.present or []):reasons.append('需要双方同地')
             if any(x['action']==k and x['status']=='waiting' for x in info.requests or []):reasons.append('还在等回复')
@@ -775,7 +917,7 @@ def snapshot(w,s,n,menu,signals,d):
     progress=[dict(**dep,done=bool(v[f"doner{dep['person']}_{dep['action']}"]))
               for a in d['actions'] if a['public'] for dep in a.get('needs',[])]
     milestones={str(i):[f"r{p['id']}" for p in d['people']
-                        if v[f"doner{p['id']}_{a.get('id',i)}"]]
+                        if (not a['owners'] or p['id'] in a['owners']) and v[f"doner{p['id']}_{a.get('id',i)}"]]
                 for i,a in enumerate(d['actions']) if a['public'] and a.get('needs')}
     receipts=[]
     for row in info.exchange_receipts or []:
@@ -789,25 +931,43 @@ def snapshot(w,s,n,menu,signals,d):
         for item in choices:
             item['fees']={k:v*item.get('quantity',1) for k,v in costs_for(d,item['kind'],item.get('index')).items()}
     ledger={}
+    if info.turn==d['rounds']:
+        for ending in next(x for x in d['people'] if 'r'+str(x['id'])==n).get('endings',[]):
+            if ending['goal']!='any' and objectives(v,n) is not (ending['goal']=='met'):continue
+            if 'meter' in ending and (v['meter'+str(ending['meter'])+n]>=ending['value'])!=(ending['op']=='gte'):continue
+            ledger['ending']=dict(title=ending['title'],text=ending['text'])
+            break
+    pending={}
+    for i,rule in enumerate(d['actions']):
+        suffix=f'{n}_{i}'
+        if 'timer'+suffix in v:
+            timer=int(v['timer'+suffix])
+            pending[str(i)]=dict(due=timer+1 if timer else None,success=int(v['procOK'+suffix]),failure=int(v['procFail'+suffix]),cancel=int(v['procCancel'+suffix]))
+    if pending:ledger['processes']=pending
+    if 'motive'+n in v:ledger['motive']=int(v['motive'+n])
+    if d.get('meters'):ledger['meters']={str(x['id']):int(v['meter'+str(x['id'])+n]) for x in d['meters']}
     if d.get('cycle'):ledger['active']=bool(view.active)
     acks={str(j):int(v[f'ack{n}_{j}']) for j in range(len(d['actions'])) if f'ack{n}_{j}' in v}
     if acks:ledger['acks']=acks
     if any(a['kind']=='pledge' for a in d['actions']):
         ledger['pledges']={key:row.model_dump() for key,row in (info.commitments or {}).items()}
         ledger['payments']=[x.model_dump() for x in info.commitment_receipts or []]
-    return dict(**ledger,**({'space':view.space} if view.space and view.active else {}),achieved=objectives(v,n),receipts=receipts,inventory=inventory,milestones=milestones,mission=mission_id(v,n),progress=progress,completed=[i for i,a in enumerate(d['actions']) if v[f'done{n}_{a.get("id",i)}']],
+    return dict(**ledger,**({'space':view.space} if view.space and view.active else {}),achieved=objectives(v,n),receipts=receipts,inventory=inventory,milestones=milestones,mission=mission_id(v,n),progress=progress,completed=[i for i,a in enumerate(d['actions']) if f'done{n}_{a.get("id",i)}' in v and v[f'done{n}_{a.get("id",i)}']],
         turn=info.turn,energy=energy,location=location,present=info.present or [],score=int(v['score'+n]),
         goal=int(v['goal'+n]),ready=bool(v['ready'+n]),choices=choices,locked=locked,
         events=[[t,i,*(decode(x) if type(x) is int else ('contact',None,None))] for t,i,x in info.observations if type(x) is int or x=='⊥'],
         requests=[dict(sent=x['sent'],status=x['status'],**menu[n][x['action']]) for x in info.requests or []])
 
-async def run(d,seed,seat,path,inspect=None,wait=False,reports=None,authorized=False,until=False):
-    w,names,menu,signals=prepared(json.dumps(d,sort_keys=True))
+async def run(d,seed,seat,path,inspect=None,wait=False,reports=None,authorized=False,until=False,*,cursor=None):
+    source=json.dumps(d,sort_keys=True)
+    w,names,menu,signals=prepared(source)
+    d=resolve(d)
     check(seat in names and (inspect is None or inspect in names),'people','请选择存在的角色')
     check(type(seed) is int and 0<=seed<2**32,'seed','请输入 0 至 4294967295 的整数')
     check(type(path) is list and len(path)<=d['rounds'],'actions','行动记录过长')
     policies={n:Local(n,r['mode'],menu[n],[a['place'] for a in d['actions']],[a.get('id',i) for i,a in enumerate(d['actions'])],r.get('rules',[]),names,signals) for n,r in zip(names,d['people'])}
     for policy,person in zip(policies.values(),d['people']):
+        policy.width=len(d.get('cycle',{}).get('phases',[])) or 1
         policy.combo=d.get('slots',1)>1
         policy.strict=person.get('strict',False)
     profile=d['people'][names.index(seat)].get('estimates',[])
@@ -820,12 +980,20 @@ async def run(d,seed,seat,path,inspect=None,wait=False,reports=None,authorized=F
     else:
         check(not any(reports),'people','本席没有开启估值')
         policies[seat]=HumanSeat()
-    s=w.session(17,seats=policies,streams={'initial':seed,'policy':seed if any(p.get('rules') for p in d['people']) else 17,'channel':seed if d.get('detection',100)!=100 else 17})
+    # The worker owns one live public Session. Never share it across observations,
+    # author edits, seeds or a changed input prefix. Failed advances invalidate it.
     n=inspect or seat
-    frames=[]
+    identity=(source,seat,seed,inspect)
+    cached=cursor.pop('live',None) if cursor is not None else None
+    if cached and cached[0]==identity and cached[1]==path[:len(cached[1])] and cached[2]==[(reports[i] if i<len(reports) else {}) for i in range(len(cached[1]))]:
+        _,_,_,s,policies,frames=cached
+        frames=frames[:-1]
+    else:
+        s=w.session(17,seats=policies,streams={'initial':seed,'policy':seed if any(p.get('rules') for p in d['people']) else 17,'channel':seed if d.get('detection',100)!=100 else 17})
+        frames=[]
     start=len(path)
     path=path.copy()
-    for t in range(d['rounds']+1):
+    for t in range(len(frames),d['rounds']+1):
         frame=snapshot(w,s,n,menu,signals,d)
         if inspect and n!=seat and t and t-1 in policies[n].trace:
             frame['decision']=policies[n].trace[t-1]
@@ -833,6 +1001,7 @@ async def run(d,seed,seat,path,inspect=None,wait=False,reports=None,authorized=F
         if t==len(path):
             if inspect or t==d['rounds'] or not (until or (wait and frame['achieved'] is True)):break
             if d.get('cycle') and frame['active']:break
+            if t>start and frame.get('processes')!=frames[-2].get('processes'):break
             if any(x['kind'] in ('yes','no','hold','finish','take','pass','agree','deny','pay','claim','revoke','withdraw') for x in frame['choices']):break
             if t>start and (frame.get('pledges')!=frames[-2].get('pledges') or any(x['step']==t-1 for x in frame['receipts'])):break
             if until and t>start and not d.get('cycle'):
@@ -870,7 +1039,10 @@ async def run(d,seed,seat,path,inspect=None,wait=False,reports=None,authorized=F
         if d.get('cycle'):
             for entry,tick in zip(extra['history'],(i for i,row in enumerate(frames[:-1]) if row['active']),strict=True):
                 entry['tick']=tick
-    if len(path)<d['rounds']:return dict(frames=frames,verified=False,**extra)
+    if len(path)<d['rounds']:
+        if cursor is not None:
+            cursor['live']=(identity,path,[(reports[i] if i<len(reports) else {}) for i in range(len(path))],s,policies,frames)
+        return dict(frames=frames,verified=False,**extra)
     bundle=w.export(s)
     check(history_fingerprint(w.replay(bundle.to_json()))==bundle.to_dict()['fingerprint'],'actions','重放校验失败')
     return dict(frames=frames,verified=True,version=bundle.to_dict()['version'],**extra)

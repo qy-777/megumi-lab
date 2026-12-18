@@ -1,4 +1,5 @@
-import {describeChecks} from './checks.js'
+import {recap} from './insight.js'
+import {describeChecks,describeCondition,leaves} from './checks.js'
 import {reportPanel} from './estimates.js'
 import {terms} from './stocks.js'
 import {describe} from './behavior.js'
@@ -16,6 +17,7 @@ export function renderGame(d,game,promptOnly=false){
  const pactLabel={loan:'申请授权',agree:'同意授权',deny:'拒绝授权',withdraw:'撤回申请',revoke:'撤销余下授权',pay:'交付 1 份',claim:'支取 1 份'}
  const pactTerms=a=>e(d.stock.find(x=>x.id===a.pledge.asset)?.name)+' · 上限 '+a.pledge.amount+' 份'
  function label(x){
+  if(x.kind==='cancel')return '取消办理 · '+e(d.actions[x.index].name)
   if(x.kind==='idle')return '等一步'
   if(x.kind==='move')return '去'+places[x.index]
   const a=d.actions[x.index],peer=ids[x.peer]
@@ -25,7 +27,7 @@ export function renderGame(d,game,promptOnly=false){
  const text=(a,k)=>a.pledge?e(a.say)+' · '+pactTerms(a):a.kind==='deal'?e(({offer:a.say+' '+terms(d,a),take:'已申请交割，结果以收据为准。',pass:'这次不接受。'})[k]):e(a[({hold:'hold',ask:'say',task:'say',yes:'yes',no:'no',finish:'finish'})[k]])
  function message([t,i,kind,index,peer,q]){
    const a=d.actions[index],origin=e(d.people[i].name)
-   if(kind==='contact')return '<div class="msg"><small>第 '+(t+1)+' 步 · 只见往来</small><b>'+origin+' 发出了消息</b>对象和内容不可见。</div>'
+   if(kind==='contact')return '<div class="msg"><small>第 '+(t+1)+' 步 · 只见往来</small><b>'+origin+' 联系了别人</b>你看不到收件人和内容。</div>'
    const wasReply=['yes','no'].includes(kind)
    const tag=kind==='loan'?'收到授权申请':kind==='hold'?'待确认 · 尚未答应':kind==='offer'?'收到承诺':wasReply?(peer===who?'对你的请求的答复':'公开答复'):kind==='ask'?(peer===who?'同时发来的请求':'公开求助'):kind==='finish'?'完成后续':'同时发生'
    return '<div class="msg"><small>第 '+(t+1)+' 步 · '+tag+' · '+(a.public?'公开':'私下')+'</small><b>'+origin+(peer?' → '+ids[peer]:'')+'　'+e(a.name)+(q?' × '+q:'')+'</b>'+text(a,kind)+'</div>'
@@ -43,7 +45,7 @@ export function renderGame(d,game,promptOnly=false){
    })
    const evidence=at.events.map(([t,i,k,j,to,quantity])=>({quantity,step:t+1,from:d.people[i].name,to:ids[to],message:k==='contact'?'只见往来':text(d.actions[j],k)}))
    const payload={seat:me.name,opening:d.intro,objective:me.opening,step:step+1,remaining:d.rounds-step,place:room.name,
-     present:at.present.map(x=>ids[x]),condition:at.ready?me.normal:me.other,energy:[d.resource,at.energy],score:[d.unit,at.score,at.goal],
+     motive:me.motives?.find(m=>m.id===at.motive)?.name,meters:d.meters?.map(x=>[x.name,at.meters[x.id]]),present:at.present.map(x=>ids[x]),condition:at.ready?me.normal:me.other,energy:[d.resource,at.energy],score:[d.unit,at.score,at.goal],
      supplies:(d.stock||[]).map(x=>[x.name,at.inventory['s'+x.id],x.target[who]||0]),mission:d.actions[mission]?.name,
      evidence,pledges:at.pledges,payments:at.payments,receipts:at.receipts,completed:at.completed.map(i=>d.actions[i].name),options,
      estimates:Object.fromEntries(me.estimates.map((x,i)=>['v'+i,x])),previous:game.authorized&&step?game.history?.filter((x,i)=>(x.tick??i)<step).at(-1)?.after:undefined}
@@ -58,8 +60,15 @@ export function renderGame(d,game,promptOnly=false){
    return v?'　'+e(x.name)+' '+(v>0?'+':'')+v:''
  }).join('')
  const effects=before?delta('score',unit)+delta('energy',res)+changes:''
- const outcomes=taken.filter(x=>x.kind==='task'&&d.actions[x.index].hiddenBy>=0).map(x=>'<div>'+label(x)+' · '+(at.acks[x.index]>before.acks[x.index]?'成功':'未成功')+'</div>').join('')
- const recent=before?`<div class="receipt"><small>第 ${step} 步 · 已结算</small><b>${action?'本步提交 · '+taken.map(label).join(' + '):'当前视角'}</b>${effects?'<div>本步净变化'+effects+'</div>':''}${outcomes}
+ const outcomes=taken.filter(x=>x.kind==='task'&&!d.actions[x.index].process&&d.actions[x.index].hiddenBy>=0).map(x=>'<div>'+label(x)+' · '+(at.acks[x.index]>before.acks[x.index]?'成功':'未成功')+'</div>').join('')
+ const jobs=Object.entries(at.processes||{}).map(([i,row])=>{
+   const a=d.actions[i],prior=before?.processes?.[i],cfg=a.process
+   const feedback=prior&&['success','failure','cancel'].find(k=>row[k]>prior[k])
+   const threshold=cfg.meter!==-1?' · 到期时自己的'+e(d.meters.find(x=>x.id===cfg.meter).name)+'须至少 '+cfg.minimum:''
+   return row.due?'<div class="receipt"><b>'+e(a.name)+' · 正在办理</b>第 '+row.due+' 步末复查'+threshold+'。'+(step+1===row.due?'本步补救已来不及。':'到期前一步结束前可补救。')+'</div>':
+    feedback?'<div class="receipt"><b>'+e(a.name)+' · '+({success:'到期成功',failure:'复查未通过',cancel:'已取消'})[feedback]+'</b>第 '+step+' 步结算 · '+unit+' '+(feedback==='success'?a.gain:feedback==='failure'?cfg.failure:cfg.cancelGain)+'</div>':''
+ }).join('')
+ const recent=before?`<div class="receipt"><small>第 ${step} 步 · 已结算</small><b>${action?(game.autos?.[step-1]?'代打执行 · ':'本步提交 · ')+taken.map(label).join(' + '):'当前视角'}</b>${effects?'<div>本步净变化'+effects+'</div>':''}${outcomes}
  ${action?.kind==='ask'?'已发出。对方最早下一步才可答复。':action?.kind==='yes'?'已同意。'+(d.actions[action.index].follow?'等对方下一步收尾。':''):''}</div>`:''
  const receipts=at.receipts.map(x=>'<div class="receipt"><small>第 '+(x.step+1)+' 步 · 交割收据 · 与'+ids[x.peer]+'</small><b>'+e(d.actions[x.index].name)+' · '+(x.settled?'成交':'未成交')+'</b>'+
    (x.settled?e(terms(d,d.actions[x.index])):'本协议没有转移物品。可能缺少同意、可支付的存量不足，或本次报价已被占用。行动成本不退。')+'</div>').join('')
@@ -67,13 +76,15 @@ export function renderGame(d,game,promptOnly=false){
  function button(x){
    const a=d.actions[x.index]
    let note=''
-   if(x.kind==='move')note='移动占用一步'
+   if(x.kind==='cancel')note='本步取消优先，不退还原费用。'+unit+' '+(a.process.cancelGain>=0?'+':'')+a.process.cancelGain
+   else if(x.kind==='move')note='移动占用一步'
    else if(x.kind==='idle')note='可等待下一步答复。限时选择可能过期。'
-   else if(x.kind==='ask')note=text(a,x.kind)+' · '+(a.follow?'同意后需再收尾':'同意后直接完成')
+   else if(x.kind==='ask')note=text(a,x.kind)+' · '+(a.follow?'同意后需再收尾':'等对方回应')
    else if(a.pledge)note=pactTerms(a)+(x.kind==='agree'?' · 本次不转账':x.kind==='loan'?' · '+e(a.say):' · 以登记和实付为准')
    else if(a.kind==='deal')note=e(terms(d,a))+(x.kind==='offer'?' · 对方下一步才能接受':x.kind==='take'?' · 仅本步，可因库存竞争落空':' · 本次不成交')
    else if(x.kind==='finish')note='仅这一步有效'
    else note=text(a,x.kind)
+   if(x.kind==='task'&&a.process)note+=' · 第 '+(step+1+a.process.duration)+' 步末复查，成功才完成'
    if(x.kind==='task'&&a.hiddenBy>=0)note+=' · 尝试仍扣除消耗，结果待结算'
    if(a?.deadline&&['ask','task'].includes(x.kind))note+=' · 第 '+a.deadline+' 步截止'
    if(x.fees||['ask','task','offer'].includes(x.kind))for(const q of d.stock||[]){
@@ -81,9 +92,9 @@ export function renderGame(d,game,promptOnly=false){
      if(c)note+=' · '+e(q.name)+' −'+c
    }
    const gain=x.kind==='yes'?a.reward:['finish','task'].includes(x.kind)?a.gain*(x.quantity||1):0
-   return '<button class="action '+(['finish','yes'].includes(x.kind)?'soft':'')+'" data-pick="'+e(x.id)+'" data-kind="'+x.kind+'" '+(eye?'disabled':'')+'><b>'+label(x)+'</b>'+note+'<small>'+(x.cost?res+' −'+x.cost:'不消耗'+res)+(gain?' · '+(a.hiddenBy>=0?'成功时':'')+unit+' +'+gain:'')+'</small></button>'
+   return '<button class="action '+(['finish','yes'].includes(x.kind)?'soft':'')+'" data-pick="'+e(x.id)+'" data-kind="'+x.kind+'" '+(eye?'disabled':'')+'><b>'+label(x)+'</b>'+note+'<small>'+(x.cost?res+' −'+x.cost:'不消耗'+res)+(gain?' · '+(a.hiddenBy>=0||a.process?'成功时':'')+unit+' +'+gain:'')+'</small></button>'
  }
- const priorities=['agree','deny','pay','claim','revoke','withdraw','loan','finish','take','pass','yes','no','hold','task','offer','ask','move','idle']
+ const priorities=['cancel','agree','deny','pay','claim','revoke','withdraw','loan','finish','take','pass','yes','no','hold','task','offer','ask','move','idle']
  const families=new Map()
  for(const x of at.choices.slice().sort((a,b)=>priorities.indexOf(a.kind)-priorities.indexOf(b.kind))){
    const key=x.kind+'-'+(x.index??x.id)
@@ -96,7 +107,7 @@ export function renderGame(d,game,promptOnly=false){
    const title=({task:'办理',ask:'发起',yes:'同意',no:'拒绝',hold:'待确认',finish:'收尾'})[x.kind]
    return '<details class="family" data-family="'+x.kind+'"><summary>'+title+' · '+e(d.actions[x.index].name)+(x.kind==='task'?'　选择对象或数量（':'　选择对象（')+rows.length+'）</summary><small>每个对象分别消耗。'+(at.space?'选择后加入本步计划，确认后再执行。':'点选一个对象立即执行。')+'</small>'+rows.map(button).join('')+'</details>'
  }).join('')
- const locks=at.locked.map(x=>'<p>'+label(x)+' · '+e(x.why)+(['ask','task'].includes(x.kind)&&d.actions[x.index].checks?.length?' · 需满足 '+e(describeChecks(d,d.actions[x.index].checks,d.actions[x.index].anyCheck)):'')+'</p>').join('')
+ const locks=at.locked.map(x=>'<p>'+label(x)+' · '+e(x.why)+(['ask','task'].includes(x.kind)&&d.actions[x.index].condition?' · 需满足 '+e(describeCondition(d,d.actions[x.index].condition)):['ask','task'].includes(x.kind)&&d.actions[x.index].checks?.length?' · 需满足 '+e(describeChecks(d,d.actions[x.index].checks,d.actions[x.index].anyCheck)):'')+'</p>').join('')
  const select=d.people.map(p=>'<option value="'+role(p)+'" '+(role(p)===who?'selected':'')+'>'+e(p.name)+'</option>').join('')
  const related=new Set([...at.choices,...at.locked].filter(x=>x.kind==='task'||x.kind==='ask').map(x=>x.index))
  const direct=visible.filter(x=>x[4]===who||x[2]==='offer')
@@ -134,6 +145,7 @@ export function renderGame(d,game,promptOnly=false){
    if(k==='at')return '目前在'+e(room.name)
    if(k==='here')return at.present.includes('r'+id)?'可见同场':'未见同场'
    if(k==='done')return at.completed.includes(task)?'已完成':'尚未完成'
+   if(k==='meter')return '目前 '+at.meters[id]
    if(k==='goods')return '现有 '+at.inventory['s'+id]
    if(k==='since')return '当前第 '+(step+1)+' 步'
    if(k==='score')return '当前 '+at.score
@@ -145,40 +157,47 @@ export function renderGame(d,game,promptOnly=false){
  }
  const explain=x=>{
    const a=['ask','task'].includes(x.kind)?d.actions[x.index]:null
-   const checks=a?.checks?.length?a.checks.map(c=>e(describeChecks(d,[c]))+'（'+evidence(c)+'）').join(a.anyCheck?' 或 ':' 且 '):''
+   const checks=a?.condition?e(describeCondition(d,a.condition))+' · '+leaves(a.condition).map(evidence).join(' / '):a?.checks?.length?a.checks.map(c=>e(describeChecks(d,[c]))+'（'+evidence(c)+'）').join(a.anyCheck?' 或 ':' 且 '):''
    const fee=[res+' −'+x.cost,...(d.stock||[]).filter(q=>x.fees?.['s'+q.id]).map(q=>e(q.name)+' −'+x.fees['s'+q.id])].join(' · ')
-   return '<p><b>'+label(x)+'</b> · '+(x.why?'不可选 · '+e(x.why):'可选 · '+fee)+(checks?'<br>门槛 · '+checks:'')+'</p>'
+   return '<p><b>'+label(x)+'</b>'+(x.index!=null&&x.kind!=='move'?'<button data-warn="actions.'+x.index+'.name">定位规则</button>':'')+' · '+(x.why?'不可选 · '+e(x.why):'可选 · '+fee)+(checks?'<br>门槛 · '+checks:'')+'</p>'
  }
  const trace=game.package?'':'<details class="scene" id="inspectSteps"><summary>逐步验真 · '+e(me.name)+'</summary><div class="row">'+frames.map((_,i)=>'<button data-auditstep="'+i+'" class="'+(i===step?'selected':'')+'">'+(i?'结算 '+i:'开场')+'</button>').join('')+'</div>'+
-  (before?'<h3>第 '+step+' 步 · '+phaseName(step-1)+'</h3>'+taken.map(x=>'<p>已提交 · '+label(x)+' · '+res+' −'+x.cost+(d.stock||[]).filter(q=>x.fees?.['s'+q.id]).map(q=>' · '+e(q.name)+' −'+x.fees['s'+q.id]).join('')+'</p>').join('')+'<p>资源与进度净变化 · '+(effects||'没有变化')+'</p>'+outcomes+receipts:'')+
+  (before?'<h3>第 '+step+' 步 · '+phaseName(step-1)+'</h3>'+taken.map(x=>'<p>已提交 · '+label(x)+' · '+res+' −'+x.cost+(d.stock||[]).filter(q=>x.fees?.['s'+q.id]).map(q=>' · '+e(q.name)+' −'+x.fees['s'+q.id]).join('')+'</p>').join('')+'<p>资源与进度净变化 · '+(effects||'没有变化')+'</p>'+outcomes+jobs+receipts:'')+
   '<b>本步新看到的消息</b>'+(visible.map(message).join('')||'<p>没有新消息，不能据此认定对方已拒绝。</p>')+
   (done?'已结束':paused?'<p>排期未轮到本席。</p>':'<h3>下一次决策 · 第 '+(step+1)+' 步</h3><p>单项费用如下，组合仍须满足总预算和互斥。</p>'+at.choices.map(explain).join('')+at.locked.map(explain).join(''))+'</details>'
  const chooser=at.space&&!eye?'<div id="basket" class="policy"><b>先计划 · 最多 '+d.slots+' 项</b><small>　同一时刻执行，下一步才能看到回信。</small><p id="planQuote"></p><p id="cart">点击行动加入，再一起提交。</p><div class="row"><button data-do="undo">撤下最后一项</button><button class="primary" data-do="commit" disabled>一起执行</button></div></div>':''
- const canWait=!d.cycle&&!done&&live&&!eye&&!at.choices.some(x=>['task','ask'].includes(x.kind)&&(d.actions[x.index].every>1||d.actions[x.index].checks?.some(c=>c.kind==='inbox')))&&!at.choices.some(x=>['yes','no','hold','finish','take','pass','agree','deny','pay','claim','withdraw','revoke'].includes(x.kind))
+ const canWait=!Object.values(at.processes||{}).some(x=>x.due)&&!d.cycle&&!done&&live&&!eye&&!at.choices.some(x=>['task','ask'].includes(x.kind)&&(d.actions[x.index].every>1||[...(d.actions[x.index].checks||[]),...leaves(d.actions[x.index].condition)].some(c=>c.kind==='inbox')))&&!at.choices.some(x=>['yes','no','hold','finish','take','pass','agree','deny','pay','claim','withdraw','revoke'].includes(x.kind))
  return `<div class="bar playbar"><b>${e(d.title)}</b><div class="row"><button data-do="edit">${game.package?'改编作品':'返回修改'}</button><button data-do="restart">同局重开</button><button data-do="reroll">重新抽取</button></div></div>
  <div id="issues"></div>
- <div class="duo" data-turn="${step}"><div class="panel">
- <div class="spread"><small>${eye?'作者检查':e(d.title)} · 已走 ${step} / ${d.rounds} 步</small><b>${e(room.name)}</b></div>
- ${d.cycle&&!done?'<div class="hint">'+phaseName(step)+' · 本阶段末统一结算，消息下一步可用</div>':''}
- <h2 class="storyTitle">${e(d.title)}</h2>${!step&&!me.opening?'<p>'+e(d.intro)+'</p>':''}
+ <div class="duo journey" data-turn="${step}"><div class="panel">
+ <div class="spread"><small>${eye?'作者检查':e(d.title)} · 已走 ${step} / ${d.rounds} 步</small><progress aria-label="已走步数" max="${d.rounds}" value="${step}"></progress></div>
+ ${d.cycle&&!done?'<div class="hint">'+phaseName(step)+' · 同时行动，下一步看回应</div>':''}
+ <h2 class="storyTitle">${e(d.title)}</h2>${!step&&d.intro?'<p>'+e(d.intro)+'</p>':''}
+ <div class="cast-near">${d.places.length>1?'<b>'+e(room.name)+'</b>　':''}${at.present.map(n=>ids[n]+(before&&before.location===at.location&&!before.present.includes(n)?' · 刚到':'')).join('、')||'这里暂时只有你'}</div>
  <div class="pair">${photo(me)}<div><b>${eye?'观察':'我是'}${e(me.name)}</b><br>${res} ${at.energy}　${progress}</div></div>
  ${d.stock?.length?'<div class="hint">我的存量 · '+d.stock.map(x=>e(x.name)+' '+at.inventory['s'+x.id]+(x.target[who]?' / 目标 '+x.target[who]:'')).join('　')+'</div>':''}
  ${mission>=0?'<p>个人目标 · '+e(d.actions[mission].name)+(at.completed.includes(mission)?' ✓':' · 待完成')+'</p>':''}
  ${!step&&me.opening?'<div class="receipt objective">'+e(me.opening)+'</div>':''}
+ ${at.motive!=null?'<div class="situation">我的动机 · '+e(me.motives.find(m=>m.id===at.motive)?.name)+'</div>':''}
+ ${d.meters?.length?'<p>'+d.meters.map(x=>e(x.name)+' '+at.meters[x.id]+(before&&before.meters[x.id]!==at.meters[x.id]?'（上步 '+before.meters[x.id]+'）':'')).join('　')+'</p>':''}
  ${me.normal==='愿意帮忙'&&me.other==='另有安排'&&me.chance===100?'':'<div class="situation">私下处境 · '+e(at.ready?me.normal:me.other)+'</div>'}
 
  ${eye&&at.decision?.fallback?'<div class="hint">作者检查 · 默认谢绝。'+(at.decision.canTake?'没有匹配的可用接受规则，本步不付款。':'当前无法接受，请查看上一步的不可用原因。')+'</div>':''}
  ${eye&&at.decision&&!at.decision.fallback?(at.decision.parts||[at.decision]).map(part=>'<div class="hint">作者检查 · 上一步采用第 '+(part.rule+1)+' 条行为<br>'+e(describe(d,me.rules[part.rule]))+'<br>同级可用权重 '+part.weight+' / '+part.total+' · 实际选择 '+label(before.choices.find(a=>a.id===part.id))+'</div>').join(''):''}
  ${renewed?'<div class="hint">进入新周期，'+res+' 已补满至 '+at.energy+'。上步净变化含本次恢复。</div>':''}
- ${ledger}${receipts}${direct.map(message).join('')}${recent}
+ ${at.ending?'<div class="receipt"><h2>'+e(at.ending.title)+'</h2><p>'+e(at.ending.text)+'</p></div>':''}
+ ${jobs}${ledger}${receipts}${direct.map(message).join('')}${recent}
  ${focus?.html||''}
  ${requests?'<details><summary>我发出的请求 · '+at.requests.length+'</summary>'+requests+'</details>':''}
  ${others.length>1?'<details><summary>同时发生的其他消息 · '+others.length+'</summary>'+others.map(message).join('')+'</details>':others.map(message).join('')}
  ${step?'<details><summary>查看全部来信与公开记录</summary>'+log+'</details>':''}</div>
- <div class="panel options">${done?'<h2>'+(at.achieved===null?'本局结束 · 无考核目标':goal?'完成了个人目标':'时间到了')+'</h2><p>'+progress+'</p>':'<h2>'+(paused?'第 '+(step+1)+' 步 · 等待结算':eye?'这个角色能做什么':'第 '+(step+1)+' 步，做什么？')+'</h2>'}
+ <div class="panel options" id="options">${done?'<h2>'+(at.achieved===null?'本局结束 · 无考核目标':goal?'完成了个人目标':'时间到了')+'</h2><p>'+progress+'</p>':'<h2>'+(paused?'第 '+(step+1)+' 步 · 等待结算':eye?'这个角色能做什么':'第 '+(step+1)+' 步，做什么？')+'</h2>'}
  ${eye?'<p>作者视角只读，查看同一段历史。<button data-do="mine">回到本人</button></p>':''}
  ${!live&&!eye?'<p>在这里重新选择会替换此后的行动。</p>':''}
  ${at.completed.length?'<p>本人已完成 · '+at.completed.map(i=>e(d.actions[i].name)).join('、')+'</p>':''}
+ <div>${recap(d,game,label,message)}</div>
+ ${!eye&&!done&&!paused&&at.choices.length?'<details id="coach"><summary>帮我参谋 · 可代打一步</summary><div id="advice"></div></details>':''}
+ ${!eye&&!done&&at.choices.some(o=>o.kind==='yes'||o.kind==='no')?'<div class="reply-now">'+(at.space?'计划提交后':'这一步过后')+'，未答的普通请求会过期。可选「待确认」时能延长答复时间。</div>':''}
  ${advance}${chooser}${!paused&&!at.space&&!done&&!eye?'<small>点选即执行一步，结算后再决定。</small>':''}${buttons}
  ${canWait&&goal?'<div class="hint">目标已达，还能继续行动。<br><button data-do="wait">等到结束，遇新请求暂停</button></div>':''}
  ${canWait&&step+1<d.rounds?'<div class="quickwait"><button data-do="until" class="soft">等到有新消息或选项变化</button><small>只等待，可能错过限时机会，最久到终局。</small></div>':''}

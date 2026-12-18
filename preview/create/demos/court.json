@@ -1,0 +1,1090 @@
+{
+  "type": "project",
+  "runtime": "2.0.0rc13",
+  "world": {
+    "format": "megumi-lab-creator/2",
+    "title": "一库银，两封急报",
+    "intro": "架空朝局。黄河水涨，北营欠饷。库里只剩两封银票。",
+    "rounds": 12,
+    "travel": 1,
+    "resource": "时辰",
+    "unit": "办结",
+    "seat": 0,
+    "places": [
+      {
+        "id": 0,
+        "name": "值房"
+      },
+      {
+        "name": "河堤",
+        "id": 1
+      },
+      {
+        "name": "边营",
+        "id": 2
+      }
+    ],
+    "people": [
+      {
+        "id": 0,
+        "name": "摄政",
+        "start": 0,
+        "team": "",
+        "mission": 14,
+        "opening": "先听一轮急报，或请户部借粮。一回只能答一封，未答的要等对方再奏。四季内办结三件事，堤防和军心都到 1，才能合署报平安。",
+        "energy": 3,
+        "goal": 3,
+        "mode": "wait",
+        "chance": 100,
+        "normal": "两封银票要撑四季",
+        "other": "另有安排",
+        "endings": [
+          {
+            "title": "民怨先到了京城",
+            "text": "积怨未消。鸣冤的人已经站在宫门外。",
+            "goal": "any",
+            "meter": 2,
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "title": "河上有灯，营中有火",
+            "text": "堤防守住了，守军也点了卯。两边的收据都到了。",
+            "goal": "met"
+          },
+          {
+            "title": "保下一方",
+            "text": "折子办了几件。天亮还得选下一笔钱往哪儿去。",
+            "goal": "any",
+            "meter": 1,
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "title": "一纸批红",
+            "text": "留给下一季的，是几张仍没对上的账。",
+            "goal": "any"
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "name": "户部",
+        "start": 0,
+        "team": "",
+        "mission": -1,
+        "opening": "库里没银，收得多才好交账。",
+        "energy": 4,
+        "goal": 1,
+        "mode": "wait",
+        "chance": 100,
+        "normal": "库里没银，收得多才好交账。",
+        "other": "另有安排",
+        "rules": [
+          {
+            "when": "always",
+            "kind": "task",
+            "action": 2,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 5,
+            "weight": 1,
+            "place": -1,
+            "phase": 2,
+            "motive": 0
+          },
+          {
+            "when": "always",
+            "kind": "yes",
+            "action": 3,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 9,
+            "weight": 1,
+            "place": -1,
+            "motive": 1
+          },
+          {
+            "when": "always",
+            "kind": "no",
+            "action": 3,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 8,
+            "weight": 1,
+            "place": -1
+          },
+          {
+            "when": "always",
+            "kind": "yes",
+            "action": 10,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 10,
+            "weight": 1,
+            "place": -1
+          }
+        ],
+        "motives": [
+          {
+            "id": 0,
+            "name": "先保京仓",
+            "weight": 1
+          },
+          {
+            "id": 1,
+            "name": "愿冒险借粮",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "防河使",
+        "start": 1,
+        "team": "",
+        "mission": -1,
+        "opening": "堤不修，水到时县衙就没了。",
+        "energy": 4,
+        "goal": 1,
+        "mode": "wait",
+        "chance": 100,
+        "normal": "堤不修，水到时县衙就没了。",
+        "other": "另有安排",
+        "motives": [
+          {
+            "id": 0,
+            "name": "急待补堤",
+            "weight": 1
+          },
+          {
+            "id": 1,
+            "name": "借险报大数",
+            "weight": 1
+          }
+        ],
+        "rules": [
+          {
+            "when": "always",
+            "kind": "ask",
+            "action": 0,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 6,
+            "weight": 1,
+            "place": -1,
+            "phase": 0
+          },
+          {
+            "when": "always",
+            "kind": "task",
+            "action": 4,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 9,
+            "weight": 1,
+            "place": -1,
+            "motive": 0
+          },
+          {
+            "when": "always",
+            "kind": "task",
+            "action": 5,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 9,
+            "weight": 1,
+            "place": -1,
+            "motive": 1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "关城守将",
+        "start": 2,
+        "team": "",
+        "mission": -1,
+        "opening": "营里断粮，守得住城也留不住人。",
+        "energy": 4,
+        "goal": 1,
+        "mode": "wait",
+        "chance": 100,
+        "normal": "营里断粮，守得住城也留不住人。",
+        "other": "另有安排",
+        "rules": [
+          {
+            "when": "always",
+            "kind": "ask",
+            "action": 1,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 6,
+            "weight": 1,
+            "place": -1,
+            "phase": 0
+          },
+          {
+            "when": "always",
+            "kind": "task",
+            "action": 6,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 9,
+            "weight": 1,
+            "place": -1,
+            "motive": 0
+          },
+          {
+            "when": "always",
+            "kind": "task",
+            "action": 7,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 9,
+            "weight": 1,
+            "place": -1,
+            "motive": 1
+          }
+        ],
+        "motives": [
+          {
+            "id": 0,
+            "name": "守营",
+            "weight": 1
+          },
+          {
+            "id": 1,
+            "name": "借饷出关",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "巡按",
+        "start": 0,
+        "team": "",
+        "mission": -1,
+        "opening": "亲赴一处核实。你只能对自己亲眼所见负责。",
+        "energy": 4,
+        "goal": 1,
+        "mode": "wait",
+        "chance": 100,
+        "normal": "亲赴一处核实。你只能对自己亲眼所见负责。",
+        "other": "另有安排",
+        "rules": [
+          {
+            "when": "always",
+            "kind": "move",
+            "action": -1,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 6,
+            "weight": 1,
+            "place": 1,
+            "phase": 0,
+            "motive": 0
+          },
+          {
+            "when": "always",
+            "kind": "move",
+            "action": -1,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 6,
+            "weight": 1,
+            "place": 2,
+            "phase": 0,
+            "motive": 1
+          },
+          {
+            "when": "always",
+            "kind": "task",
+            "action": 8,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 8,
+            "weight": 1,
+            "place": -1
+          },
+          {
+            "when": "always",
+            "kind": "task",
+            "action": 9,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 8,
+            "weight": 1,
+            "place": -1
+          },
+          {
+            "when": "always",
+            "kind": "yes",
+            "action": 11,
+            "event": -1,
+            "source": -1,
+            "peer": -1,
+            "value": 1,
+            "priority": 10,
+            "weight": 1,
+            "place": -1
+          }
+        ],
+        "motives": [
+          {
+            "id": 0,
+            "name": "从河口查起",
+            "weight": 1
+          },
+          {
+            "id": 1,
+            "name": "从边营查起",
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "抢筑外堤",
+        "kind": "ask",
+        "id": 0,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          2
+        ],
+        "targets": [
+          0
+        ],
+        "place": -1,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "水已漫进三户，再晚一日就要迁村。请拨一封银票。",
+        "yes": "拨一封，命河工送来验收册。",
+        "no": "缓拨，先清点缺口。",
+        "finish": "确认完成",
+        "fees": {
+          "yes": {
+            "s0": 1
+          }
+        },
+        "changes": [
+          {
+            "on": "no",
+            "who": "self",
+            "meter": 2,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "name": "补发营饷",
+        "kind": "ask",
+        "id": 1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          3
+        ],
+        "targets": [
+          0
+        ],
+        "place": -1,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "三营轮流守同一段墙，今晚要是还欠着，明早轮到谁？",
+        "yes": "准调一封银票，点卯时发清。",
+        "no": "先送军粮，银票再缓一季。",
+        "finish": "确认完成",
+        "fees": {
+          "yes": {
+            "s0": 1
+          }
+        },
+        "changes": [
+          {
+            "on": "no",
+            "who": "self",
+            "meter": 2,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "name": "张榜催征",
+        "kind": "task",
+        "id": 2,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          1
+        ],
+        "targets": [
+          0
+        ],
+        "place": -1,
+        "near": false,
+        "public": true,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "各户预缴下季税银，先救眼下。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "directed": true,
+        "changes": [
+          {
+            "on": "task",
+            "who": "peer",
+            "meter": 2,
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "name": "请户部挪用漕粮",
+        "kind": "ask",
+        "id": 3,
+        "needs": [],
+        "deadline": 7,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          0
+        ],
+        "targets": [
+          1
+        ],
+        "place": -1,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "让运粮船先在河口靠岸，秋后我来补这个缺口。",
+        "yes": "船能靠岸，但京中米价要涨。",
+        "no": "漕船已有去处，恕难从命。",
+        "finish": "确认完成",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 1,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 2,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "name": "河工验收册",
+        "kind": "task",
+        "id": 4,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": 0,
+        "owners": [
+          2
+        ],
+        "targets": [
+          0
+        ],
+        "place": -1,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "沙袋已下水，两岸合龙。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "directed": true,
+        "changes": [
+          {
+            "on": "task",
+            "who": "peer",
+            "meter": 1,
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "name": "河款待销",
+        "kind": "task",
+        "id": 5,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": 0,
+        "owners": [
+          2
+        ],
+        "targets": [
+          0
+        ],
+        "place": -1,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "册上盖了完工的印，渡口却还在收过河钱。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "directed": true,
+        "changes": [
+          {
+            "on": "task",
+            "who": "peer",
+            "meter": 2,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "name": "北营点卯",
+        "kind": "task",
+        "id": 6,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": 1,
+        "owners": [
+          3
+        ],
+        "targets": [
+          0
+        ],
+        "place": -1,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "粮饷已发，缺的三十个人都回来了。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "directed": true,
+        "changes": [
+          {
+            "on": "task",
+            "who": "peer",
+            "meter": 0,
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "name": "分兵追击",
+        "kind": "task",
+        "id": 7,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": 1,
+        "owners": [
+          3
+        ],
+        "targets": [
+          0
+        ],
+        "place": -1,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "守将拿了饷，带着精锐出了关。留守者只领到半份。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "directed": true,
+        "changes": [
+          {
+            "on": "task",
+            "who": "peer",
+            "meter": 0,
+            "delta": 1
+          },
+          {
+            "on": "task",
+            "who": "peer",
+            "meter": 2,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "name": "巡按报水位",
+        "kind": "task",
+        "id": 8,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          4
+        ],
+        "targets": [],
+        "place": 1,
+        "near": false,
+        "public": true,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "河口木桩露了半截。可召集里甲自修南堤。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成"
+      },
+      {
+        "name": "巡按报营册",
+        "kind": "task",
+        "id": 9,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          4
+        ],
+        "targets": [],
+        "place": 2,
+        "near": false,
+        "public": true,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "我点过名册。可把空额省下的口粮分给实兵。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成"
+      },
+      {
+        "name": "撤征换缓收",
+        "kind": "ask",
+        "id": 10,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          0
+        ],
+        "targets": [
+          1
+        ],
+        "place": -1,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "把催征榜撤下，改由京仓垫付。",
+        "yes": "榜已撤，库里须留一封作保。",
+        "no": "仓底见空，无法再借。",
+        "finish": "确认完成",
+        "spend": {
+          "s0": 1
+        },
+        "changes": [
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 2,
+            "delta": -1
+          }
+        ],
+        "checks": [
+          {
+            "kind": "inbox",
+            "ref": 2,
+            "value": 9,
+            "sender": 1
+          }
+        ]
+      },
+      {
+        "name": "请巡按复核争议款",
+        "kind": "ask",
+        "id": 11,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          0
+        ],
+        "targets": [
+          4
+        ],
+        "place": -1,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "这笔钱请你亲自盯着。",
+        "yes": "已交地方当面核账，先停摊派。",
+        "no": "路途耽搁，未能复核。",
+        "finish": "确认完成",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 2,
+            "delta": -1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "kind": "meter",
+              "ref": 2,
+              "value": 1
+            },
+            {
+              "any": [
+                {
+                  "kind": "inbox",
+                  "ref": 8,
+                  "value": 9,
+                  "sender": 4
+                },
+                {
+                  "kind": "inbox",
+                  "ref": 9,
+                  "value": 9,
+                  "sender": 4
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "召里甲补缺",
+        "kind": "task",
+        "id": 12,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          0
+        ],
+        "targets": [],
+        "place": 1,
+        "near": false,
+        "public": true,
+        "cost": 2,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "我在堤上点工，库银先给北营。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "checks": [
+          {
+            "kind": "inbox",
+            "ref": 8,
+            "value": 10,
+            "sender": 4
+          }
+        ],
+        "changes": [
+          {
+            "on": "task",
+            "who": "self",
+            "meter": 1,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "name": "按实兵分粮",
+        "kind": "task",
+        "id": 13,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          0
+        ],
+        "targets": [],
+        "place": 2,
+        "near": false,
+        "public": true,
+        "cost": 2,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "营粮按点名册发，虚额即日销去。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "checks": [
+          {
+            "kind": "inbox",
+            "ref": 9,
+            "value": 10,
+            "sender": 4
+          }
+        ],
+        "changes": [
+          {
+            "on": "task",
+            "who": "self",
+            "meter": 0,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "name": "合署报平安",
+        "kind": "task",
+        "id": 14,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          0
+        ],
+        "targets": [],
+        "place": -1,
+        "near": false,
+        "public": true,
+        "cost": 1,
+        "gain": 2,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "两册都齐了，明日开城。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "checks": [
+          {
+            "kind": "meter",
+            "ref": 0,
+            "value": 1
+          },
+          {
+            "kind": "meter",
+            "ref": 1,
+            "value": 1
+          }
+        ]
+      },
+      {
+        "name": "具结三步后开闸",
+        "kind": "task",
+        "id": 15,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          0
+        ],
+        "targets": [],
+        "place": -1,
+        "near": false,
+        "public": true,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": false,
+        "say": "先许下通航日期，三步后查堤防。到期前若未补堤，办结倒扣一件。",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成",
+        "process": {
+          "duration": 3,
+          "cancel": true,
+          "cancelGain": 0,
+          "meter": 1,
+          "minimum": 1,
+          "failure": -1
+        }
+      }
+    ],
+    "stock": [
+      {
+        "id": 0,
+        "name": "银票",
+        "type": "supply",
+        "start": {
+          "r0": 2
+        },
+        "target": {}
+      }
+    ],
+    "meters": [
+      {
+        "id": 0,
+        "name": "军心",
+        "start": 0
+      },
+      {
+        "id": 1,
+        "name": "堤防",
+        "start": 0
+      },
+      {
+        "id": 2,
+        "name": "积怨",
+        "start": 0
+      }
+    ],
+    "cycle": {
+      "name": "季",
+      "phases": [
+        {
+          "name": "呈报",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "决断",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "应对",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "refill": true
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "type": "project",
-  "runtime": "2.0.0rc12",
+  "runtime": "2.0.0rc13",
   "world": {
     "format": "megumi-lab-creator/2",
     "title": "断网前的两班调度",

@@ -1,6 +1,6 @@
 // A finite cache of unedited SDK player views. No simulation or scoring in JS.
 export async function openSample(id,source,adapter,read){
- const hash='63a96f5d1aab577ae439d65ab8abc3fadc47e10680ef2512105b8b3ff0e45d75'
+ const hash='973017efb2222dee828ef42847dadda45fa9c328e08ce66a754ae25e0b586868'
  if(id!=='night')return null
  const bytes=await read(id+'.frames')
  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')

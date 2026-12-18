@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>世界工坊 · MEGUMI Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../../shell.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>世界工坊 · MEGUMI Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../../shell.css"><link rel="stylesheet" href="review.css"></head>
 <body class="workshop"><header class="lab-shell"><nav aria-label="主导航" class="lab-nav" data-surface="create"></nav><script src="../../shell.js"></script></header><span id="sdk" hidden></span>
 <main id="app"><div class="lead" id="boot"><p role="status">正在打开工坊…</p><a href="">重新加载</a></div></main><div role="status" id="toast" hidden></div>
 <input hidden type="file" id="open" accept=".json"><input hidden type="file" id="pic" accept="image/png,image/jpeg,image/webp">
@@ -14,6 +14,6 @@
   }
  }
  var timer=setTimeout(failed,30000)
- import('./studio.js?v=steps').then(function(){clearTimeout(timer)},failed)
+ import('./studio.js?v=journey').then(function(){clearTimeout(timer)},failed)
 })()
 </script></body></html>

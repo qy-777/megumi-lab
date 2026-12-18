@@ -1,10 +1,11 @@
-import {readChecks} from './checks.js'
+import {readChecks,readCondition} from './checks.js'
 import {estimateSpec} from './estimates.js'
 import {readStock} from './stocks.js'
 import {cleanRule} from './behavior.js'
-export let cycleBudget=false
+export let cycleBudget=false,nativeConditions=false
 export function configureBuild(version){
- cycleBudget=version==='2.0.0rc12'
+ nativeConditions=version==='2.0.0rc13'
+ cycleBudget=nativeConditions||version==='2.0.0rc12'
 }
 export const format='megumi-lab-creator/2'
 export const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -35,6 +36,7 @@ export function parseDoc(raw){
  }
  const {people,places,actions,...head}=blank()
  const doc=rules(raw,head)
+ if(raw.completionLayout==='dense')doc.completionLayout='dense'
  const amounts=row=>{
    if(!row||typeof row!=='object'||Array.isArray(row)||Object.entries(row).some(([k,v])=>!/^s\d{1,6}$/.test(k)||!Number.isSafeInteger(v)||v<0||v>9999))throw Error('请检查硬消耗。')
    return {...row}
@@ -44,8 +46,13 @@ export function parseDoc(raw){
    if(!Number.isInteger(raw[k]))throw Error(k+' 需要整数')
    doc[k]=raw[k]
  }
+ const records=(a,template)=>{
+   if(!Array.isArray(a)||a.length>16)throw Error('每组最多 16 项')
+   return a.map(x=>rules(x,template))
+ }
+ if(raw.meters)doc.meters=records(raw.meters,{id:0,name:'',start:0})
  if(raw.cycle){
-   if(!Array.isArray(raw.cycle.phases)||!raw.cycle.phases.length||raw.cycle.phases.length>12)throw Error('周期需要 1 至 12 个阶段')
+   if(!Array.isArray(raw.cycle.phases)||!raw.cycle.phases.length)throw Error('周期至少需要一个阶段')
    if(raw.cycle.refill&&!cycleBudget)throw Error('该工程需要每周期补满资源，请使用 rc12 或更新的工坊。旧版无法执行，未覆盖当前工程。')
    doc.cycle={...rules(raw.cycle,Object.hasOwn(raw.cycle,'refill')?{name:'',refill:false}:{name:''}),phases:raw.cycle.phases.map(x=>rules(x,{name:'',active:[]}))}
  }
@@ -67,6 +74,12 @@ export function parseDoc(raw){
          clean.offer.acceptPlace=row.offer.acceptPlace
        }
      }
+     if(key==='people'&&row.endings){
+       if(!Array.isArray(row.endings)||row.endings.length>16)throw Error('最多 16 条个人结局')
+       clean.endings=row.endings.map(x=>rules(x,{goal:'',title:'',text:'',...(Object.hasOwn(x,'meter')?{meter:0,op:'',value:0}:{})}))
+     }
+     if(key==='people'&&row.motives)clean.motives=records(row.motives,{id:0,name:'',weight:1})
+     if(key==='actions'&&row.changes)clean.changes=records(row.changes,{meter:0,on:'',who:'',delta:1})
      if(key==='people'&&row.estimates)clean.estimates=estimateSpec(row.estimates)
      if(key==='people'&&row.reception){
        if(!['identity','faithful','standard'].includes(row.reception))throw Error('未知收信模式。')
@@ -77,6 +90,14 @@ export function parseDoc(raw){
        clean.every=row.every
      }
      if(key==='actions'&&row.sizes)clean.sizes=rules(row,{sizes:[]}).sizes
+     if(key==='actions'&&row.process){
+       if(!nativeConditions)throw Error('到期复查需要 rc13 或更新版本。')
+       clean.process=rules(row.process,{duration:2,meter:-1,minimum:1,cancel:true,failure:0,cancelGain:0})
+     }
+     if(key==='actions'&&row.condition){
+       if(!nativeConditions||row.checks?.length)throw Error('分组条件需 rc13，不能同时设置旧条件。')
+       clean.condition=readCondition(row.condition)
+     }
      if(key==='actions'&&row.checks)clean.checks=readChecks(row.checks)
      if(key==='actions'&&Object.hasOwn(row,'hiddenBy')){
        if(!Number.isInteger(row.hiddenBy))throw Error('结果实体编号不正确')
@@ -144,7 +165,7 @@ export function deadlineWarnings(d){
    cache.set(id,NaN) // Invalid cycles are diagnosed by the SDK input validator.
    const parents=a.needs.map(x=>x.action)
    if(a.requires!==-1)parents.push(a.requires)
-   const span=a.kind==='task'?1:a.follow?3:2
+   const span=a.kind==='task'?1+(a.process?.duration||0):a.follow?3:2
    const first=Math.max(0,...parents.map(earliest))
    const finish=a.kind==='deal'?Math.max(first+1,2,...(a.sellerNeeds||[]).map(x=>earliest(x.action)+2)):first+span
    cache.set(id,finish)

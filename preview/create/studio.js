@@ -1,8 +1,10 @@
+import {advise,poster,checkpoint,compareRuns} from './insight.js'
 import {openSample,playback} from './instant.js'
 let sample=null,sampleDoc=null
+import {dynamics,endings,delaySheet} from './dynamics.js'
 import {timetable,sizes} from './schedule.js'
 import {verifyDialog} from './proof.js'
-import {editChecks} from './checks.js'
+import {editChecks,leaves} from './checks.js'
 import {workshop} from './guide.js'
 import {estimates,report,externalDecision} from './estimates.js'
 import {stocks,goods,terms} from './stocks.js'
@@ -125,7 +127,7 @@ function scale(){
  $('scale').innerHTML='<small>'+people.length+' 人 · '+places.length+' 地 · '+actions.length+' 项行动 · '+pairs+' 个求助方向'+(pairs>20?' · 复杂世界请点检查，超限时可按职责分组':'')+'</small>'+
  (issues.length?'<br><button data-fix="'+issues[0][0]+'">定位 · '+e(issues[0][1])+'</button>':'')+warnings()
 }
-function touch(){dirty=true;game=null;if(mode==='edit'){scale();$('issues').replaceChildren()}}
+function touch(){delete doc.completionLayout;dirty=true;game=null;if(mode==='edit'){scale();$('issues').replaceChildren()}}
 function leave(){return !dirty||confirm('当前修改还没有保存。仍要打开另一份作品吗？')}
 function preparing(error){
  mode='loading'
@@ -168,6 +170,7 @@ function download(play){
 }
 let planMenu,picks=[]
 function basket(){
+ if(assistantOpen)refreshGuide()
  if(!$('basket'))return
  const {next,exact}=planMenu(null,picks,game.frames[game.step].space)
  const frame=game.frames[game.step]
@@ -207,7 +210,7 @@ function basket(){
  }
 }
 function playView(){
- mode='play';picks=[];app.innerHTML=renderGame(doc,game);basket();
+ mode='play';picks=[];app.innerHTML=renderGame(doc,game);basket();extras();
  if(game.instant&&game.package){
    if(game.step===doc.rounds&&game.verified){
      const pivotal=game.path.findIndex((id,i)=>game.frames[i].choices.some(x=>x.id===id&&['take','pass','yes','no'].includes(x.kind)))
@@ -365,18 +368,65 @@ async function compute(next,after='play',docToCheck=doc){
 const initFor=d=>({seat:'r'+d.seat,seed:seed(),path:[],eye:null,package:false})
 const init=(pkg=false)=>({...initFor(doc),package:pkg})
 function goTab(k){tab=k;edit();scrollTo(0,0)}
-async function submit(pick,values){
+async function submit(pick,values,delegated=false){
  const path=game.path.slice(0,game.step).concat([pick])
  const reports=(game.reports||[]).slice(0,game.step)
  reports[game.step]=values
- await compute({...game,path,reports,step:path.length})
+ const autos=(game.autos||[]).slice(0,game.step)
+ autos[game.step]=delegated
+ await compute({...game,path,reports,autos,step:path.length})
 }
 function author(source){
  workshop(doc,source,next=>compute(initFor(next),'assign',next),next=>{
    doc=next;touch();open.clear();goTab('world');notify('已通过开局检查。点「试玩」验证回应，再返回修改。')
  },()=>verifyDialog(job=>withRecovery(job,false)))
 }
+let guidance='goal',assistantOpen=false
+function refreshGuide(){
+ const panel=$('coach')
+ if(!panel)return
+ return advise(doc,game.frames[game.step],picks,planMenu,guidance)
+}
+function extras(){
+ const panel=$('coach')
+ if(!panel)return
+ panel.open=assistantOpen
+ panel.ontoggle=()=>{if(panel.isConnected){assistantOpen=panel.open;if(panel.open)refreshGuide()}}
+ if(panel.open)refreshGuide()
+}
+async function sampleMore(onlyMoves=false){
+ if(game.eye||!game.verified||game.step!==doc.rounds||busy)return
+ const output=$('whatIf'),runs=[]
+ const path=onlyMoves?game.path.map((pick,t)=>{
+   const choices=game.frames[t].choices
+   const moves=[pick].flat().filter(id=>choices.some(x=>x.id===id&&x.kind==='move'))
+   return !moves.length?'idle':Array.isArray(pick)?moves:moves[0]
+ }):game.path
+ const d=structuredClone(doc)
+ for(const p of [...d.people,...d.places])delete p.image
+ busy=true
+ try{
+   for(let i=1;i<=8;i++){
+     const id=(game.seed+i)>>>0
+     output.textContent='换开局推演 '+i+' / 8'
+     const result=await withRecovery({d,seat:game.seat,path,reports:onlyMoves?[]:game.reports||[],seed:id,authorized:false},false)
+     if(result.cancelled){output.textContent='已取消，原来的结局保持不变。';return}
+     if(!result.verified&&!['actions','rounds'].includes(result.field)){
+       output.textContent=result.error||'该局无法验证，已停止统计。';return
+     }
+     runs.push({frames:result.frames,verified:result.verified,seed:id,seat:game.seat})
+   }
+   output.textContent=(onlyMoves?'只重走路线，其余行动等待。\n':'照原计划。\n')+compareRuns(doc,runs)
+ }finally{busy=false}
+}
+
 const commands={
+ sampleMore:()=>sampleMore(false),routes:()=>sampleMore(true),portrait:()=>poster(doc,game),
+ delegate:async()=>{
+   if(game.eye||!$('coach')?.open)return
+   const pick=refreshGuide(),values=report()
+   if(pick&&values)await submit(pick,values,true)
+ },
  guide:()=>author(false),source:()=>author(true),
  undo:()=>{picks.pop();basket()},
  commit:async()=>{
@@ -421,7 +471,7 @@ const commands={
  authorize:()=>compute({...game,authorized:true}),
  hideReports:()=>compute({...game,authorized:false}),
  swapSample:()=>compute({...initFor(doc),seed:sample.seeds.find(x=>x!==game.seed),instant:true,package:true}),
- restart:()=>compute({...game,path:[],reports:[],authorized:false,eye:null,step:0}),reroll:()=>compute(init(game.package)),
+ restart:()=>compute({...game,autos:[],origin:null,path:[],reports:[],authorized:false,eye:null,step:0}),reroll:()=>compute(init(game.package)),
  until:()=>compute({...game},'until'),
  wait:()=>compute({...game},'wait'),
  mine:()=>compute({...game,eye:null})
@@ -467,7 +517,7 @@ function add(k,source){
 }
 function remove(path){
  const [k,i]=path.split('.'),x=doc[k][i]
- if(doc.actions.some(a=>k==='people'&&a.hiddenBy===x.id)||[...doc.actions,...doc.people.flatMap(p=>p.rules||[])].some(a=>a.checks?.some(c=>k==='people'?(c.kind==='here'&&c.ref===x.id)||c.sender===x.id:k==='places'?c.kind==='at'&&c.ref===x.id:['done','inbox'].includes(c.kind)&&c.ref===x.id)))return notify('请先移除此项关联的组合条件或结算条件。')
+ if(doc.actions.some(a=>k==='people'&&a.hiddenBy===x.id)||[...doc.actions,...doc.people.flatMap(p=>p.rules||[])].some(a=>[...(a.checks||[]),...leaves(a.condition)].some(c=>k==='people'?(c.kind==='here'&&c.ref===x.id)||c.sender===x.id:k==='places'?c.kind==='at'&&c.ref===x.id:['done','inbox'].includes(c.kind)&&c.ref===x.id)))return notify('请先移除此项关联的组合条件或结算条件。')
  if(doc.people.some(p=>p.rules?.some(r=>(k==='places'?[r.place]:k==='people'?[r.peer,r.source]:[r.event,r.action]).includes(x.id))))return notify('该项仍被角色条件行为引用，请先修改相应规则。')
  if(k==='places'&&doc.actions.some(a=>a.offer?.acceptPlace===x.id))return notify('请先修改交易的接受地点。')
  if(k==='places'&&doc.places.length===1)return notify('请保留一个地点。')
@@ -545,6 +595,7 @@ app.onchange=({target:t})=>{
  }
  if(t.dataset.field){
   const [group,idx,key]=t.dataset.field.split('.')
+  if(group==='actions'&&key==='directed'&&!t.checked)doc.actions[idx].near=false
   if(group==='actions'&&key==='public'&&t.checked)delete doc.actions[idx].trace
   if(group==='actions'&&key==='kind'&&t.value==='ask'){for(const prop of ['hiddenBy','directed','sizes'])delete doc.actions[idx][prop]}
   if(group==='actions'&&key==='kind'&&t.value==='task'){
@@ -568,6 +619,11 @@ app.onclick=async ev=>{
  if(!b||busy)return
  const k=b.dataset
  try{
+  if(k.guideby){guidance=k.guideby;refreshGuide();return}
+  if(k.branch!==undefined&&!game.eye&&game.verified){
+    game.origin=checkpoint(doc,game,+k.branch)
+    game.step=+k.branch;return playView()
+  }
   if(k.do)return await commands[k.do]()
   if(k.tab)return goTab(k.tab)
   if(k.load&&leave())return start(parseDoc(JSON.parse(localStorage.getItem(storage+k.load)).world),k.load)
@@ -576,11 +632,18 @@ app.onclick=async ev=>{
     else delete doc.people[+k.estimates].estimates
     touch();edit()
   })
+  if(k.delay!=null)return delaySheet(doc,doc.actions[k.delay],()=>{touch();edit()})
+  if(k.endings!=null)return endings(doc,doc.people[+k.endings],()=>{touch();edit()})
+  if(k.dynamics){
+    const again=()=>{touch();edit()}
+    if(k.dynamics==='changes'&&!doc.meters?.length)return dynamics(doc,'meters',0,()=>{again();if(doc.meters?.length)dynamics(doc,'changes',+k.index,again)})
+    return dynamics(doc,k.dynamics,+k.index,again)
+  }
   if(k.schedule!==undefined)return timetable(doc,()=>{touch();edit()})
   if(k.sizes!==undefined)return sizes(doc,doc.actions[k.sizes],()=>{touch();edit()})
   if(k.checks!==undefined){
     const a=doc.actions[+k.checks]
-    return editChecks(doc,a,false,(rows,any)=>{a.checks=rows;a.anyCheck=any;touch();edit()})
+    return editChecks(doc,a,false,(rows,any,tree)=>{if(tree){delete a.checks;delete a.anyCheck;a.condition=tree}else{delete a.condition;a.checks=rows;a.anyCheck=any}touch();edit()})
   }
   if(k.pact!==undefined){
     const a=doc.actions[+k.pact],p=doc.people.find(x=>x.id===a.pledge.from)
@@ -606,6 +669,7 @@ app.onclick=async ev=>{
   }
   if(k.copy)return add(tab,get(doc,k.copy))
   if(k.warn){
+   if(mode==='play'){if(game.package)return;demoMode('edit')}
    tab='actions';open.add(k.warn.split('.').slice(0,2).join('.'));edit()
    const field=app.querySelector('[data-field="'+k.warn+'"]')
    field.focus({preventScroll:true});field.scrollIntoView({block:'center'});return
@@ -643,6 +707,7 @@ for(const fileId of ['pic','card','open'])$(fileId).onchange=async ev=>{
     if(['actions_log','bundle','replay','checkpoint','path','history','fingerprint','integrity','sampling','episode_id'].some(k=>Object.hasOwn(payload,k)))
       throw Error('请使用纯数据工程，战报不能跨版导入。')
     const d=parseDoc(payload)
+    if(source.runtime==='2.0.0rc9')d.completionLayout='dense'
     if(!leave())return
     if(source.type==='play'&&source.runtime===build.version){
       notify('');preparing()
@@ -702,8 +767,9 @@ async function loadDemo(){
      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
      if(digest!==entry.sha256)throw Error('示例文件已更新，请刷新重试。')
      const source=parse(bytes)
-     if(source.type!=='project'||(source.runtime!==build.version&&!(pacts&&['2.0.0rc9','2.0.0rc11'].includes(source.runtime))))throw Error('示例版本不匹配。')
+     if(source.type!=='project'||(source.runtime!==build.version&&!(pacts&&['2.0.0rc9','2.0.0rc11','2.0.0rc12'].includes(source.runtime))))throw Error('示例版本不匹配。')
      d=parseDoc(source.world)
+     if(source.runtime==='2.0.0rc9')d.completionLayout='dense'
      if(intent==='play'){
        sample=null;sampleDoc=d
        const timer=setTimeout(()=>controller.abort(),9000)

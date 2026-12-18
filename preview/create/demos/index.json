@@ -1,17 +1,27 @@
 [
   {
+    "id": "court",
+    "title": "一库银，两封急报",
+    "sha256": "72dc14fa90ab49775e103cfe59f7daefe93394c4da8396b72361cd146ab81e32"
+  },
+  {
+    "id": "signal",
+    "title": "我们本来不会认识",
+    "sha256": "bcefcec3f6893c4b38f1a0f0a0a6c0c5dd7f09766d870725644ca3b3bc4f874d"
+  },
+  {
     "id": "dispatch",
     "title": "断网前的两班调度",
-    "sha256": "8157f743ab5a7ecc4b6942fc45b3f5267ae88b09e1bcc2eff4c4002c3c5f061b"
+    "sha256": "bc04372b706f9beb801c894934ddc2175c54b09a7e5eeebc737defb778d9177b"
   },
   {
     "id": "night",
     "title": "夜市停电",
-    "sha256": "eb79e4cde9b147469d88bb2c51b44431d7fc183547da541451b13353c731af20"
+    "sha256": "fd869a51568daaa9b912ade2e5aa3016e5c9c277ed0ffb74ec5b65dc18478989"
   },
   {
     "id": "device",
     "title": "山口中继站",
-    "sha256": "1778a005f582acf5167d66dbf0cf0f3bf04e93255be3f40d0b5b1c3d13fc2685"
+    "sha256": "8be4e645988dfa44632bbae6e8168bb143514e8a341a5c7edc4230f6948304ca"
   }
 ]
