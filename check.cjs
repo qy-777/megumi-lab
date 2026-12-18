@@ -324,8 +324,21 @@ async function main(){
     await page.locator('[data-do="edit"]').click()
     await page.locator('[data-do="test"]').first().waitFor()
     console.log('PASS: mobile preview, benchmark receipts, play and remix')
-    await page.unroute('**/preview/py/**')
     const creation=new URL('create/',preview)
+    // No Python download can succeed here. Both choices must still be real,
+    // play-only projections. The full playthrough below checks the handover.
+    for(const key of ['court','signal']){
+      await page.goto(new URL('?demo='+key+'&mode=play',creation).href)
+      for(let t=0;t<2;t++){
+        await page.locator('[data-turn="'+t+'"]').waitFor({timeout:8000})
+        await page.locator('[data-pick=idle]').click()
+      }
+      await page.locator('[data-turn="2"]').waitFor({timeout:8000})
+      assert.equal(await page.locator('.after').count(),0)
+      assert.match(await page.locator('.sample-note').first().innerText(),/开局/)
+    }
+    console.log('PASS: both published projects playable through step 2 without Python')
+    await page.unroute('**/preview/py/**')
     await page.goto(creation.href)
     await page.locator('[data-do=guided]').click()
     assert.equal(await page.locator('#recipe').inputValue(),'cycle')

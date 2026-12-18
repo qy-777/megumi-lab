@@ -4,7 +4,7 @@ import {readStock} from './stocks.js'
 import {cleanRule} from './behavior.js'
 export let cycleBudget=false,nativeConditions=false
 export function configureBuild(version){
- nativeConditions=version==='2.0.0rc13'
+ nativeConditions=['2.0.0rc13','2.0.0rc14'].includes(version)
  cycleBudget=nativeConditions||version==='2.0.0rc12'
 }
 export const format='megumi-lab-creator/2'
@@ -16,6 +16,11 @@ export const blank=()=>({format,title:'我的新世界',intro:'',rounds:6,travel
 export const get=(obj,path)=>path.split('.').reduce((a,k)=>a[k],obj)
 export const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0]
 export const photo=p=>p.image?'<img class="photo" alt="" src="'+esc(p.image)+'">':'<span class="face">'+esc([...p.name][0]||'？')+'</span>'
+export const poses={base:'平时',present:'与我同地',ask:'发来请求',hold:'请我稍等',yes:'发来同意',no:'发来拒绝',message:'其他来信'}
+function localImage(value){
+ if(typeof value!=='string'||value.length>600000||!/^data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/]+={0,2}$/.test(value))throw Error('图片格式无效，请重新选择本地图片。')
+ return value
+}
 export function parseDoc(raw){
  if(!raw||![format,'megumi-lab-creator/1'].includes(raw.format))throw Error('请选择世界工坊导出的 JSON 文件。')
  const rules=(row,template)=>{
@@ -127,9 +132,14 @@ export function parseDoc(raw){
        if(!Array.isArray(row.rules)||row.rules.length>20)throw Error('角色规则格式错误。')
        clean.rules=row.rules.map(cleanRule)
      }
-     if(key!=='actions'&&row.image){
-       if(!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(row.image)||row.image.length>600000)throw Error('图片格式无效。')
-       clean.image=row.image
+     if(key!=='actions'&&row.image)clean.image=localImage(row.image)
+     if(key==='people'&&Object.hasOwn(row,'art')){
+       if(!row.art||typeof row.art!=='object'||Array.isArray(row.art))throw Error('请检查立绘设置。')
+       clean.art={}
+       for(const [pose,img] of Object.entries(row.art)){
+         if(!Object.hasOwn(poses,pose))throw Error('未知立绘切换条件。')
+         clean.art[pose]=localImage(img)
+       }
      }
      return clean
    })
@@ -145,15 +155,20 @@ export function parseDoc(raw){
  preserve(raw,doc,'world')
  return doc
 }
-export async function picture(file){
+export async function picture(file,alpha=false){
  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>8*1024*1024)throw Error('请选择 8 MB 以内的 JPG、PNG 或 WebP 图片。')
  const bitmap=await createImageBitmap(file)
- const scale=Math.min(1,800/Math.max(bitmap.width,bitmap.height))
- const canvas=document.createElement('canvas')
- canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale))
- canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height)
- bitmap.close()
- return canvas.toDataURL('image/jpeg',.78)
+ try{
+   const canvas=document.createElement('canvas')
+   for(let edge=800;edge>=200;edge=Math.floor(edge*.75)){
+     const scale=Math.min(1,edge/Math.max(bitmap.width,bitmap.height))
+     canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale))
+     canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height)
+     const uri=canvas.toDataURL(alpha?'image/webp':'image/jpeg',.86)
+     if(uri.length<=600000)return localImage(uri)
+   }
+   throw Error('图片过大，请缩小后重试。')
+ }finally{bitmap.close()}
 }
 // Author lint only. Ignore travel, scarcity, competition and possible refusals.
 export function deadlineWarnings(d){

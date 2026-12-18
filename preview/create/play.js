@@ -1,3 +1,4 @@
+import {scene,speaker} from './stage.js'
 import {recap} from './insight.js'
 import {describeChecks,describeCondition,leaves} from './checks.js'
 import {reportPanel} from './estimates.js'
@@ -30,7 +31,7 @@ export function renderGame(d,game,promptOnly=false){
    if(kind==='contact')return '<div class="msg"><small>第 '+(t+1)+' 步 · 只见往来</small><b>'+origin+' 联系了别人</b>你看不到收件人和内容。</div>'
    const wasReply=['yes','no'].includes(kind)
    const tag=kind==='loan'?'收到授权申请':kind==='hold'?'待确认 · 尚未答应':kind==='offer'?'收到承诺':wasReply?(peer===who?'对你的请求的答复':'公开答复'):kind==='ask'?(peer===who?'同时发来的请求':'公开求助'):kind==='finish'?'完成后续':'同时发生'
-   return '<div class="msg"><small>第 '+(t+1)+' 步 · '+tag+' · '+(a.public?'公开':'私下')+'</small><b>'+origin+(peer?' → '+ids[peer]:'')+'　'+e(a.name)+(q?' × '+q:'')+'</b>'+text(a,kind)+'</div>'
+   return '<div class="msg">'+speaker(d.people[i],kind)+'<small>第 '+(t+1)+' 步 · '+tag+' · '+(a.public?'公开':'私下')+'</small><b>'+origin+(peer?' → '+ids[peer]:'')+'　'+e(a.name)+(q?' × '+q:'')+'</b>'+text(a,kind)+'</div>'
  }
  if(promptOnly){
    if(eye||!me.estimates?.length||!at.choices.length)throw Error('仅在本人行动时可复制。')
@@ -167,13 +168,15 @@ export function renderGame(d,game,promptOnly=false){
   (done?'已结束':paused?'<p>排期未轮到本席。</p>':'<h3>下一次决策 · 第 '+(step+1)+' 步</h3><p>单项费用如下，组合仍须满足总预算和互斥。</p>'+at.choices.map(explain).join('')+at.locked.map(explain).join(''))+'</details>'
  const chooser=at.space&&!eye?'<div id="basket" class="policy"><b>先计划 · 最多 '+d.slots+' 项</b><small>　同一时刻执行，下一步才能看到回信。</small><p id="planQuote"></p><p id="cart">点击行动加入，再一起提交。</p><div class="row"><button data-do="undo">撤下最后一项</button><button class="primary" data-do="commit" disabled>一起执行</button></div></div>':''
  const canWait=!Object.values(at.processes||{}).some(x=>x.due)&&!d.cycle&&!done&&live&&!eye&&!at.choices.some(x=>['task','ask'].includes(x.kind)&&(d.actions[x.index].every>1||[...(d.actions[x.index].checks||[]),...leaves(d.actions[x.index].condition)].some(c=>c.kind==='inbox')))&&!at.choices.some(x=>['yes','no','hold','finish','take','pass','agree','deny','pay','claim','withdraw','revoke'].includes(x.kind))
- return `<div class="bar playbar"><b>${e(d.title)}</b><div class="row"><button data-do="edit">${game.package?'改编作品':'返回修改'}</button><button data-do="restart">同局重开</button><button data-do="reroll">重新抽取</button></div></div>
+ const stage=`${scene(d,room,who,at)}
+ <div class="cast-near">${d.places.length>1?'<b>'+e(room.name)+'</b>　':''}${at.present.map(n=>ids[n]+(before&&before.location===at.location&&!before.present.includes(n)?' · 刚到':'')).join('、')||'这里暂时只有你'}</div>`
+ return `<div class="bar playbar quietTools"><b>${e(d.title)}</b><div class="row"><button data-do="edit">${game.package?'改编作品':'返回修改'}</button><button data-do="restart">同局重开</button><button data-do="reroll">重新抽取</button></div></div>
  <div id="issues"></div>
  <div class="duo journey" data-turn="${step}"><div class="panel">
  <div class="spread"><small>${eye?'作者检查':e(d.title)} · 已走 ${step} / ${d.rounds} 步</small><progress aria-label="已走步数" max="${d.rounds}" value="${step}"></progress></div>
  ${d.cycle&&!done?'<div class="hint">'+phaseName(step)+' · 同时行动，下一步看回应</div>':''}
  <h2 class="storyTitle">${e(d.title)}</h2>${!step&&d.intro?'<p>'+e(d.intro)+'</p>':''}
- <div class="cast-near">${d.places.length>1?'<b>'+e(room.name)+'</b>　':''}${at.present.map(n=>ids[n]+(before&&before.location===at.location&&!before.present.includes(n)?' · 刚到':'')).join('、')||'这里暂时只有你'}</div>
+ ${!step?stage:""}
  <div class="pair">${photo(me)}<div><b>${eye?'观察':'我是'}${e(me.name)}</b><br>${res} ${at.energy}　${progress}</div></div>
  ${d.stock?.length?'<div class="hint">我的存量 · '+d.stock.map(x=>e(x.name)+' '+at.inventory['s'+x.id]+(x.target[who]?' / 目标 '+x.target[who]:'')).join('　')+'</div>':''}
  ${mission>=0?'<p>个人目标 · '+e(d.actions[mission].name)+(at.completed.includes(mission)?' ✓':' · 待完成')+'</p>':''}
@@ -185,20 +188,23 @@ export function renderGame(d,game,promptOnly=false){
  ${eye&&at.decision?.fallback?'<div class="hint">作者检查 · 默认谢绝。'+(at.decision.canTake?'没有匹配的可用接受规则，本步不付款。':'当前无法接受，请查看上一步的不可用原因。')+'</div>':''}
  ${eye&&at.decision&&!at.decision.fallback?(at.decision.parts||[at.decision]).map(part=>'<div class="hint">作者检查 · 上一步采用第 '+(part.rule+1)+' 条行为<br>'+e(describe(d,me.rules[part.rule]))+'<br>同级可用权重 '+part.weight+' / '+part.total+' · 实际选择 '+label(before.choices.find(a=>a.id===part.id))+'</div>').join(''):''}
  ${renewed?'<div class="hint">进入新周期，'+res+' 已补满至 '+at.energy+'。上步净变化含本次恢复。</div>':''}
+ ${step?'<section id="latest" aria-label="第 '+step+' 步结算" tabindex="-1"><div class="nextTurn"><span>'+e(me.name)+' · '+e(room.name)+(d.cycle&&!done?' · '+phaseName(step):'')+'</span><button data-do="nextChoice">'+(done?'看结局':'看可选行动')+' ↓</button></div>':''}
+ ${step?stage:''}
+ ${recent}${receipts}
  ${at.ending?'<div class="receipt"><h2>'+e(at.ending.title)+'</h2><p>'+e(at.ending.text)+'</p></div>':''}
- ${jobs}${ledger}${receipts}${direct.map(message).join('')}${recent}
+ ${direct.map(message).join('')}${jobs}${ledger}${step?'</section>':''}
  ${focus?.html||''}
  ${requests?'<details><summary>我发出的请求 · '+at.requests.length+'</summary>'+requests+'</details>':''}
  ${others.length>1?'<details><summary>同时发生的其他消息 · '+others.length+'</summary>'+others.map(message).join('')+'</details>':others.map(message).join('')}
  ${step?'<details><summary>查看全部来信与公开记录</summary>'+log+'</details>':''}</div>
- <div class="panel options" id="options">${done?'<h2>'+(at.achieved===null?'本局结束 · 无考核目标':goal?'完成了个人目标':'时间到了')+'</h2><p>'+progress+'</p>':'<h2>'+(paused?'第 '+(step+1)+' 步 · 等待结算':eye?'这个角色能做什么':'第 '+(step+1)+' 步，做什么？')+'</h2>'}
+ <div class="panel options" id="options" tabindex="-1">${done?'<h2>'+(at.achieved===null?'本局结束 · 无考核目标':goal?'完成了个人目标':'时间到了')+'</h2><p>'+progress+'</p>':'<h2>'+(paused?'第 '+(step+1)+' 步 · 等待结算':eye?'这个角色能做什么':'第 '+(step+1)+' 步，做什么？'+(at.space?'':' <small>点选即执行</small>'))+'</h2>'}
  ${eye?'<p>作者视角只读，查看同一段历史。<button data-do="mine">回到本人</button></p>':''}
  ${!live&&!eye?'<p>在这里重新选择会替换此后的行动。</p>':''}
  ${at.completed.length?'<p>本人已完成 · '+at.completed.map(i=>e(d.actions[i].name)).join('、')+'</p>':''}
  <div>${recap(d,game,label,message)}</div>
  ${!eye&&!done&&!paused&&at.choices.length?'<details id="coach"><summary>帮我参谋 · 可代打一步</summary><div id="advice"></div></details>':''}
  ${!eye&&!done&&at.choices.some(o=>o.kind==='yes'||o.kind==='no')?'<div class="reply-now">'+(at.space?'计划提交后':'这一步过后')+'，未答的普通请求会过期。可选「待确认」时能延长答复时间。</div>':''}
- ${advance}${chooser}${!paused&&!at.space&&!done&&!eye?'<small>点选即执行一步，结算后再决定。</small>':''}${buttons}
+ ${advance}${chooser}${buttons}
  ${canWait&&goal?'<div class="hint">目标已达，还能继续行动。<br><button data-do="wait">等到结束，遇新请求暂停</button></div>':''}
  ${canWait&&step+1<d.rounds?'<div class="quickwait"><button data-do="until" class="soft">等到有新消息或选项变化</button><small>只等待，可能错过限时机会，最久到终局。</small></div>':''}
  <details class="scene"><summary>同地 · ${at.present.map(k=>ids[k]).join('、')||'只有自己'}　/ 背景</summary>${room.image?'<img class="backdrop" alt="" src="'+e(room.image)+'">':''}<p>${e(d.intro)}</p></details>

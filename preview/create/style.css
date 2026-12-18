@@ -147,3 +147,18 @@ h2{font-size:19px}details.sheet>summary span{display:block;padding-left:15px}.co
 .options button.action[disabled]:not(.selected){color:#53665c;background:#f2f4f1}
 .options button.action .whyPlan{display:block;font-weight:600}
 @media(max-width:700px){#basket p{max-height:10vh}#basket{max-height:42vh;overflow:auto}}
+
+.artGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.artGrid button{width:100%;margin:2px 0}
+.artGrid img{display:block;width:100%;height:90px;object-fit:contain;background:#eae8df}
+.artScene{isolation:isolate;position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(150deg,#dae8df,#869ea4)}
+.artScene>.artRoom{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-1}
+.artScene>div{display:flex;overflow-x:auto;height:clamp(136px,24vh,252px);align-items:stretch}
+.artScene figure{position:relative;flex:1 0 32%;margin:0;min-width:88px}
+.artScene figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.artScene figcaption{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:#122632da;color:white;border-radius:2em;padding:2px 10px;font-size:.78rem;max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.artReply{float:left;width:55px;height:72px;margin:0 10px 3px 0;object-fit:contain;object-position:center bottom}
+.msg:has(.artReply){display:flow-root}
+@media(max-width:560px){.artScene>div{height:clamp(104px,17vh,155px)}}
+
+.artRoute{padding:12px 0;overflow-wrap:anywhere}.artRoute ol{padding-left:1.6em}.artRoute li{margin:.55em 0}

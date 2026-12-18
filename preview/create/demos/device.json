@@ -1,6 +1,6 @@
 {
   "type": "project",
-  "runtime": "2.0.0rc13",
+  "runtime": "2.0.0rc14",
   "world": {
     "format": "megumi-lab-creator/2",
     "title": "山口中继站",

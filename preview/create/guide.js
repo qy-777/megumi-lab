@@ -1,4 +1,27 @@
+import {terms} from './stocks.js'
 import {nativeConditions,action,person,parseDoc,esc as e} from './model.js'
+export function problemAt(d,field){
+ const [group,i,key]=String(field||'').split('.')
+ const row=d[group]?.[i]
+ const area=({people:'角色',places:'地点',actions:'行动',stock:'资源',rounds:'世界 → 总步数',cycle:'世界 → 周期与阶段',seat:'世界 → 我扮演谁'})[group]
+ const part=({owners:'谁能发起',targets:'可以找谁',needs:'公开前置',requires:'本人前置',rules:'条件行为',cost:'发起消耗',condition:'组合条件',deadline:'截止步数',name:'名称',offer:'交易条件'})[key]
+ return [area||'世界设置',row?.name|| (row?'第 '+(+i+1)+' 项':''),part].filter(Boolean).join(' → ')
+}
+function preview(w,start){
+ const name=id=>w.people.find(x=>x.id===id)?.name
+ const list=ids=>(ids.length?ids.map(name):w.people.map(x=>x.name)).join('、')
+ const rows=w.actions.slice(start).map(a=>{
+   const from=a.offer?name(a.offer.seller):list(a.owners)
+   const to=a.offer?list(a.owners):a.kind==='ask'||a.directed?(a.targets.length?list(a.targets):'其他人'):''
+   const reach=a.public?'公开发送':a.trace?'第三人仅见往来':a.offer?'受邀者可见报价，双方看收据':to?'仅双方':'仅自己'
+   const details=[reach]
+   if(a.offer)details.push('成交时'+terms(w,a))
+   if(a.cost)details.push((a.offer?'报价方 ':'发起方 ')+w.resource+' −'+a.cost+(a.sizes?' / 份':''))
+   if(a.price&&(a.kind==='ask'||a.offer))details.push((a.offer?'接受方 ':'同意方 ')+w.resource+' −'+a.price)
+   return '<li><b>'+e(from)+' · '+e(a.name)+(to?' → '+e(to):'')+'</b><br>'+e(details.join(' · '))+'</li>'
+ })
+ return '<strong>'+e(name(w.seat))+' 的试玩路线</strong><ol>'+rows.join('')+'</ol><small>这是规则预览。行动可以并行，也可能落空。试玩时在「逐步验真」切换结算步，换视角核对消息。</small>'
+}
 export function workshop(d,source,check,commit,verify){
  const fresh=!d.actions.length&&!d.stock?.length&&!d.cycle&&d.people.every(x=>x.goal===3&&!x.rules?.length&&!x.strict&&x.mode==='ask'&&x.mission===-1&&!x.motives?.length&&!x.endings?.length)
  const unplanned=!d.cycle&&!d.actions.length
@@ -9,7 +32,7 @@ export function workshop(d,source,check,commit,verify){
  '<label>想试什么？<select id="recipe">'+(unplanned?'<option value="cycle">分阶段接单，按份办理</option>':'')+''+(nativeConditions?'<option value="due">收齐两条消息，再办理和补救</option>':'')+'<option value="race">两人争同一件东西</option><option value="motives">先了解对方，再争取支持</option><option value="consult">先转询，再答复</option><option value="pool">同时找多人帮忙</option><option value="gift">请求后交付一件物品</option></select></label>'+
  '<div class="grid"><label>我扮演<select id="asker">'+opt+'</select></label><label>找谁<select id="helper">'+opt+'</select></label></div>'+
  '<label id="third">向谁核实<select id="expert">'+opt+'<option value="-1">新建一位核实人</option></select></label>'+
- '<label>这次需要什么？<input id="item" maxlength="35" value="备用车"></label><div id="explain" class="hint"></div>'
+ '<label>这次需要什么？<input id="item" maxlength="35" value="备用车"></label><div id="explain" class="hint"></div><div class="artRoute" id="route"></div>'
  box.innerHTML=(source?'<h2>专业声明 · 当前工程 JSON</h2><button id="verifyView">SDK 私有投影验真</button><p>同一份可视工程。这里是 Lab 作者字段，不接受脚本。未知字段会阻止应用，原工程保留。包含全部角色私密配置。</p><textarea id="declaration" spellcheck="false" rows="16"></textarea>':guide)+
  '<div class="assignFoot"><div role="alert"></div><div class="row"><button id="dismiss">取消</button><button id="applyDraft" class="primary">检查并应用</button></div></div>'
  document.body.append(box)
@@ -18,7 +41,7 @@ export function workshop(d,source,check,commit,verify){
  else{
   by('recipe').value=fresh?'cycle':'consult'
   by('asker').value=d.seat
-  by('helper').value=d.people.find(p=>p.id!==d.seat).id
+  by('helper').value=d.people.find(p=>p.id!==d.seat)?.id??d.seat
   by('expert').value=d.people.find(p=>![val('asker'),val('helper')].includes(p.id))?.id??-1
   const update=()=>{
     const r=by('recipe').value
@@ -27,9 +50,16 @@ export function workshop(d,source,check,commit,verify){
     by('third').firstChild.textContent=r==='race'?'另一位买家':'向谁核实'
     by('expert').lastElementChild.textContent=r==='race'?'新建另一位买家':'新建一位核实人'
     by('helper').parentElement.firstChild.textContent=r==='race'?'谁是卖家':'找谁'
-    by('explain').textContent=({due:'两人分别送来消息，收齐才可开始。你可以提前补救、最后一刻取消，或等待复查。成功得 3，失败扣 2，取消不加分。',race:'卖家只有一件，两个买家各有一枚代币。另一位买家可能留着代币，也可能抢先购买。你也可以谢绝。不改已有资源，新建物品和支付目标。',motives:'对方可能重视速度，也可能想先看准备。你可以先申请，或花一步做准备。对方看到准备的消息后会答应。同意会提高你的信誉。',cycle:'第 1 步对方发信，第 2 步选办理数量，可同时登记。每份扣 1 单位资源，得 1 进度。第 3 步无人操作。共两个周期，去世界页改排期、行动页改条件与份数，试玩中展开「逐步验真」。',consult:'每步至少两项。第 1 步发问，第 2 步对方回待确认并私下转询。你只看见往来。等到对方收到核实结果，才会答复。',pool:'每步至少两项。所有其他人都可收到你的请求，每次发起消耗 1 单位精力，分别答复。',gift:'对方答应后才能确认请求。其后对方报价、你接受，收到成交收据才算拿到。新增一份库存，不改原来的持有量。'})[r]+(['cycle','motives','race','due'].includes(r)?'':fresh?(r==='gift'?' 只考核主角收到 1 件，其他人不计分。':' 主角获一次同意即达标，其余人不计分。'):' 保留已有目标与策略，可能需要你调整。追加规则并切换主角。')+(r==='pool'&&d.people.length===2?' 会补一位可求助的人。':'')
+    by('explain').textContent=({due:'两人分别送来消息，收齐才可开始。你可以提前补救、最后一刻取消，或等待复查。成功得 3，失败扣 2，取消不加分。',race:'卖家只有一件，两个买家各有一枚代币。另一位买家可能留着代币，也可能抢先购买。你也可以谢绝。不改已有资源，新建物品和支付目标。',motives:'对方可能重视速度，也可能想先看准备。你可以先申请，或花一步做准备。先让对方看到准备的消息，再观察答复。同意会提高你的信誉。',cycle:'第 1 步对方发信，第 2 步选办理数量，可同时登记。每份扣 1 单位资源，得 1 进度。第 3 步无人操作。共两个周期，去世界页改排期、行动页改条件与份数，试玩中展开「逐步验真」。',consult:'每步至少两项。第 1 步发问，第 2 步对方回待确认并私下转询。你只能看到转询发生。第 3 步等核实人回应，第 4 步才可能听到答复。',pool:'每步至少两项。所有其他人都可收到你的请求，每次发起消耗 1 单位精力，分别答复。',gift:'对方答应后才能确认请求。其后对方报价、你接受，收到成交收据才算拿到。新增一份库存，不改原来的持有量。'})[r]+(['cycle','motives','race','due'].includes(r)?'':fresh?(r==='gift'?' 只考核主角收到 1 件，其他人不计分。':' 主角获一次同意即达标，其余人不计分。'):' 保留已有目标与策略，可能需要你调整。追加规则并切换主角。')+(r==='pool'&&d.people.length===2?' 会补一位可求助的人。':'')
   }
-  by('recipe').onchange=update;update()
+  const refresh=()=>{
+    update()
+    try{by('route').innerHTML=preview(draft(),d.actions.length)}
+    catch(err){by('route').textContent=err.message}
+  }
+  box.oninput=refresh
+  box.onchange=refresh
+  refresh()
  }
  function draft(){
   if(source)return parseDoc(JSON.parse(by('declaration').value))
@@ -153,10 +183,11 @@ export function workshop(d,source,check,commit,verify){
   const status=box.querySelector('[role=alert]')
   try{
    const next=draft()
+   by('applyDraft').disabled=true
    const result=await check(next)
-   if(result.error)throw Error((result.field?result.field+' · ':'')+result.error)
-   box.close();commit(next)
-  }catch(err){status.textContent=err.message}
+   if(result.error)throw Error((result.field?problemAt(next,result.field)+' · ':'')+result.error)
+   box.close();commit(next,result.frames[0])
+  }catch(err){status.textContent=err.message;by('applyDraft').disabled=false}
  }
  box.showModal()
 }

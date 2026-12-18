@@ -4,7 +4,13 @@
 
 [手机试玩 · 夜市停电](https://qy-777.github.io/megumi-lab/) · [直接改编](https://qy-777.github.io/megumi-lab/preview/create/?demo=night&mode=edit) · [对战与测评](https://qy-777.github.io/megumi-lab/preview/arena/)
 
-## 第一次玩，先试试四人寝
+## 从同一份工程试玩和改编
+
+[一库银，两封急报](https://qy-777.github.io/megumi-lab/preview/create/?demo=court&mode=play) · [我们本来不会认识](https://qy-777.github.io/megumi-lab/preview/create/?demo=signal&mode=play) · [下载作品](https://github.com/qy-777/megumi-worlds)
+
+工坊使用 [WorldKit 候选 SDK](https://github.com/qy-777/megumi/releases/tag/engine-v2.0.0rc14)。构建时按目录内固定提交和摘要取回公共工程，试玩时仅从本站加载。两份作品各有 8 个快速开局，前两步使用 SDK 生成的本席画面。重新抽取、换席或编辑时使用本机实时计算。[重新生成](tools/sample/README.md)
+
+## 更多短篇
 
 [四人寝，五个群](https://qy-777.github.io/megumi-lab/#life/dorm/normal/4) · [听说你对我没意思](https://qy-777.github.io/megumi-lab/#life/date/normal/3) · [我们到底算什么](https://qy-777.github.io/megumi-lab/#life/last/normal/11) · [这一页，谁来讲？](https://qy-777.github.io/megumi-lab/#life/work/normal/10)
 

@@ -18,15 +18,19 @@ async function boot(stage){
  if(!self.crypto?.subtle)throw Error('此页面无法安全校验文件，请使用 HTTPS')
  stage('加载 Python 启动脚本')
  importScripts('../py/pyodide.js')
- stage('校验版本和世界规则')
+ stage('并行加载运行环境与校验世界规则')
+ const [py,{archive,mod,manifest}]=await Promise.all([
+   loadPyodide({indexURL:new URL('../py/',location.href).href}),
+   (async()=>{
  const build=await (await read('build.json')).json()
  const manifest=JSON.parse(new TextDecoder().decode(await verified('../engine/manifest.json',build.manifest)))
  if(manifest.version!==build.version)throw Error('引擎版本不匹配')
  const [archive,mod]=await Promise.all([
    verified('../engine/megumi_browser_runtime.zip',manifest.sha256['megumi_browser_runtime.zip']),
    verified('world.py',build.files['world.py'])])
- stage('下载并启动 WebAssembly 运行环境')
- const py=await loadPyodide({indexURL:new URL('../py/',location.href).href})
+ return {archive,mod,manifest}
+   })()
+ ])
  stage('加载计算依赖')
  let failed=false
  await py.loadPackage(manifest.requires,{errorCallback:()=>{failed=true}})
@@ -53,6 +57,7 @@ onmessage=({data})=>{
   const stage=value=>{phase=value;if(data.progress)postMessage({id,stage:value})}
   try{
    runtime??=await boot(stage)
+   if(data.warm)return postMessage({id,ready:true})
    stage('核对行动并计算本席所见')
    runtime.globals.set('input_text',JSON.stringify(data.job))
    const result=JSON.parse(await runtime.runPythonAsync('json.dumps(await respond(input_text))'))

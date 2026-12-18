@@ -1,11 +1,11 @@
 import {advise,poster,checkpoint,compareRuns} from './insight.js'
-import {openSample,playback} from './instant.js'
+import {openSample,playback,hasSample,takeEarly} from './instant.js'
 let sample=null,sampleDoc=null
 import {dynamics,endings,delaySheet} from './dynamics.js'
 import {timetable,sizes} from './schedule.js'
 import {verifyDialog} from './proof.js'
 import {editChecks,leaves} from './checks.js'
-import {workshop} from './guide.js'
+import {workshop,problemAt} from './guide.js'
 import {estimates,report,externalDecision} from './estimates.js'
 import {stocks,goods,terms} from './stocks.js'
 import {behavior} from './behavior.js'
@@ -15,7 +15,9 @@ import {editor,tabs} from './editor.js'
 import {renderGame} from './play.js'
 import {importCard} from './card.js'
 const $=id=>document.getElementById(id),app=$('app'),storage='megumi.creation.v1.'
-const build=await (await fetch('build.json',{cache:'no-cache'})).json()
+const buildResponse=await fetch('build.json',{cache:'no-cache',signal:AbortSignal.timeout?.(25000)})
+if(!buildResponse.ok)throw Error('构建清单下载失败')
+const build=await buildResponse.json()
 $('sdk').textContent='候选 '+build.version
 configureBuild(build.version)
 const pacts=cycleBudget||build.version==='2.0.0rc11'
@@ -66,6 +68,17 @@ function start(d,key,section='world',editing=true){
 function edit(){
  mode='edit'
  app.innerHTML=editor(doc,tab,open,!!game,trade,pacts)
+ if(tab==='send'){
+   const size=$('fileSize')
+   const blocked=[]
+   for(const [key,label] of [['export','工程'],['package','试玩包']]){
+     const button=app.querySelector('[data-do='+key+']')
+     button.disabled=exportFile(key==='package').size>fileLimit
+     if(button.disabled)blocked.push(label)
+   }
+   size.className=blocked.length?'warning':'muted'
+   size.textContent=blocked.length?blocked.join('和')+'超过 15 MB 导入上限，已暂停下载。请减少角色立绘或地点背景后再试。':'每份文件最多 15 MB。'
+ }
  scale()
 }
 function warnings(){
@@ -105,7 +118,10 @@ function scale(){
    if(a.kind==='ask'&&group(a,'targets').every(p=>p.energy<a.price))advice.push('无人付得起同意成本，请调整同意消耗。')
    const flow=a.kind==='deal'?((a.sellerNeeds||[]).length?'报价前需 '+a.sellerNeeds.map(dep=>(people.find(x=>x.id===dep.person)?.name||'已删除')+'完成'+actionName(dep.action)).join('、')+'。':'')+terms(doc,a)+' → '+direct+' 下一步可接受或谢绝。只有实际成交才换手。':
     direct+' · '+cost.join('，')+(a.kind==='ask'?' → 下一步由 '+group(a,'targets').map(p=>p.name).join('、')+' 中被请求的人答复。同意方 '+doc.resource+' −'+a.price+'、'+doc.unit+' +'+a.reward+'。'+(a.follow?'再下一步发起人收尾才得':'同意即得'):a.sizes?' → 每份成功获得':' → 完成获得')+a.gain+' '+doc.unit
-   links.push('<div class="jobPreview"><button data-warn="actions.'+i+'.name">'+e(a.name)+' ↗</button> <small>'+(a.public?'全员可见':a.kind==='ask'||a.directed?(a.trace?'第三人只见往来':'仅双方'):a.kind==='deal'?'承诺给受邀者，响应与收据仅双方':'仅本人')+'</small>'+
+   links.push('<div class="jobPreview"><button data-warn="actions.'+i+'.name">'+e(a.name)+' ↗</button> <small>'+(a.public?'公开发送':a.kind==='ask'||a.directed?(a.trace?'第三人只见往来':'仅双方'):a.kind==='deal'?'承诺给受邀者，响应与收据仅双方':'仅本人')+'</small>'+
+     (a.directed?'<small>发给 '+e(group(a,'targets').map(x=>x.name).join('、'))+' 中的其他人</small>':'')+
+     (a.hold?'<p>对方可先说「'+e(a.hold)+'」，这时仍没有最终答复。</p>':'')+
+     (a.near?'<small>需要双方同地</small>':'')+
      (requires.length?'<p>'+(a.kind==='deal'?'接受前需 ':'先等 ')+e(requires.join(' 和 '))+'</p>':'')+'<div>'+e(flow)+'</div>'+
      (next.length?'<small>后续可用于 '+e(next.map(x=>x.name).join('、'))+'</small>':'')+
      (advice.length?'<div class="warning">'+e(advice.join(' '))+'</div>':'')+'</div>')
@@ -117,14 +133,14 @@ function scale(){
      const src=actions.find(b=>b.id===dep.action)
      if(!src?.public||!group(src,'owners').some(p=>p.id===dep.person))issue('needs','前置失效，请检查公开范围')
    }
-   if(a.kind==='ask')for(const p of group(a,'owners')){
+   if(a.kind==='ask'||a.directed)for(const p of group(a,'owners')){
      const count=group(a,'targets').filter(q=>p!==q).length
-     if(!count)issue('targets',p.name+'没有可请求的对象')
+     if(!count)issue('targets',p.name+'没有可选对象，请选另一位接收者')
      pairs+=count
    }
  })
  if($('links'))$('links').innerHTML=links.join('')
- $('scale').innerHTML='<small>'+people.length+' 人 · '+places.length+' 地 · '+actions.length+' 项行动 · '+pairs+' 个求助方向'+(pairs>20?' · 复杂世界请点检查，超限时可按职责分组':'')+'</small>'+
+ $('scale').innerHTML='<small>'+people.length+' 人 · '+places.length+' 地 · '+actions.length+' 项行动'+(pairs?' · '+pairs+' 个发送方向':'')+(pairs>20?' · 复杂世界请点检查，超限时可按职责分组':'')+'</small>'+
  (issues.length?'<br><button data-fix="'+issues[0][0]+'">定位 · '+e(issues[0][1])+'</button>':'')+warnings()
 }
 function touch(){delete doc.completionLayout;dirty=true;game=null;if(mode==='edit'){scale();$('issues').replaceChildren()}}
@@ -135,9 +151,13 @@ function preparing(error){
  $('back').onclick=home
  scrollTo(0,0)
 }
+function revealField(el){
+ for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true
+}
 function fail(msg,field){
  if(mode==='loading')return preparing(msg)
  if(field&&doc){
+   msg=problemAt(doc,field)+' · '+msg
    const [k,i]=field.split('.')
    tab=tabs[k]?k:'world'
    if(i!==undefined)open.add(k+'.'+i)
@@ -149,6 +169,7 @@ function fail(msg,field){
  $('issues').innerHTML='<div class="error" role="alert">'+e(msg)+'</div>'
  const el=field&&app.querySelector('[data-field="'+CSS.escape(field)+'"],[data-list="'+CSS.escape(field)+'"]')
  if(el){
+   revealField(el)
    el.setAttribute('aria-invalid',true);el.focus({preventScroll:true})
    el.scrollIntoView({block:'center'})
  }else $('issues').scrollIntoView({block:'center'})
@@ -160,10 +181,16 @@ function save(){
   dirty=false;notify('已保存到本机作品库。')
  }catch{notify('浏览器空间不足或禁止存储，请下载工程。')}
 }
-function download(play){
+const fileLimit=15*1024*1024
+function exportFile(play){
  const body=JSON.stringify({type:play?'play':'project',runtime:build.version,world:doc},null,2)
+ return new Blob([body],{type:'application/json'})
+}
+function download(play){
+ const file=exportFile(play)
+ if(file.size>fileLimit)return notify('超过 15 MB 导入上限，请减少图片后再导出。')
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([body],{type:'application/json'}))
+ a.href=URL.createObjectURL(file)
  a.download=(doc.title||'world').replace(/[^\p{L}\p{N}-]+/gu,'_')+(play?'.play.json':'.world.json')
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  notify('已生成本地文件。它包含作者设置的全部私人条件。')
@@ -220,6 +247,12 @@ function playView(){
      card.innerHTML='<button data-frame="'+frame+'">回到第 '+(frame+1)+' 步，换个决定</button><small>保留之前的经历和随机条件。重新出手后，从这里改写后续。</small>'
      app.querySelector('.options h2').after(card)
    }
+   if(sample?.prefix){
+     const info=document.createElement('small')
+     info.className='sample-note'
+     info.textContent='快速开局 · 前两步可使用同一引擎预先计算的记录。未命中时，按本局种子和已选行动在本机继续计算。'
+     app.append(info)
+   }else{
    const roll=app.querySelector('[data-do=reroll]')
    roll.textContent='换开局'
    roll.dataset.do='swapSample'
@@ -227,11 +260,39 @@ function playView(){
    info.className='sample-note'
    info.innerHTML='<summary>快速试玩 · 两种开局，所有选择均可改</summary>每一步取自引擎预先算好的本席记录。填写估价、改编或自由抽取将加载完整引擎。<button data-do="reroll">自由抽取新局</button>'
    app.append(info)
+   }
  }
-scrollTo(0,0)}
+ if(game.step&&!game.eye&&matchMedia('(max-width:700px)').matches)focusTurn('latest')
+ else scrollTo(0,0)
+}
+function focusTurn(id){
+ const target=$(id)
+ target.focus({preventScroll:true})
+ target.scrollIntoView({block:'start',behavior:'instant'})
+}
 // A host can resolve an exact, authorized SDK frame here instead of starting
 // the worker. The job contains local private inputs and must never be uploaded.
 let worker
+const engine=()=>worker??=new Worker('./worker.js?v='+build.files['worker.js'])
+// Only an explicit play intent starts speculative loading. A real job takes
+// ownership of this worker immediately and queues behind boot, never behind UI.
+function warm(){
+ if(worker||typeof Worker!=='function'||typeof WebAssembly!=='object')return
+ let w
+ const discard=()=>{if(w&&worker===w&&w.onmessage===receive){w.terminate();worker=null}}
+ const receive=({data})=>{
+   if(data.id!==0)return
+   if(!data.ready)return discard()
+   w.onmessage=w.onerror=w.onmessageerror=null
+ }
+ try{
+   w=engine()
+   w.onmessage=receive
+   w.onerror=w.onmessageerror=discard
+   w.postMessage({id:0,warm:true})
+   setTimeout(discard,90000)
+ }catch{discard()}
+}
 function requestFrames(job,{signal,progress}){
  return new Promise(resolve=>{
   const id=++serial
@@ -253,7 +314,7 @@ function requestFrames(job,{signal,progress}){
   try{
    if(typeof Worker!=='function')return failed()
    if(typeof WebAssembly!=='object')return finish({retryable:true,error:'当前浏览器无法使用 WebAssembly。'},true)
-   w=worker??=new Worker('./worker.js?v='+build.files['worker.js'])
+   w=engine()
    w.onerror=ev=>{ev.preventDefault();failed()}
    w.onmessageerror=failed
    w.onmessage=({data})=>{
@@ -326,7 +387,7 @@ async function compute(next,after='play',docToCheck=doc){
  if(!docToCheck.unit.trim())return invalid('请命名目标单位。','unit')
  if(!docToCheck.people.some(x=>role(x)===next.seat))return invalid('请选择你扮演的角色。','seat')
  const d=structuredClone(docToCheck)
- for(const p of [...d.people,...d.places])delete p.image
+ for(const p of [...d.people,...d.places]){delete p.image;delete p.art}
  const loading=after==='load'
  busy=true
  let result
@@ -377,8 +438,13 @@ async function submit(pick,values,delegated=false){
  await compute({...game,path,reports,autos,step:path.length})
 }
 function author(source){
- workshop(doc,source,next=>compute(initFor(next),'assign',next),next=>{
-   doc=next;touch();open.clear();goTab('world');notify('已通过开局检查。点「试玩」验证回应，再返回修改。')
+ workshop(doc,source,next=>compute(initFor(next),'assign',next),(next,frame)=>{
+   doc=next;touch();open.clear()
+   if(!source)open.add('links')
+   goTab(source?'world':'actions')
+   const first=frame.choices.find(c=>c.kind!=='idle'&&c.kind!=='move')
+   const hint=first?'检查这局时可选「'+doc.actions[first.index].name+'」。':frame.active===false?'开场轮到其他人，快进到自己行动。':'开场可等一步，留意来信。'
+   $('issues').innerHTML='<div class="hint">你扮演 '+e(doc.people.find(x=>x.id===doc.seat).name)+'。'+e(hint)+' 试玩会重新抽取开局。<button data-do="test">开始试玩</button></div>'
  },()=>verifyDialog(job=>withRecovery(job,false)))
 }
 let guidance='goal',assistantOpen=false
@@ -403,7 +469,7 @@ async function sampleMore(onlyMoves=false){
    return !moves.length?'idle':Array.isArray(pick)?moves:moves[0]
  }):game.path
  const d=structuredClone(doc)
- for(const p of [...d.people,...d.places])delete p.image
+ for(const p of [...d.people,...d.places]){delete p.image;delete p.art}
  busy=true
  try{
    for(let i=1;i<=8;i++){
@@ -421,6 +487,7 @@ async function sampleMore(onlyMoves=false){
 }
 
 const commands={
+ nextChoice:()=>focusTurn('options'),
  sampleMore:()=>sampleMore(false),routes:()=>sampleMore(true),portrait:()=>poster(doc,game),
  delegate:async()=>{
    if(game.eye||!$('coach')?.open)return
@@ -672,12 +739,22 @@ app.onclick=async ev=>{
    if(mode==='play'){if(game.package)return;demoMode('edit')}
    tab='actions';open.add(k.warn.split('.').slice(0,2).join('.'));edit()
    const field=app.querySelector('[data-field="'+k.warn+'"]')
+   if(!field)return
+   revealField(field)
    field.focus({preventScroll:true});field.scrollIntoView({block:'center'});return
   }
   if(k.fix)return fail(b.textContent,k.fix)
   if(k.add)return add(k.add)
   if(k.remove)return remove(k.remove)
   if(k.close){open.delete(k.close);edit();return}
+  if(k.art||k.removeArt){
+    const [key,i,pose]=(k.art||k.removeArt).split('.')
+    if(k.art){asset={path:key+'.'+i,pose};$('pic').click();return}
+    const p=doc.people[i]
+    delete p.art[pose]
+    if(!Object.keys(p.art).length)delete p.art
+    touch();edit();return
+  }
   if(k.card||k.image){asset=k.card||k.image;$(k.card?'card':'pic').click();return}
   if(k.clear){delete get(doc,k.clear).image;touch();edit();return}
   if(k.auditstep!==undefined&&!game.package){
@@ -699,7 +776,7 @@ for(const fileId of ['pic','card','open'])$(fileId).onchange=async ev=>{
  if(!f)return
  try{
   if(fileId==='open'){
-    if(f.size>15*1024*1024)throw Error('文件请控制在 15 MB 内。')
+    if(f.size>fileLimit)throw Error('文件请控制在 15 MB 内。')
     const source=JSON.parse(await f.text())
     if(source.world&&(!['project','play'].includes(source.type)||Object.keys(source).some(k=>!['type','runtime','world'].includes(k))))
       throw Error('仅接受纯数据工程或试玩包，不能导入战报或混合档案。')
@@ -723,13 +800,20 @@ for(const fileId of ['pic','card','open'])$(fileId).onchange=async ev=>{
     if(source.type==='play')notify('请先检查规则，再重新试玩。')
     return
   }
-  const x=get(doc,asset)
+  const target=asset
+  const x=get(doc,target.path||target)
+  if(target.pose){
+   const img=await picture(f,true)
+   if(mode!=='edit'||x!==get(doc,target.path))return
+   x.art={...x.art,[target.pose]:img}
+   touch();edit();return
+  }
   if(fileId==='card'){
    const card=await importCard(f)
    if(!confirm('使用「'+card.name+'」的姓名和可用头像？不会读取指令或改变策略。'))return
    x.name=card.name
    if(card.avatar)x.image=await picture(await (await fetch(card.avatar)).blob())
-  }else x.image=await picture(f)
+  }else x.image=await picture(f,target.startsWith('people.'))
   touch();edit()
  }catch(err){notify(err.message)}
 }
@@ -755,27 +839,32 @@ async function loadDemo(){
    let d
    try{
      const read=async path=>{
+       const early=await takeEarly(path)
+       if(early)return early
        const response=await fetch('./demos/'+path+'.json',{mode:'same-origin',redirect:'error',signal:controller.signal,cache:'no-cache'})
        if(!response.ok)throw Error(invalid)
        return response.arrayBuffer()
      }
      const parse=bytes=>JSON.parse(new TextDecoder().decode(bytes))
-     const entry=parse(await read('index')).find(row=>row.id===name)
+     const [catalog,bytes]=await Promise.all([read('index'),read(name)])
+     if(cancelled)return
+     const entry=parse(catalog).find(row=>row.id===name)
      if(!entry)throw Error(invalid)
-     const bytes=await read(entry.id)
+     const opening=intent==='play'&&hasSample(name)?read(name+'.frames').catch(()=>null):null
      if(!self.crypto?.subtle)throw Error('当前浏览器无法安全校验示例，请用 HTTPS 打开。')
      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
      if(digest!==entry.sha256)throw Error('示例文件已更新，请刷新重试。')
      const source=parse(bytes)
-     if(source.type!=='project'||(source.runtime!==build.version&&!(pacts&&['2.0.0rc9','2.0.0rc11','2.0.0rc12'].includes(source.runtime))))throw Error('示例版本不匹配。')
+     if(source.type!=='project'||(source.runtime!==build.version&&!(pacts&&['2.0.0rc9','2.0.0rc11','2.0.0rc12','2.0.0rc13'].includes(source.runtime))))throw Error('示例版本不匹配。')
      d=parseDoc(source.world)
      if(source.runtime==='2.0.0rc9')d.completionLayout='dense'
      if(intent==='play'){
        sample=null;sampleDoc=d
        const timer=setTimeout(()=>controller.abort(),9000)
-       try{sample=await openSample(name,digest,build.files['world.py'],read)}
+       try{sample=await openSample(name,digest,build.files['world.py'],()=>opening)}
        catch{sample=null}
        finally{clearTimeout(timer)}
+       if(!cancelled&&(!sample||sample.prefix))warm()
      }
    }catch(err){
      if(cancelled)return

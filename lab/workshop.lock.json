@@ -7,11 +7,11 @@
   ],
   "sha256": {
     "action_menu.js": "5c7620a88958481e3ad88349b6a023e7b3d1c3029b219bc30c37895e55e02b06",
-    "megumi_browser_runtime.zip": "5a4630d62cce435e3d0deb87a684ec85a94ae0b968e5742bce456d2438ccb68b",
-    "megumi_engine-2.0.0rc13-py3-none-any.whl": "757c67b1948d99a810916f1b8f659d736d700966d5015a7c90490d1f00fdc65a",
+    "megumi_browser_runtime.zip": "bbd0c319b46cfd8188869593f61c5689f095b6f5aa90951c896b7eb5cc187811",
+    "megumi_engine-2.0.0rc14-py3-none-any.whl": "21540a029f425094c022fc48d009c7f2151b1e3caf811ddf2bb1deb40569f31b",
     "player_view.schema.json": "17a7dbe7426f63efe01dac0a7273e323cdf6382de033131493609b471dd3ab72",
     "replay.schema.json": "7aec70ea37ef0483ea07889df4b0dd049cd97f2cd19c1c4c2b5b6836c54b8d7c",
     "world.schema.json": "974a262c0d06ead186e302611fbbd239d19a202775688d28bafa6206929fed7f"
   },
-  "version": "2.0.0rc13"
+  "version": "2.0.0rc14"
 }

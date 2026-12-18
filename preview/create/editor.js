@@ -1,3 +1,4 @@
+import {artEditor} from './stage.js'
 import {describeChecks,describeCondition} from './checks.js'
 import {supplies,goods,terms} from './stocks.js'
 import {describe} from './behavior.js'
@@ -78,14 +79,14 @@ export function editor(d,tab,open,playing,trade,pacts){
  <div class="hint">多人协作可以先批量添加角色和职责，再建公开行动，最后勾选需要等谁完成。最小的世界只需要两个角色、一个地点和一种请求。</div><button data-tab="places">下一步 · 布置地点 →</button></div>`
  function sheet(x,i){
    const id=tab+'.'+i,k=id+'.'
-   const asset='<div class="row"><button data-image="'+id+'">选本地图片</button>'+(x.image?'<button data-clear="'+id+'">移除图片</button>':'')+(tab==='people'?'<button data-card="'+id+'">读取角色卡姓名与头像</button>':'')+'</div>'
+   const asset='<div class="row"><button data-image="'+id+'">'+(tab==='places'?'选场景背景':'选头像')+'</button>'+(x.image?'<button data-clear="'+id+'">移除图片</button>':'')+(tab==='people'?'<button data-card="'+id+'">读取角色卡姓名与头像</button>':'')+'</div>'
    let fields='',hint=''
    if(tab==='places'){
      fields='<div class="pair">'+photo(x)+'<div>'+input(k+'name','地点名称')+'</div></div>'+asset
      hint=d.people.filter(p=>p.start===x.id).map(p=>p.name).join('、')||'无人从这里出发'
    }else if(tab==='people'){
      hint=(x.team?x.team+' · ':'')+d.places.find(p=>p.id===x.start)?.name+' · '+x.energy+' '+d.resource
-     fields=`<div class="pair">${photo(x)}<div>${input(k+'name','角色名称')}</div></div>${asset}
+     fields=`<div class="pair">${photo(x)}<div>${input(k+'name','角色名称')}</div></div>${asset}${artEditor(x,id,open)}
        ${input(k+'team','职责分组 · 同名自动成组',{placeholder:'例如，后勤。留空则不分组'})}
        <div class="grid compact">${sel(k+'start','从哪里出发',where)}${num(k+'energy','起始'+resource)}
        ${num(k+'goal',unit+'目标 · 0 不考核')}
@@ -186,8 +187,8 @@ export function editor(d,tab,open,playing,trade,pacts){
  <p>工程和试玩包都包含完整规则、人物处境、概率与图片。任何拿到文件的人都可以查看或修改这些内容。不会带上试玩记录、抽样结果或角色卡原文件。</p>
  <div class="hint">仅导出你有权分享的资料。文件保存在本机，不会自动发送。</div>
  <div class="row"><button data-do="export">下载可编辑工程</button><button class="primary" data-do="package">下载试玩包</button></div>
- <hr><b>收到文件的人如何玩？</b><p>打开同版本世界工坊，选择「打开文件」。试玩包直接进入开场，工程进入编辑器。两种文件都能再次改编。</p>
- <small>本地服务只能在这台电脑打开。其他人需要自己运行兼容的 Lab。</small></div>`
+ <p id="fileSize" role="status"></p>
+ <hr><b>收到文件的人如何玩？</b><p>打开 MEGUMI Lab 的公开世界工坊，选择「打开文件」，从本机选取收到的 JSON 文件。同版本试玩包直接开玩，工程进入编辑器。旧版作品需先重新检查。</p></div>`
  const add=tab==='actions'?'<div class="row"><button class="soft" data-add="ask">＋ 新增请求</button><button data-add="task">＋ 直接行动 / 发消息</button>'+(trade?'<button data-add="deal">＋ 交易或赠与</button>':'')+(pacts?'<button data-add="pledge">＋ 分次授权</button>':'')+'</div>':'<button class="soft" data-add="'+tab+'">＋ 新增'+tabs[tab]+'</button>'
  return `<div class="bar"><b>${e(d.title)}</b><div class="row"><button data-do="home">作品库</button><button data-do="save">保存</button><button data-do="check">检查</button><button class="primary" data-do="test">${playing?'继续试玩':'试玩 →'}</button></div></div>
  <div class="row levels"><button data-do="guide">引导搭建 · 谁想做什么</button><b>可视编辑</b><button data-do="source">专业声明</button></div>

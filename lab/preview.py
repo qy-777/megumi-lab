@@ -8,15 +8,15 @@ import time
 import urllib.request
 from zipfile import ZipFile
 
-VERSION = '2.0.0rc13'
-URL = 'https://github.com/qy-777/megumi-lab/releases/download/lab-web-preview-rc13/browser-sdk.zip'
-DIGEST = '90853da14e607ef2efedc5ef4299a0d358376b50dfc1d813dbc6e030dbc9f0fe'
+VERSION = '2.0.0rc14'
+URL = 'https://github.com/qy-777/megumi/releases/download/engine-v2.0.0rc14/browser-sdk.zip'
+DIGEST = '219bc922f373e1ef94a289713c44cc9a03ef41936006a81c7c5e08ef0a2a7831'
 
 
-def download():
+def download(url=URL):
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(URL, timeout=45) as response:
+            with urllib.request.urlopen(url, timeout=45) as response:
                 return response.read(1024 * 1024)
         except OSError:
             if attempt == 3:
@@ -46,6 +46,38 @@ def unpack(data, target):
     return sha256(manifest).hexdigest()
 
 
+def stage_worlds(demos, files, cache):
+    import re
+    for item in loads((demos / 'index.json').read_bytes()):
+        key = item['id']
+        if not re.fullmatch('[a-z0-9]{1,32}', key):
+            raise ValueError('invalid demo name')
+        dest = demos / (key + '.json')
+        if 'revision' in item:
+            revision = item['revision']
+            if not re.fullmatch('[a-f0-9]{40}', revision) or dest.exists():
+                raise ValueError('shared projects must have a unique source')
+            cached = cache / (item['sha256'] + '.json')
+            if not re.fullmatch('[a-f0-9]{64}', item['sha256']):
+                raise ValueError('invalid content hash')
+            url = f'https://raw.githubusercontent.com/qy-777/megumi-worlds/{revision}/worlds/{key}.json'
+            raw = cached.read_bytes() if cached.is_file() else download(url)
+        else:
+            raw = dest.read_bytes()
+        if sha256(raw).hexdigest() != item['sha256'] or loads(raw)['runtime'] != VERSION:
+            raise ValueError('unexpected demo ' + key)
+        if 'revision' in item:
+            cache.mkdir(exist_ok=True, parents=True)
+            if not cached.is_file():
+                cached.write_bytes(raw)
+            dest.write_bytes(raw)
+        frames = demos / (key + '.frames.json')
+        if frames.exists():
+            pack = loads(frames.read_bytes())
+            if pack['source'] != item['sha256'] or pack['adapter'] != files['world.py']:
+                raise ValueError(key + ' fast path out of date')
+
+
 def publish(root: Path, archive=None):
     dist = root / 'dist'
     target = dist / 'preview'
@@ -57,17 +89,15 @@ def publish(root: Path, archive=None):
     shutil.copytree(root / 'preview', target, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     app = target / 'create'
+    # Issue the small module requests together instead of waiting for each
+    # level of the import graph. Workers start only for actual engine jobs.
+    page = app / 'index.html'
+    modules = ['studio.js?v=journey'] + [f.name for f in sorted(app.glob('*.js'))
+                                         if f.name not in ('worker.js', 'studio.js')]
+    links = ''.join(f'<link rel="modulepreload" href="./{js}">' for js in modules)
+    page.write_bytes(page.read_bytes().replace(b'</head>', links.encode() + b'</head>'))
     files = {f.name: sha256(f.read_bytes()).hexdigest() for f in sorted(app.iterdir()) if f.is_file()}
-    demos = app / 'demos'
-    for item in loads((demos / 'index.json').read_bytes()):
-        if not item['id'].isalnum():
-            raise ValueError('invalid demo name')
-        raw = (demos / (item['id'] + '.json')).read_bytes()
-        if sha256(raw).hexdigest() != item['sha256'] or loads(raw)['runtime'] != VERSION:
-            raise ValueError('unexpected demo ' + item['id'])
-    pack = loads((demos / 'night.frames.json').read_bytes())
-    if pack['source'] != sha256((demos / 'night.json').read_bytes()).hexdigest() or pack['adapter'] != files['world.py']:
-        raise ValueError('night market fast path out of date')
+    stage_worlds(app / 'demos', files, root / '.megumi_runs' / 'worlds')
     (app / 'build.json').write_text(dumps(dict(version=VERSION, files=files, manifest=manifest)), encoding='utf8')
     shutil.copytree(dist / 'py', target / 'py', dirs_exist_ok=True)
     print('Verified workshop web preview', VERSION, DIGEST)
