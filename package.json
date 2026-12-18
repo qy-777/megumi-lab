@@ -1,0 +1,10 @@
+{
+  "name": "megumi-lab",
+  "private": true,
+  "scripts": {
+    "check": "node check.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

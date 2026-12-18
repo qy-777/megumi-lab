@@ -1,0 +1,18 @@
+{
+  "package": "megumi-engine",
+  "requires": [
+    "numpy",
+    "pyyaml",
+    "pydantic"
+  ],
+  "sha256": {
+    "action_menu.js": "610e7f61d2f1bbac12e13e321d0cef7652583c962ebdfcfa2d6bbd62077f16b0",
+    "megumi_browser_runtime.zip": "92f4841f21a8818eeda922c152e51412323652243ecf6ed9fe16e5889c52d3d7",
+    "megumi_engine-1.0.0-py3-none-any.whl": "d7e3739b08a1bf57d2cbacb4f2bc08b24652373dca60c7d0ca326abf0c56ab84",
+    "player_view.schema.json": "b816ad2c49a62616122b47a2b3031a7f2cb260e2a4f6b1f32b3bbf70511b8578",
+    "replay.schema.json": "03f3ea26897a04d309fc03061cf1be49b1d11f16facdf3c2f74afb00aebfff3a",
+    "ui.schema.json": "d85c4acdc014c976a8773bddc1cbe81c1381d8f7db22819e0fb57b310d2c8acf",
+    "world.schema.json": "3bd628f12d64d380a2068cf537cc0a914ac8f548e90a11f944c1dc3d7a394a83"
+  },
+  "version": "1.0.0"
+}
