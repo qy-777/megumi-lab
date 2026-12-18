@@ -10,13 +10,14 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 PIN = json.loads(Path(__file__).with_name("showcase.lock.json").read_bytes())
+SEASON = json.loads(Path(__file__).with_name("season.lock.json").read_bytes())
 ASSET = "https://github.com/qy-777/megumi-lab/releases/download/" + PIN["tag"] + "/showcase.zip"
 
 
-def fetch():
+def fetch(asset=ASSET):
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(ASSET, timeout=40) as response:
+            with urllib.request.urlopen(asset, timeout=40) as response:
                 return response.read(12 * 1024 * 1024)
         except OSError:
             if attempt == 3:
@@ -24,14 +25,14 @@ def fetch():
             time.sleep(2 ** attempt)
 
 
-def stage(dist, raw):
-    if hashlib.sha256(raw).hexdigest() != PIN["sha256"]:
+def stage(dist, raw, pin=PIN, section="showcase"):
+    if hashlib.sha256(raw).hexdigest() != pin["sha256"]:
         raise ValueError("showcase download checksum mismatch")
-    target = dist / "showcase"
+    target = dist / section
     if not (dist / "index.html").is_file():
         raise ValueError("build Lab first")
     py = dist / "preview" / "py"
-    for name, digest in PIN["dependencies"].items():
+    for name, digest in pin["dependencies"].items():
         if hashlib.sha256((py / name).read_bytes()).hexdigest() != digest:
             raise ValueError("showcase dependency changed: " + name)
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
@@ -44,6 +45,7 @@ def stage(dist, raw):
             p = PurePosixPath(name)
             if (p.is_absolute() or ".." in p.parts or "\\" in name or ":" in name
                     or not (name in {"index.html", "shell.css"}
+                            or (section == "season" and name in {"cover-a.webp", "cover-b.webp"})
                             or name.startswith(("preview/create/", "preview/engine/")))):
                 raise ValueError("invalid asset path")
         target.mkdir()
@@ -53,10 +55,12 @@ def stage(dist, raw):
             path.write_bytes(archive.read(name))
     dest = target / "preview" / "py"
     dest.mkdir()
-    for name in PIN["dependencies"]:
+    for name in pin["dependencies"]:
         shutil.copyfile(py / name, dest / name)
-    print("Added /showcase/", PIN["tag"], PIN["sha256"])
+    print(f"Added /{section}/", pin["tag"], pin["sha256"])
 
 
 if __name__ == "__main__":
     stage(Path("dist"), Path(sys.argv[1]).read_bytes() if len(sys.argv) > 1 else fetch())
+    url = "https://github.com/qy-777/megumi-lab/releases/download/" + SEASON["tag"] + "/season.zip"
+    stage(Path("dist"), Path(sys.argv[2]).read_bytes() if len(sys.argv) > 2 else fetch(url), SEASON, "season")
