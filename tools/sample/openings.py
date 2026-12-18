@@ -8,7 +8,7 @@ import sys
 from world import run
 
 
-async def build(name, depth=2):
+async def build(name, seed, depth=4):
     raw = Path(name + ".json").read_bytes()
     project = json.loads(raw)
     assert project["runtime"] == version("megumi-engine")
@@ -34,15 +34,16 @@ async def build(name, depth=2):
                 node[1].append(await play(seed, path + [choice["id"]], data["frames"]))
         return node
 
-    seeds = list(range(8))
+    seeds = [seed]
     roots = [await play(seed, [], []) for seed in seeds]
     result = dict(prefix=depth, source=sha256(raw).hexdigest(), seat=seat, seeds=seeds,
                   adapter=sha256(Path("world.py").read_bytes()).hexdigest(), roots=roots,
                   keys=keys, values=list(map(json.loads, values)), frames=list(frames))
     data = encode(result).encode()
-    Path(name + ".frames.json").write_bytes(data)
+    Path(f"{name}.{seed}.frames.json").write_bytes(data)
     print(name, len(frames), len(data), sha256(data).hexdigest())
 
 
 for project_id in sys.argv[1:]:
-    asyncio.run(build(project_id))
+    for seed in range(8):
+        asyncio.run(build(project_id, seed))

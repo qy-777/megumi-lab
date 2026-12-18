@@ -21,26 +21,27 @@ def test_shared_sources_and_bounded_openings():
     for key, row in shared.items():
         assert not (directory / f'{key}.json').exists()
         assert re.fullmatch('[0-9a-f]{40}', row['revision'])
-        raw = (directory / f'{key}.frames.json').read_bytes()
-        assert sha256(raw).hexdigest() in digests
-        pack = json.loads(raw)
-        assert pack['source'] == row['sha256'] and pack['adapter'] == adapter
-        assert pack['prefix'] == 2 and pack['seeds'] == list(range(8))
+        for seed in range(8):
+            raw = (directory / f'{key}.{seed}.frames.json').read_bytes()
+            assert sha256(raw).hexdigest() in digests
+            pack = json.loads(raw)
+            assert pack['source'] == row['sha256'] and pack['adapter'] == adapter
+            assert pack['prefix'] == 4 and pack['seeds'] == [seed]
 
-        def check(node, step):
-            record, children = node
-            frame = dict(zip(pack['keys'], [pack['values'][i] for i in pack['frames'][record]], strict=True))
-            assert frame['turn'] == step and 'decision' not in frame
-            if step == pack['prefix']:
-                assert not children
-                return
-            assert len(children) == len(frame['choices']) > 0
-            for child in children:
-                check(child, step + 1)
+            def check(node, step):
+                record, children = node
+                frame = dict(zip(pack['keys'], [pack['values'][i] for i in pack['frames'][record]], strict=True))
+                assert frame['turn'] == step and 'decision' not in frame
+                if step == pack['prefix']:
+                    assert not children
+                    return
+                assert len(children) == len(frame['choices']) > 0
+                for child in children:
+                    check(child, step + 1)
 
-        assert len(pack['seeds']) == len(pack['roots'])
-        for root in pack['roots']:
-            check(root, 0)
+            assert len(pack['seeds']) == len(pack['roots'])
+            for root in pack['roots']:
+                check(root, 0)
 
 
 def test_tampered_source_never_staged(tmp_path):

@@ -20,7 +20,7 @@ async function boot(stage){
  importScripts('../py/pyodide.js')
  stage('并行加载运行环境与校验世界规则')
  const [py,{archive,mod,manifest}]=await Promise.all([
-   loadPyodide({indexURL:new URL('../py/',location.href).href}),
+   loadPyodide({indexURL:new URL('../py/',location.href).href,packages:['numpy','pyyaml','pydantic']}),
    (async()=>{
  const build=await (await read('build.json')).json()
  const manifest=JSON.parse(new TextDecoder().decode(await verified('../engine/manifest.json',build.manifest)))

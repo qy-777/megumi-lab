@@ -71,8 +71,7 @@ def stage_worlds(demos, files, cache):
             if not cached.is_file():
                 cached.write_bytes(raw)
             dest.write_bytes(raw)
-        frames = demos / (key + '.frames.json')
-        if frames.exists():
+        for frames in demos.glob(key + '.*frames.json'):
             pack = loads(frames.read_bytes())
             if pack['source'] != item['sha256'] or pack['adapter'] != files['world.py']:
                 raise ValueError(key + ' fast path out of date')

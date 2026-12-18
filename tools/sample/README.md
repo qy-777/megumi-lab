@@ -9,4 +9,4 @@ python freeze.py 0 1
 python pack.py
 ```
 
-Compare the three *.frames.json outputs with preview/create/demos and the digests in instant.js. Use LF line endings. The two-step cache stores only the selected seat projection. A branch without a cached child continues with the SDK and original seed. Night has a finite full sample. All published files are inspectable. Only build from public author samples. Never include user actions, personal data or credentials.
+Compare the per-seed *.frames.json outputs with preview/create/demos and the digests in instant.js. Use LF line endings. The four-step cache stores only the selected seat projection. A branch without a cached child continues with the SDK and original seed. Night has a finite full sample. All published files are inspectable. Only build from public author samples. Never include user actions, personal data or credentials.

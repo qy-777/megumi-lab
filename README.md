@@ -8,7 +8,7 @@
 
 [一库银，两封急报](https://qy-777.github.io/megumi-lab/preview/create/?demo=court&mode=play) · [我们本来不会认识](https://qy-777.github.io/megumi-lab/preview/create/?demo=signal&mode=play) · [下载作品](https://github.com/qy-777/megumi-worlds)
 
-工坊使用 [WorldKit 候选 SDK](https://github.com/qy-777/megumi/releases/tag/engine-v2.0.0rc14)。构建时按目录内固定提交和摘要取回公共工程，试玩时仅从本站加载。两份作品各有 8 个快速开局，前两步使用 SDK 生成的本席画面。重新抽取、换席或编辑时使用本机实时计算。[重新生成](tools/sample/README.md)
+工坊使用 [WorldKit 候选 SDK](https://github.com/qy-777/megumi/releases/tag/engine-v2.0.0rc14)。构建时按目录内固定提交和摘要取回公共工程，试玩时仅从本站加载。两份作品各有 8 个快速开局，前四步使用 SDK 生成的本席画面。重新抽取、换席或编辑时使用本机实时计算。[重新生成](tools/sample/README.md)
 
 ## 更多短篇
 

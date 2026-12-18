@@ -1,5 +1,5 @@
 import {advise,poster,checkpoint,compareRuns} from './insight.js'
-import {openSample,playback,hasSample,takeEarly} from './instant.js'
+import {openSample,playback,hasSample,takeEarly,sampleFile} from './instant.js'
 let sample=null,sampleDoc=null
 import {dynamics,endings,delaySheet} from './dynamics.js'
 import {timetable,sizes} from './schedule.js'
@@ -250,7 +250,7 @@ function playView(){
    if(sample?.prefix){
      const info=document.createElement('small')
      info.className='sample-note'
-     info.textContent='快速开局 · 前两步可使用同一引擎预先计算的记录。未命中时，按本局种子和已选行动在本机继续计算。'
+     info.textContent='快速开局 · 8 组初始条件随机选一组，前四步可立即选择。后续由本机按相同种子和行动继续计算。'
      app.append(info)
    }else{
    const roll=app.querySelector('[data-do=reroll]')
@@ -272,7 +272,7 @@ function focusTurn(id){
 }
 // A host can resolve an exact, authorized SDK frame here instead of starting
 // the worker. The job contains local private inputs and must never be uploaded.
-let worker
+let worker,warmPhase=''
 const engine=()=>worker??=new Worker('./worker.js?v='+build.files['worker.js'])
 // Only an explicit play intent starts speculative loading. A real job takes
 // ownership of this worker immediately and queues behind boot, never behind UI.
@@ -282,14 +282,16 @@ function warm(){
  const discard=()=>{if(w&&worker===w&&w.onmessage===receive){w.terminate();worker=null}}
  const receive=({data})=>{
    if(data.id!==0)return
+   if(data.stage){warmPhase=data.stage;return}
    if(!data.ready)return discard()
+   warmPhase=''
    w.onmessage=w.onerror=w.onmessageerror=null
  }
  try{
    w=engine()
    w.onmessage=receive
    w.onerror=w.onmessageerror=discard
-   w.postMessage({id:0,warm:true})
+   w.postMessage({id:0,warm:true,progress:true})
    setTimeout(discard,90000)
  }catch{discard()}
 }
@@ -318,7 +320,9 @@ function requestFrames(job,{signal,progress}){
    w.onerror=ev=>{ev.preventDefault();failed()}
    w.onmessageerror=failed
    w.onmessage=({data})=>{
-    if(!active||data?.id!==id)return
+    if(!active)return
+    if(data?.id===0){warmPhase=data.stage||'';if(data.stage)progress(data.stage);return}
+    if(data?.id!==id)return
     if(data.stage)return progress(data.stage)
     if(!data.result||(!data.result.error&&!Array.isArray(data.result.frames)))return failed()
     finish(data.result,!!data.result.retryable)
@@ -343,7 +347,7 @@ async function withRecovery(job,loading){
   show()
   for(;;){
    const controller=new AbortController()
-   let clock,deadline,phase
+   let clock,deadline,phase,elapsed
    retry.hidden=true
    const result=await new Promise(resolve=>{
     const stop=value=>{resolve(value);controller.abort()}
@@ -354,15 +358,23 @@ async function withRecovery(job,loading){
      if(controller.signal.aborted)return
      phase=stage
      status.setAttribute('role','status')
-     status.textContent=(loading?'正在准备试玩… ':'')+stage+'…'
+     const resumed=!loading&&job.path?.length&&sample?.prefix
+     const start=performance.now()
+     const render=()=>{
+       const secs=Math.floor((performance.now()-start)/1000)
+       status.textContent=(resumed&&secs?'选择已保留。':'')+(loading?'正在准备试玩… ':'')+stage+'…'+(secs?' '+secs+' 秒':'')
+     }
+     render()
+     clearInterval(elapsed)
+     elapsed=setInterval(render,1000)
      clearTimeout(clock);clock=setTimeout(timeout,45000)
     }
-    progress('启动计算线程')
+    progress(worker&&warmPhase||'启动计算线程')
     deadline=setTimeout(timeout,150000)
     Promise.resolve().then(()=>requestFrames(job,{signal:controller.signal,progress}))
      .then(resolve,()=>stop({retryable:true,error:'计算线程启动失败。'}))
    })
-   clearTimeout(clock);clearTimeout(deadline)
+   clearTimeout(clock);clearTimeout(deadline);clearInterval(elapsed)
    controller.abort()
    if(!result.retryable)return result
    show()
@@ -850,7 +862,7 @@ async function loadDemo(){
      if(cancelled)return
      const entry=parse(catalog).find(row=>row.id===name)
      if(!entry)throw Error(invalid)
-     const opening=intent==='play'&&hasSample(name)?read(name+'.frames').catch(()=>null):null
+     const opening=intent==='play'&&hasSample(name)?read(sampleFile(name)).catch(()=>null):null
      if(!self.crypto?.subtle)throw Error('当前浏览器无法安全校验示例，请用 HTTPS 打开。')
      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
      if(digest!==entry.sha256)throw Error('示例文件已更新，请刷新重试。')
