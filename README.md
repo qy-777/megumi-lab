@@ -89,6 +89,7 @@ blueprint:
 使用 Python 3.13 虚拟环境、Node.js 22 或更新版本及 Chrome。以下命令均从本仓库根目录运行，无需克隆其他仓库。首次构建联网下载已锁定哈希的 Pyodide、依赖与 [qrcode-generator 1.4.4](https://github.com/kazuhikoarase/qrcode-generator)（MIT），网页从本站加载这些文件。
 
 ~~~sh
+python -I bootstrap.py
 python -m pip install --no-deps --require-hashes -r requirements-sdk.txt
 python -m pip install -r requirements.txt
 python -m pip check
@@ -104,6 +105,6 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## 引擎版本与发布
 
-[vendor/s1](vendor/s1/) 是引擎 S1 发布的二进制和契约快照。Python 构建环境安装锁定的 wheel。构建程序核对安装版本、wheel 和浏览器 ZIP，按 world、ui、player_view、replay 四份 JSON Schema 校验示例。浏览器原样加载 ZIP、独立适配器和动作菜单。wheel 不进入站点。升级时整套替换发布物与 requirements-sdk.txt，复核八个物理指纹。
+[锁定清单](vendor/s1/manifest.json) 对应 SDK 发行版。bootstrap.py 下载固定版本的构建输入，校验后缓存到当前工作区。Python 构建环境安装锁定的 wheel。构建程序核对安装版本、wheel 和浏览器 ZIP，按 world、ui、player_view、replay 四份 JSON Schema 校验示例。浏览器原样加载 ZIP、独立适配器和动作菜单。wheel 不进入站点。升级时整套替换发布物与 requirements-sdk.txt，复核八个物理指纹。
 
 [部署工作流](.github/workflows/pages.yml) 在拉取请求及 main 推送时运行测试。只有 main 分支的构建可以发布到 Pages。

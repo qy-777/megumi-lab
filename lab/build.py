@@ -27,7 +27,7 @@ def catalog():
         elif name=='dispatch':
             raw=(HERE/'dispatch.yaml').read_text('utf8')
         else:
-            path=HERE/'examples'/name
+            path=ROOT/'vendor/s1/examples'/name
             world=yaml.safe_load((path/'scenario.yaml').read_text('utf8'))
             ui=yaml.safe_load((path/'ui.yaml').read_text('utf8'))
             world['ui']={k:v for k,v in ui.items() if k!='onboarding'}

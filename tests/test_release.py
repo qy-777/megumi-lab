@@ -40,3 +40,27 @@ def test_reject_damaged_artifact(tmp_path, filename):
     (local / filename).write_bytes(b"changed")
     with pytest.raises(ValueError, match="S1 artifact mismatch"):
         verify(local)
+
+
+def test_release_inputs_are_not_vendored():
+    import subprocess
+    root = Path(__file__).resolve().parents[1]
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "--", *['vendor', 'lab/examples']], cwd=root, text=True
+    )
+    assert tracked.splitlines() == ['vendor/s1/manifest.json']
+
+
+def test_lab_import_boundary():
+    import ast
+    root = Path(__file__).resolve().parents[1]
+    for file in (root / "lab").rglob("*.py"):
+        for node in ast.walk(ast.parse(file.read_text("utf8"))):
+            if isinstance(node, ast.Attribute):
+                assert ast.unparse(node) != "sys.path", file
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                names = [node.module or ""] if isinstance(node, ast.ImportFrom) else [n.name for n in node.names]
+                for name in names:
+                    assert name.split(".")[0] not in {
+                        "megumi_studio", "megumi_benchmark", "apps", "tracks", "studio", "agent4cuda"
+                    }, file
