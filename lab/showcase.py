@@ -1,0 +1,62 @@
+"""Append the separately verified mobile collection to a completed Pages build."""
+import hashlib
+import io
+import json
+import shutil
+import sys
+import time
+import urllib.request
+import zipfile
+from pathlib import Path, PurePosixPath
+
+PIN = json.loads(Path(__file__).with_name("showcase.lock.json").read_bytes())
+ASSET = "https://github.com/qy-777/megumi-lab/releases/download/" + PIN["tag"] + "/showcase.zip"
+
+
+def fetch():
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(ASSET, timeout=40) as response:
+                return response.read(12 * 1024 * 1024)
+        except OSError:
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt)
+
+
+def stage(dist, raw):
+    if hashlib.sha256(raw).hexdigest() != PIN["sha256"]:
+        raise ValueError("showcase download checksum mismatch")
+    target = dist / "showcase"
+    if not (dist / "index.html").is_file():
+        raise ValueError("build Lab first")
+    py = dist / "preview" / "py"
+    for name, digest in PIN["dependencies"].items():
+        if hashlib.sha256((py / name).read_bytes()).hexdigest() != digest:
+            raise ValueError("showcase dependency changed: " + name)
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        names = archive.namelist()
+        if len(names) != len(set(names)) or "index.html" not in names:
+            raise ValueError("malformed showcase")
+        if sum(x.file_size for x in archive.infolist()) > 40 * 1024 * 1024:
+            raise ValueError("oversized showcase")
+        for name in names:
+            p = PurePosixPath(name)
+            if (p.is_absolute() or ".." in p.parts or "\\" in name or ":" in name
+                    or not (name in {"index.html", "shell.css"}
+                            or name.startswith(("preview/create/", "preview/engine/")))):
+                raise ValueError("invalid asset path")
+        target.mkdir()
+        for name in names:
+            path = target / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(archive.read(name))
+    dest = target / "preview" / "py"
+    dest.mkdir()
+    for name in PIN["dependencies"]:
+        shutil.copyfile(py / name, dest / name)
+    print("Added /showcase/", PIN["tag"], PIN["sha256"])
+
+
+if __name__ == "__main__":
+    stage(Path("dist"), Path(sys.argv[1]).read_bytes() if len(sys.argv) > 1 else fetch())

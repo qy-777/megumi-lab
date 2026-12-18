@@ -27,6 +27,7 @@ jobs:
       - run: python -m lab.build
       - run: python -m lab.vendor
       - run: python smoke.py
+      - run: python -m lab.showcase
       - run: test -z "$(git status --porcelain)"
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
