@@ -1,6 +1,6 @@
 {
-  "tag": "lab-showcase-rc19-f400295b80",
-  "sha256": "f400295b8043ffbc689db64d4978600f8e4e48e43e79e4e86161d1ad7eb23788",
+  "tag": "lab-showcase-rc20-1b4925ef62",
+  "sha256": "1b4925ef62ae0a1c649a65624449c252f1537e3912d8eb54f237687de4607048",
   "dependencies": {
     "annotated_types-0.7.0-py3-none-any.whl": "107c6d0a31af3ce347cad1990976cca76373de2ef51dfbffff84fe10cb7b2c19",
     "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl": "6eaab6a7bb658d71ebe702911a3deab715323642462eb41b65565ca6a7cc23f1",
