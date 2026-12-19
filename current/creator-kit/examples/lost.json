@@ -1,0 +1,9 @@
+{
+  "channels": [
+    {
+      "source": 1,
+      "target": 2,
+      "detection": 0
+    }
+  ]
+}

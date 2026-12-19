@@ -1,0 +1,93 @@
+{
+  "format": "megumi-lab-creator/2",
+  "title": "值班灯",
+  "intro": "你在接收站。等一步，看你实际收到什么。",
+  "rounds": 3,
+  "travel": 1,
+  "resource": "精力",
+  "unit": "进度",
+  "seat": 1,
+  "places": [
+    {
+      "id": 0,
+      "name": "起点"
+    }
+  ],
+  "actions": [
+    {
+      "name": "设备就绪",
+      "kind": "task",
+      "id": 10,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [
+        1
+      ],
+      "place": -1,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 0,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "设备就绪",
+      "yes": "",
+      "no": "",
+      "finish": "",
+      "directed": true
+    },
+    {
+      "name": "设备检修",
+      "kind": "task",
+      "id": 11,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [
+        1
+      ],
+      "place": -1,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 0,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "设备检修",
+      "yes": "",
+      "no": "",
+      "finish": "",
+      "directed": true
+    }
+  ],
+  "relations": [
+    {
+      "id": 0,
+      "name": "已收就绪通知",
+      "start": 0,
+      "events": [
+        {
+          "kind": "task",
+          "scope": "direct",
+          "action": 10,
+          "delta": 1
+        }
+      ]
+    }
+  ]
+}

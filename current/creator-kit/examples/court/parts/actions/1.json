@@ -1,0 +1,44 @@
+{
+  "actions": [
+    {
+      "name": "转达",
+      "kind": "task",
+      "id": 1,
+      "needs": [
+        {
+          "person": 0,
+          "action": 0
+        }
+      ],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        1
+      ],
+      "targets": [],
+      "place": -1,
+      "near": false,
+      "public": true,
+      "cost": 1,
+      "gain": 0,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "户部即凭此令出库。",
+      "yes": "",
+      "no": "",
+      "finish": "",
+      "checks": [
+        {
+          "kind": "inbox",
+          "sender": 0,
+          "ref": 0,
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

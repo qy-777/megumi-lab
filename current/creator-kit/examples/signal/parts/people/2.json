@@ -1,0 +1,276 @@
+{
+  "people": [
+    {
+      "id": 2,
+      "name": "南枝",
+      "start": 1,
+      "team": "",
+      "mission": 3,
+      "opening": "你负责归还钥匙。找到愿意一起收拾道具的人，比递卡更要紧。",
+      "energy": 4,
+      "goal": 0,
+      "mode": "wait",
+      "chance": 100,
+      "normal": "在屋里住四天",
+      "other": "另有安排",
+      "motives": [
+        {
+          "id": 0,
+          "name": "喜欢先一起做点事",
+          "weight": 1
+        },
+        {
+          "id": 1,
+          "name": "想在离开前直说",
+          "weight": 1
+        }
+      ],
+      "rules": [
+        {
+          "when": "always",
+          "kind": "yes",
+          "action": 0,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 14,
+          "weight": 1,
+          "place": -1
+        },
+        {
+          "when": "always",
+          "kind": "yes",
+          "action": 2,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 14,
+          "weight": 1,
+          "place": -1,
+          "checks": [
+            {
+              "kind": "meter",
+              "ref": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "when": "always",
+          "kind": "no",
+          "action": 2,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 13,
+          "weight": 1,
+          "place": -1
+        },
+        {
+          "when": "always",
+          "kind": "yes",
+          "action": 1,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 13,
+          "weight": 1,
+          "place": -1,
+          "motive": 1
+        },
+        {
+          "when": "always",
+          "kind": "yes",
+          "action": 1,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 13,
+          "weight": 1,
+          "place": -1,
+          "checks": [
+            {
+              "kind": "meter",
+              "ref": 0,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "when": "always",
+          "kind": "no",
+          "action": 1,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 12,
+          "weight": 1,
+          "place": -1
+        },
+        {
+          "when": "always",
+          "kind": "yes",
+          "action": 3,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 16,
+          "weight": 1,
+          "place": -1
+        },
+        {
+          "when": "always",
+          "kind": "yes",
+          "action": 4,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 11,
+          "weight": 1,
+          "place": -1
+        },
+        {
+          "when": "always",
+          "kind": "ask",
+          "action": 4,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 10,
+          "weight": 1,
+          "place": -1,
+          "phase": 2,
+          "motive": 1,
+          "rank": {
+            "relation": 0,
+            "order": "max"
+          }
+        },
+        {
+          "when": "always",
+          "kind": "ask",
+          "action": 3,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 9,
+          "weight": 1,
+          "place": -1,
+          "phase": 1,
+          "rank": {
+            "relation": 0,
+            "order": "max"
+          }
+        },
+        {
+          "when": "always",
+          "kind": "move",
+          "action": -1,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 3,
+          "place": 0,
+          "phase": 0
+        },
+        {
+          "when": "always",
+          "kind": "move",
+          "action": -1,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 1,
+          "place": 2,
+          "phase": 0
+        },
+        {
+          "when": "always",
+          "kind": "idle",
+          "action": -1,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 2,
+          "place": -1,
+          "phase": 0
+        },
+        {
+          "when": "seen",
+          "kind": "move",
+          "action": -1,
+          "event": 7,
+          "source": 3,
+          "peer": -1,
+          "value": 1,
+          "priority": 7,
+          "weight": 1,
+          "place": 1,
+          "motive": 1
+        },
+        {
+          "when": "seen",
+          "kind": "task",
+          "action": 6,
+          "event": 5,
+          "source": 0,
+          "peer": -1,
+          "value": 1,
+          "priority": 9,
+          "weight": 1,
+          "place": -1,
+          "motive": 0
+        },
+        {
+          "when": "done",
+          "kind": "move",
+          "action": -1,
+          "event": 6,
+          "source": -1,
+          "peer": -1,
+          "value": 1,
+          "priority": 8,
+          "weight": 1,
+          "place": 0,
+          "phase": 0
+        }
+      ],
+      "cues": [
+        {
+          "relation": 0,
+          "op": "gte",
+          "value": 1,
+          "pose": "yes",
+          "line": "再遇见时，你想起了上一次的那声「好」。"
+        }
+      ],
+      "strict": true,
+      "utility": [
+        {
+          "kind": "score",
+          "weight": 3
+        },
+        {
+          "kind": "energy",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

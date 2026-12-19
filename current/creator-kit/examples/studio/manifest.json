@@ -1,0 +1,10 @@
+{
+  "format": "megumi-worldkit/1",
+  "modules": [
+    "parts/world.json",
+    "parts/cast/host.json",
+    "parts/cast/desk.json",
+    "parts/cast/band.json",
+    "parts/booking.json"
+  ]
+}

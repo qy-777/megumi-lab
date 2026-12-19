@@ -1,0 +1,170 @@
+"""Stage one verified workshop for Pages and the optional downloadable kit."""
+from pathlib import Path
+from importlib.metadata import version
+import html
+import json
+import shutil
+import subprocess
+import sys
+import zipfile
+
+from fetch import ROOT, HERE, CACHE, LOCK, VERSION, check, digest, prepare
+
+DIST = ROOT / "dist"
+OUTPUT = ROOT / "build"
+KIT = OUTPUT / "Creator-Kit"
+WHEEL = f"megumi_engine-{VERSION}-py3-none-any.whl"
+
+
+def write(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf8", newline="\n")
+
+
+def verify():
+    prepare()
+    from megumi.worldkit import authoring_spec
+    spec = authoring_spec()
+    manifest = json.loads((CACHE / "manifest.json").read_bytes())
+    check(version("megumi-engine") == manifest["version"] == VERSION, "SDK version")
+    check(manifest["sha256"][WHEEL] == LOCK["files"][WHEEL], "wheel/manifest")
+    check(json.loads((CACHE / "authoring_spec.json").read_bytes()) == spec, "SDK contract")
+    check(json.loads((CACHE / "capabilities.json").read_bytes())["sdk"] == VERSION, "capabilities")
+    return manifest, spec
+
+
+def workshop(target, manifest, spec):
+    preview = target / "preview"
+    create = preview / "create"
+    create.mkdir(parents=True)
+    for file in (HERE / "create").iterdir():
+        if file.is_file() and file.suffix in {".js",".html",".css",".py",".json"}:
+            shutil.copyfile(file, create / file.name)
+    for file in ("author.py","tiled.py"):
+        shutil.copyfile(HERE / "creator-kit" / file, create / file)
+    with zipfile.ZipFile(CACHE / "audit.zip") as z:
+        (create / "worldkit_audit.py").write_bytes(z.read("worldkit_audit.py"))
+    shutil.copyfile(HERE / "shell.css", target / "shell.css")
+    py = preview / "py"
+    py.mkdir()
+    for name, expected in LOCK["py"].items():
+        src = DIST / "preview/py" / name
+        check(digest(src.read_bytes()) == expected, name)
+        shutil.copyfile(src, py / name)
+    engine = preview / "engine"
+    engine.mkdir()
+    shutil.copyfile(CACHE / "manifest.json", engine / "manifest.json")
+    with zipfile.ZipFile(CACHE / "browser-sdk.zip") as z:
+        for name, expected in manifest["sha256"].items():
+            if name == WHEEL:
+                continue
+            content = z.read(name)
+            check(Path(name).name == name and digest(content) == expected, name)
+            (engine / name).write_bytes(content)
+    return create
+
+
+def index(create, spec):
+    profile = {k:spec[k] for k in ("capabilities","counts","extended")}
+    profile["verified"] = dict(conditions="condition" in spec and "condition" in spec["fields"]["actions"]["optional"],
+                               refill="refill" in spec["fields"]["cycle"]["optional"],
+                               pledges="pledge" in spec["actionKinds"], trades="deal" in spec["actionKinds"])
+    write(create / "build.json", dict(version=VERSION, author=profile, manifest=LOCK["files"]["manifest.json"],
+         files={p.name:digest(p.read_bytes()) for p in sorted(create.iterdir()) if p.is_file() and p.name!="build.json"}))
+
+
+def site(manifest, spec):
+    night = DIST / "night"
+    create = workshop(night, manifest, spec)
+    index(create, spec)
+    page = (HERE / "worlds.html").read_text("utf8")
+    for file in ("cover-a.webp","cover-b.webp"):
+        shutil.copyfile(HERE / file, night / file)
+    demos = create / "demos"
+    demos.mkdir()
+    shutil.copyfile(HERE / "create/demos/index.json", demos / "index.json")
+    for item in json.loads((demos / "index.json").read_bytes()):
+        file = item["id"] + ".json"
+        raw = (HERE / "create/demos" / file).read_bytes()
+        check(Path(file).name == file and digest(raw) == item["sha256"], file)
+        (demos / file).write_bytes(raw)
+        d = json.loads(raw)["world"]
+        cast = "".join('<option value="r%d"%s>%s</option>' % (
+            p["id"], " selected" if p["id"]==d["seat"] else "", html.escape(p["name"])) for p in d["people"])
+        page = page.replace("<!--cast-"+item["id"]+"-->", cast)
+    check(page.count("<!--root-->")==1 and "<!--cast-" not in page, "landing page markers")
+    (night / "index.html").write_text(page, encoding="utf8")
+    home = DIST / "index.html"
+    shutil.copyfile(home, DIST / "legacy.html")
+    header = ('<script>if(location.hash||new URLSearchParams(location.search).has("view"))'
+              'location.replace("./legacy.html"+location.search+location.hash)</script><base href="./night/">')
+    home.write_text(page.replace("<!--root-->", header), encoding="utf8")
+
+
+def author(manifest, spec):
+    shutil.copytree(HERE / "creator-kit", KIT, ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
+    write(KIT / "worldkit.spec.json", spec)
+    schema = json.loads((KIT / "project.schema.json").read_bytes())
+    module = schema["$defs"]["world"].copy()
+    del module["required"]
+    for key in spec["append"]:
+        module["properties"][key]["minItems"] = 0
+    write(KIT / "module.schema.json", {"$schema":schema["$schema"], "$defs":schema["$defs"], **module})
+    write(KIT / "manifest.schema.json", {"$schema":schema["$schema"],"type":"object","additionalProperties":False,
+        "required":["format","modules"],"properties":{"format":{"const":spec["format"]},"modules":{
+        "type":"array","uniqueItems":True,"minItems":1,"maxItems":spec["limits"]["modules"],
+        "items":{"type":"string","pattern":spec["modulePattern"],"maxLength":spec["limits"]["path"]}}}})
+    write(KIT / "versions.json", dict(runtime=VERSION, wheel=LOCK["files"][WHEEL],
+          schema=digest((KIT / "project.schema.json").read_bytes()), browser=LOCK["files"]["browser-sdk.zip"],
+          checksums=digest((HERE / "lock.json").read_bytes())))
+    declared=json.loads((CACHE / "capabilities.json").read_bytes())
+    write(KIT / "capabilities.json", dict(sdk=VERSION, format=declared["format"],
+        instructions="START_HERE.md", contract="worldkit.spec.json",
+        **{k:spec[k] for k in ("capabilities","counts","extended","channels","routeWindows","exchangeLottery")}))
+    with zipfile.ZipFile(CACHE / "audit.zip") as z:
+        for name in ("README.md","worldkit_audit.py","checks.json","world.json","summary.example.json"):
+            z.extract(name, KIT / "audit")
+    create = workshop(KIT / "workshop", manifest, spec)
+    html_file = create / "index.html"
+    page = html_file.read_text("utf8")
+    page = page[:page.index("<nav ")] + '<nav class="lab-nav"><a href="./">工坊</a>　<a href="./?mine=1">我的作品</a></nav>' + page[page.index("</header>"):]
+    html_file.write_text(page, encoding="utf8")
+    index(create, spec)
+    demos = create / "demos"
+    demos.mkdir()
+    rows = []
+    for name in ("signal","court","relay","cue"):
+        file = demos / (name+".json")
+        subprocess.run([sys.executable,"-B","kit.py","join","examples/"+name,str(file)], cwd=KIT, check=True)
+        raw = file.read_bytes()
+        rows.append(dict(live=True,title=json.loads(raw)["world"]["title"],id=name,sha256=digest(raw)))
+    write(demos / "index.json", rows)
+    subprocess.run([sys.executable,"-B","kit.py","join","examples/studio",str(OUTPUT/"checks/third.json")],cwd=KIT,check=True)
+
+
+def portable():
+    runtime = KIT / "runtime"
+    with zipfile.ZipFile(CACHE / "python.zip") as z:
+        z.extractall(runtime)
+    (runtime / "python313._pth").write_text("python313.zip\n.\nLib/site-packages\n..\n", encoding="ascii")
+    dest = runtime / "Lib/site-packages"
+    pip = [sys.executable,"-m","pip","install","--no-compile","--no-deps","--only-binary=:all:",
+           "--platform","win_amd64","--python-version","3.13","--target",str(dest)]
+    subprocess.run(pip+["--require-hashes","-r",str(HERE/"requirements.txt")],check=True)
+    subprocess.run(pip+["--no-index",str(CACHE/WHEEL)],check=True)
+    for path in dest.glob("*.dist-info/direct_url.json"):
+        path.unlink()
+    for path in KIT.rglob("*"):
+        if path.is_file():
+            check(path.suffix not in (".pyc",".env",".log") and str(ROOT).encode() not in path.read_bytes(), path)
+    archive = shutil.make_archive(str(KIT), "zip", KIT)
+    print(archive, digest(Path(archive).read_bytes()))
+
+
+if __name__ == "__main__":
+    manifest, spec = verify()
+    (OUTPUT / "checks").mkdir(exist_ok=True, parents=True)
+    if "--kit-only" not in sys.argv:
+        site(manifest, spec)
+    author(manifest, spec)
+    if "--zip" in sys.argv:
+        portable()

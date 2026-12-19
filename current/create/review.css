@@ -1,0 +1,73 @@
+.workshop :is(#coach,.after){border:1px solid #c8dfda;background:#f2f8f5;border-radius:16px;padding:14px;margin:14px 0;overflow-wrap:anywhere}
+.workshop #coach summary,.workshop .after summary{color:#164e49;font-weight:700;cursor:pointer;padding:5px 0}
+.workshop #coach ol{margin:12px 0;padding-left:22px}
+.workshop #coach li{padding:6px 0}
+.workshop :is(#coach,.after) small{display:block;font-size:.85rem;font-weight:450;line-height:1.6}
+.workshop :is(.after,.assist) button,.workshop button.assist{background:#134844;color:white;border:0;border-radius:12px;min-height:46px;padding:10px 14px;white-space:normal}
+.workshop .after h3{font:700 1.4rem/1.4 Georgia,serif;margin:6px 0 15px}
+.workshop .totals{display:flex;flex-wrap:wrap;gap:6px}
+.workshop .totals span{flex:1 1 88px;background:white;border-radius:10px;padding:9px;font-size:.84rem;color:#336259}
+.workshop .totals b{display:block;font-size:1rem;color:#173343;margin-top:4px}
+.workshop .contrast{background:#ffe7c5;padding:12px;border-radius:10px;margin-top:10px}
+.workshop .after details{border-top:1px solid #c8dfda;margin:12px 0;padding-top:8px}
+#whatIf{white-space:pre-line;line-height:1.7;margin:12px 0}
+
+.workshop .reply-now{font-size:.93rem;line-height:1.55;background:#fff3d7;color:#794110;border-radius:10px;margin:12px 0;padding:10px 14px}
+.workshop .after button+button{margin-top:10px}
+.workshop .after small,.workshop .beat summary small{letter-spacing:0}
+
+.workshop .journey .cast-near{color:#f7f2e2;background:linear-gradient(125deg,#192e47,#185c58);font-size:.96rem;padding:.7em 1em;border-radius:12px;margin:.6em 0}
+.workshop .cast-near b{color:#ffd88f}
+.workshop .journey progress{width:23%;height:7px;accent-color:#167263}
+.workshop .journey .pair b{padding-right:.65em}
+.workshop .journey .pair{margin:10px 0}
+.workshop .journey .options>button.action{margin-block:9px;line-height:1.55;border-radius:11px;transition:background .15s}
+.workshop .journey .action[data-kind=yes]:enabled:not(.selected){border-color:#579d87;background:#e6f7ef}
+.workshop .journey .action[data-kind=no]:enabled:not(.selected){border-color:#dbac89;background:#fff3e8}
+.workshop .journey .action[data-kind=move]:enabled:not(.selected){border-color:#aabdd3;background:#eff4fa}
+.workshop .journey .action[data-kind=idle]:enabled:not(.selected){border-left-color:#aaa}
+.workshop .journey .action:focus-visible{outline:3px solid #1e81ad}
+.workshop .journey .action b{margin-bottom:3px}
+.workshop .journey .objective{padding:12px 14px;line-height:1.62}
+.workshop .journey .msg{border-left:3px solid #d89950}
+.workshop #coach{padding:5px 12px;margin:10px 0}
+.workshop .journey .receipt,.workshop .journey .msg{line-height:1.6}
+.workshop .journey h2,.workshop .journey b{letter-spacing:.02em}
+.workshop .journey .options small{line-height:1.65}
+
+/* Keep editing tools reachable without competing with a player's decisions. */
+.workshop .playbar.quietTools button[data-do]{background:transparent;color:#405953;border:1px solid transparent;box-shadow:none;font-weight:500}
+.workshop .playbar.quietTools button[data-do]:hover,.workshop .playbar.quietTools button[data-do]:focus-visible{background:#e2ebe7;border-color:#426b64}
+.nextTurn{display:none}
+#latest:focus-visible,#options:focus-visible{outline:2px solid #337872;outline-offset:2px}
+#latest>.cast-near+.receipt{border-left:3px solid #28786d;background:#e4f3ec}
+@media(max-width:700px){
+ .workshop .bar.playbar.quietTools{padding:0;min-height:0}
+ .workshop .playbar.quietTools .row{margin:0;width:100%;justify-content:flex-end;gap:3px}
+ .workshop .playbar.quietTools button[data-do]{min-height:36px;padding:4px 8px;font-size:13px;margin:0}
+ .workshop .journey{gap:6px}
+ .workshop .journey>.panel{padding-block:7px}
+ .workshop .journey .cast-near{margin:5px 0;padding:5px 9px;font-size:14px}
+ .workshop .journey .pair{margin:5px 0}
+ .workshop .journey .hint,.workshop .journey .situation,.workshop .journey>.panel>p{margin:4px 0;line-height:1.45;font-size:14px}
+ .workshop .journey .objective,.workshop .journey .receipt,.workshop .journey .msg,.workshop .journey .reply-now{padding:7px 10px;font-size:15px;line-height:1.45;margin:5px 0}
+ .workshop .journey h2{font-size:18px;margin:3px 0}
+ .workshop .journey #coach{margin:3px 0;padding:0 8px}
+ .workshop .journey .options>button.action{margin-block:4px;padding:8px 11px;line-height:1.4}
+ .workshop .journey .options small{line-height:1.4}
+ .workshop .journey .options .action b{margin:0}
+ .workshop .journey .nextTurn{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;color:#235950}
+ .workshop .journey .nextTurn button{flex:none;padding:4px 8px;font-size:14px;min-height:36px}
+ #latest,#options{scroll-margin-top:44px}
+}
+
+@media(max-width:400px){
+ .workshop .journey>.panel{margin-top:2px;padding:5px 7px}
+ .workshop .journey .hint{padding:3px 6px}
+ .workshop .journey .objective{padding:6px 8px;font-size:14px}
+ .workshop .journey .options>button.action{padding:7px 9px;font-size:15px}
+ .workshop .journey .options>button.action small{font-size:13px}
+ .workshop .journey>.panel>p,.workshop .journey .situation{margin:2px 0}
+}
+
+.workshop .journey .options h2>small{font-size:13px;font-weight:400;color:#546863}

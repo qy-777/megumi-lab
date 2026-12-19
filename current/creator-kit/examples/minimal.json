@@ -1,0 +1,123 @@
+{
+  "type": "project",
+  "runtime": "2.0.0rc22",
+  "world": {
+    "format": "megumi-lab-creator/2",
+    "title": "借用录音棚",
+    "intro": "",
+    "rounds": 6,
+    "travel": 1,
+    "resource": "精力",
+    "unit": "进度",
+    "seat": 0,
+    "places": [
+      {
+        "id": 0,
+        "name": "起点"
+      }
+    ],
+    "people": [
+      {
+        "id": 0,
+        "name": "小麦",
+        "start": 0,
+        "team": "",
+        "mission": -1,
+        "opening": "",
+        "energy": 6,
+        "goal": 1,
+        "mode": "ask",
+        "chance": 100,
+        "normal": "愿意帮忙",
+        "other": "另有安排",
+        "strategy": "rules",
+        "rules": [
+          {
+            "when": "always",
+            "kind": "ask",
+            "action": 0,
+            "event": -1,
+            "source": -1,
+            "peer": 1,
+            "place": -1,
+            "value": 1,
+            "priority": 5,
+            "weight": 1
+          },
+          {
+            "when": "always",
+            "kind": "finish",
+            "action": 0,
+            "event": -1,
+            "source": -1,
+            "peer": 1,
+            "place": -1,
+            "value": 1,
+            "priority": 9,
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "name": "值班员",
+        "start": 0,
+        "team": "",
+        "mission": -1,
+        "opening": "",
+        "energy": 6,
+        "goal": 0,
+        "mode": "ask",
+        "chance": 100,
+        "normal": "愿意帮忙",
+        "other": "另有安排",
+        "strategy": "rules",
+        "rules": [
+          {
+            "when": "always",
+            "kind": "yes",
+            "action": 0,
+            "event": -1,
+            "source": -1,
+            "peer": 0,
+            "place": -1,
+            "value": 1,
+            "priority": 5,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "预约",
+        "kind": "ask",
+        "id": 0,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "once": true,
+        "requires": -1,
+        "owners": [
+          0
+        ],
+        "targets": [
+          1
+        ],
+        "place": -1,
+        "near": false,
+        "public": false,
+        "cost": 1,
+        "gain": 1,
+        "price": 1,
+        "reward": 1,
+        "follow": true,
+        "say": "可以录一段吗？",
+        "yes": "好，我来帮你。",
+        "no": "这次帮不上忙。",
+        "finish": "确认完成"
+      }
+    ]
+  }
+}

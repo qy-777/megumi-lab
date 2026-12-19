@@ -1,0 +1,38 @@
+{
+  "actions": [
+    {
+      "name": "出具收讫文书",
+      "kind": "task",
+      "id": 3,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        3
+      ],
+      "targets": [],
+      "place": -1,
+      "near": false,
+      "public": true,
+      "cost": 1,
+      "gain": 0,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "饷银一封，验讫。",
+      "yes": "",
+      "no": "",
+      "finish": "",
+      "checks": [
+        {
+          "kind": "goods",
+          "ref": 0,
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

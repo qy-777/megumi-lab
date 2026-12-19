@@ -1,0 +1,35 @@
+[
+  {
+    "seed": 0,
+    "seat": 0,
+    "turn": 1,
+    "expect": {
+      "submitted": [
+        {
+          "kind": "task",
+          "ref": 10,
+          "target": "r1"
+        }
+      ]
+    }
+  },
+  {
+    "seed": 0,
+    "seat": 1,
+    "turn": 1,
+    "expect": {
+      "delivered": [
+        {
+          "step": 1,
+          "sender": "中继台",
+          "senderId": 0,
+          "kind": "task",
+          "actionId": 11,
+          "action": "申请通过",
+          "target": "r1"
+        }
+      ],
+      "receipts": []
+    }
+  }
+]

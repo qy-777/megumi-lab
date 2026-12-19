@@ -1,0 +1,15 @@
+{
+  "channels": [
+    {
+      "source": 0,
+      "target": 1,
+      "shifts": [
+        {
+          "from": 10,
+          "to": 11,
+          "base": 100
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "seed": 0,
+    "seat": 1,
+    "turn": 1,
+    "expect": {
+      "delivered": [
+        {
+          "step": 1,
+          "sender": "中继台",
+          "senderId": 0,
+          "kind": "contact"
+        }
+      ],
+      "receipts": [],
+      "relationEvents": []
+    }
+  }
+]

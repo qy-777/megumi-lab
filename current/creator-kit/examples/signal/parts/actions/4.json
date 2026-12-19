@@ -1,0 +1,47 @@
+{
+  "actions": [
+    {
+      "name": "留到最后一班车",
+      "kind": "ask",
+      "id": 4,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        1,
+        2,
+        3
+      ],
+      "targets": [],
+      "place": -1,
+      "near": true,
+      "public": false,
+      "cost": 1,
+      "gain": 1,
+      "price": 1,
+      "reward": 1,
+      "follow": false,
+      "say": "我买了两杯热饮。你赶时间吗？",
+      "yes": "不赶。我们站远一点，这边有风。",
+      "no": "今晚我想自己待一会儿。",
+      "finish": "确认完成",
+      "changes": [
+        {
+          "on": "yes",
+          "who": "self",
+          "meter": 0,
+          "delta": 1
+        },
+        {
+          "on": "yes",
+          "who": "peer",
+          "meter": 0,
+          "delta": 1
+        }
+      ]
+    }
+  ]
+}

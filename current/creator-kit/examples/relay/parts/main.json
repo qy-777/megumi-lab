@@ -1,0 +1,125 @@
+{
+  "format": "megumi-lab-creator/2",
+  "title": "转告与授权",
+  "intro": "同一发送人可以传两条不同的通知。观察收到的内容与发送人实际提交的动作。",
+  "rounds": 3,
+  "travel": 1,
+  "resource": "精力",
+  "unit": "进度",
+  "seat": 0,
+  "places": [
+    {
+      "id": 0,
+      "name": "起点"
+    }
+  ],
+  "people": [
+    {
+      "id": 0,
+      "name": "中继台",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "",
+      "energy": 6,
+      "goal": 0,
+      "mode": "ask",
+      "chance": 100,
+      "normal": "工作",
+      "other": "休眠",
+      "strategy": "rules",
+      "rules": [
+        {
+          "when": "always",
+          "kind": "task",
+          "action": 10,
+          "event": -1,
+          "source": -1,
+          "peer": 1,
+          "place": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "接收站",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "",
+      "energy": 6,
+      "goal": 0,
+      "mode": "ask",
+      "chance": 100,
+      "normal": "工作",
+      "other": "休眠",
+      "strategy": "rules",
+      "rules": []
+    }
+  ],
+  "actions": [
+    {
+      "name": "申请待审",
+      "kind": "task",
+      "id": 10,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [
+        1
+      ],
+      "place": -1,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 0,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "申请待审",
+      "yes": "",
+      "no": "",
+      "finish": "",
+      "directed": true
+    },
+    {
+      "name": "申请通过",
+      "kind": "task",
+      "id": 11,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [
+        1
+      ],
+      "place": -1,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 0,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "申请通过",
+      "yes": "",
+      "no": "",
+      "finish": "",
+      "directed": true
+    }
+  ]
+}

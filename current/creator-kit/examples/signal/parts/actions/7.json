@@ -1,0 +1,38 @@
+{
+  "actions": [
+    {
+      "name": "约大家拍一张散场照",
+      "kind": "task",
+      "id": 7,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        3
+      ],
+      "targets": [],
+      "place": -1,
+      "near": false,
+      "public": true,
+      "cost": 1,
+      "gain": 1,
+      "price": 1,
+      "reward": 1,
+      "follow": false,
+      "say": "最后一天，去天台拍张合照吧？",
+      "yes": "好，我来帮你。",
+      "no": "这次帮不上忙。",
+      "finish": "确认完成",
+      "checks": [
+        {
+          "kind": "since",
+          "ref": 0,
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

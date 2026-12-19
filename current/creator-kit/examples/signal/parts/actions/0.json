@@ -1,0 +1,49 @@
+{
+  "actions": [
+    {
+      "name": "帮忙收麦克风",
+      "kind": "ask",
+      "id": 0,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "place": -1,
+      "near": true,
+      "public": false,
+      "cost": 1,
+      "gain": 0,
+      "price": 1,
+      "reward": 1,
+      "follow": false,
+      "say": "别动，线缠在衣领后面了。我帮你解。",
+      "yes": "谢谢。收工以后，我在这儿等你。",
+      "no": "我来吧，你先走。",
+      "finish": "确认完成",
+      "changes": [
+        {
+          "on": "yes",
+          "who": "self",
+          "meter": 0,
+          "delta": 1
+        },
+        {
+          "on": "yes",
+          "who": "peer",
+          "meter": 0,
+          "delta": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "seat": 1,
+    "turn": 1,
+    "seed": 0,
+    "expect": {
+      "delivered": [
+        {
+          "step": 1,
+          "sender": "青禾",
+          "kind": "task",
+          "action": "把自己的下工时间贴出去",
+          "actionId": 5,
+          "senderId": 0
+        }
+      ]
+    }
+  },
+  {
+    "seat": 2,
+    "turn": 2,
+    "seed": 0,
+    "expect": {
+      "submitted": [
+        {
+          "kind": "ask",
+          "target": "r3",
+          "ref": 3
+        }
+      ],
+      "delivered": [
+        {
+          "step": 2,
+          "sender": "程野",
+          "kind": "ask",
+          "action": "一起收拾道具",
+          "actionId": 3,
+          "senderId": 3,
+          "target": "r2"
+        }
+      ]
+    }
+  },
+  {
+    "seat": 0,
+    "turn": 2,
+    "seed": 0,
+    "expect": {
+      "delivered": [
+        {
+          "step": 2,
+          "sender": "闻舟",
+          "kind": "task",
+          "action": "给厨房留一盏灯",
+          "actionId": 6,
+          "senderId": 1,
+          "target": "r0"
+        }
+      ]
+    }
+  }
+]

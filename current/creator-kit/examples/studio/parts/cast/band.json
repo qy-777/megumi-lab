@@ -1,0 +1,45 @@
+{
+  "people": [
+    {
+      "id": 2,
+      "name": "老郑",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "",
+      "energy": 6,
+      "goal": 1,
+      "mode": "ask",
+      "chance": 100,
+      "normal": "愿意帮忙",
+      "other": "另有安排",
+      "strategy": "rules",
+      "rules": [
+        {
+          "when": "always",
+          "kind": "ask",
+          "action": 0,
+          "event": -1,
+          "source": -1,
+          "peer": 1,
+          "place": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 1
+        },
+        {
+          "when": "always",
+          "kind": "finish",
+          "action": 0,
+          "event": -1,
+          "source": -1,
+          "peer": 1,
+          "place": -1,
+          "value": 1,
+          "priority": 9,
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

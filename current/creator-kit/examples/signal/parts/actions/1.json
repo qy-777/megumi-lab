@@ -1,0 +1,52 @@
+{
+  "actions": [
+    {
+      "name": "递一张明天见",
+      "kind": "ask",
+      "id": 1,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": false,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "place": -1,
+      "near": true,
+      "public": false,
+      "cost": 1,
+      "gain": 1,
+      "price": 1,
+      "reward": 1,
+      "follow": false,
+      "say": "镜头撤了以后，我还能约你吗？",
+      "yes": "可以。明天不要带麦克风了。",
+      "no": "我还没想好。今晚我们先各自回去吧。",
+      "finish": "确认完成",
+      "spend": {
+        "s0": 1
+      },
+      "changes": [
+        {
+          "on": "yes",
+          "who": "peer",
+          "meter": 0,
+          "delta": 1
+        },
+        {
+          "on": "no",
+          "who": "peer",
+          "meter": 1,
+          "delta": 1
+        }
+      ]
+    }
+  ]
+}

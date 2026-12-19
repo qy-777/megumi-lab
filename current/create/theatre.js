@@ -1,0 +1,167 @@
+import {heard,book} from './dialogue.js'
+import {esc as e,role} from './model.js'
+import {pickCue,variant} from './stage.js'
+let art={}
+export function backdrop(v={}){
+ art=v||{}
+}
+function img(path){
+ return typeof path==='string'&&/^assets\/[a-zA-Z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path)?art.images?.[path]||'':''
+}
+const initials=p=>e(p.name.split('·').at(-1).trim().slice(0,2))
+const image=(s,alt='')=>s?'<img src="'+e(s)+'" alt="'+e(alt)+'" decoding="async">':''
+const badge=(k,text,cls='')=>'<button class="'+cls+'" data-focus="'+e(k)+'" aria-pressed="false">'+text+'</button>'
+export function mount(app,d,g){
+ const journey=app.querySelector('.journey')
+ if(!journey||g.eye||g.screening||g.step===d.rounds)return
+ const f=g.frames[g.step],me=d.people.find(p=>role(p)===g.seat),place=d.places.find(x=>x.id===f.location)
+ const left=journey.firstElementChild,right=journey.querySelector('#options')
+ const box=document.createElement('section')
+ box.className='theatre '+(art.theme==='ink'?'ink':'sun')
+ box.tabIndex=-1
+ const speakers=f.events.filter(([t,,k])=>t===f.turn-1&&k!=='contact')
+ const near=d.people.filter(p=>f.present.includes(role(p))&&role(p)!==g.seat)
+ const latest=left.querySelector('#latest')
+ const pick=(x)=>right.querySelector('[data-pick="'+CSS.escape(x.id)+'"]')
+ const nodes=f.choices.filter(x=>pick(x))
+ const touched=(x,id)=>{
+   const a=d.actions[x.index]
+   return !!(x.fees?.['s'+id]||x.kind!=='move'&&a&&(a.spend?.['s'+id]||a.offer?.give===id||a.offer?.get===id||a.pledge?.asset===id))
+ }
+ const cast=near.map(p=>{
+   const who=role(p),i=d.people.indexOf(p)
+   const pose=variant(speakers.filter(x=>x[1]===i).at(-1)?.[2])
+   const cue=p.cues?.length?pickCue(d,i,p,g.frames.slice(0,g.step),f):null
+   const artset=art.people?.[p.id]||{}
+   const key=cue?.pose|| (speakers.some(x=>x[1]===i)?pose:'present')
+   const src=p.art?.[key]||img(artset[key])||p.art?.present||p.art?.base||p.image||img(artset.present)||img(artset.base)
+   const count=nodes.filter(x=>x.peer===who).length
+   return badge(who,(src?image(src):'<i>'+initials(p)+'</i>')+'<span>'+e(p.name)+(count?'<strong>'+count+'</strong>':'')+'</span>','figure')
+ }).join('')
+ const things=(d.stock||[]).map(x=>badge('item'+x.id,image(img(art.items?.[x.id]))+e(x.name)+' <b>'+e(f.inventory['s'+x.id])+'</b>')).join('')
+ const moves=nodes.filter(x=>x.kind==='move').map(x=>badge('to'+x.index,'↗ '+e(d.places.find(q=>q.id===x.index)?.name))).join('')
+ const remote=d.people.filter(p=>!near.includes(p)&&nodes.some(x=>x.peer===role(p))).map(p=>badge(role(p),'联系 '+e(p.name))).join('')
+ const bg=place?.image||img(art.places?.[f.location])
+ const phases=d.cycle?.phases||[]
+ const clock=phases.length===d.rounds?e(phases[g.step].name):phases.length?'第 '+(Math.floor(g.step/phases.length)+1)+e(d.cycle.name)+' · '+e(phases[g.step%phases.length].name):'第 '+(g.step+1)+' / '+d.rounds+' 步'
+ box.innerHTML='<header><div><small>'+e(d.title)+'</small><b>我是'+e(me.name)+'</b></div><div>'+clock+'<br>'+e(d.resource)+' '+f.energy+'</div></header>'+
+ '<div class="set">'+image(bg)+'<span class="here">'+e(place?.name||'在途中')+' · '+(near.length?near.length+' 人在场':'独处')+'</span><div class="company">'+(cast||'<div class="alone">'+(f.location<0?'正在赶路':'此刻，只有你')+'</div>')+'</div></div>'+
+ '<div class="spoken"></div><div class="rack">'+badge('all','全部')+things+remote+moves+'</div><div class="pickTitle" aria-live="polite"></div><div class="acts"></div>'+
+ '<details class="drawer"><summary>我的目标、资源与往来记录</summary></details>'
+ const spoken=box.querySelector('.spoken')
+ const docNote=document.createElement('p')
+ if(!g.step){const intro=me.opening||d.intro
+   docNote.textContent=intro.startsWith('你是'+me.name)?intro.slice(2+me.name.length).replace(/^[，。 、,]+/,''):intro
+   spoken.append(docNote)
+   if(me.opening&&d.intro&&me.opening!==d.intro){
+     const more=document.createElement('details')
+     more.innerHTML='<summary>前情</summary>'+e(d.intro)
+     spoken.append(more)
+   }}
+ let when=0
+ const say=(who,line,tag='')=>{
+   const row=document.createElement('p')
+   row.innerHTML='<b>'+e(who)+'</b> '+(tag?'<em>'+e(tag)+'</em> ':'')+e(line)
+   row.dataset.at=when;spoken.append(row)
+ }
+ if(g.step){
+   let start=g.step-1
+   while(start>0&&(phases[start%phases.length]?.replyOnly||g.frames[start].active===false||g.autos?.[start]==='被动'))start--
+   const turns=g.frames.slice(start,g.step)
+   const pending=[]
+   for(const [offset,prev] of turns.entries()){
+     const t=start+offset;when=t*2
+     for(const id of [g.path[t]].flat()){
+       const x=prev.choices.find(z=>z.id===id)
+       if(!x||x.kind==='idle')continue
+       const a=d.actions[x.index],peer=d.people.find(p=>role(p)===x.peer)
+       if(x.kind==='move'){say('我','去'+d.places.find(p=>p.id===x.index)?.name);continue}
+       if(!a)continue
+       say('我'+(peer?' → '+peer.name:''),x.kind==='offer'?a.name:(typeof a[['task','ask'].includes(x.kind)?'say':x.kind]==='string'&&a[['task','ask'].includes(x.kind)?'say':x.kind]||a.name))
+       if(x.kind==='ask')pending.push({x,t,peer})
+     }
+   }
+   const current=f.events.filter(([t])=>t>=start)
+   for(const [t,i,k,a,to] of [...current].sort((a,b)=>Number(b[4]===g.seat)-Number(a[4]===g.seat))){
+     when=t*2+1;const sender=d.people[i]
+     if(k==='contact')continue
+     const action=d.actions[a]
+     if(!action)continue
+     const line=heard(d,f.events,t,i,k,a)||(typeof action[['task','ask'].includes(k)?'say':k]==='string'&&action[['task','ask'].includes(k)?'say':k])||action.name
+     const tag=({yes:book().labels?.yes||'答复',no:book().labels?.no||'答复',hold:'待确认',ask:'邀请'})[k]||''
+     say(sender.name+(to&&to!==g.seat?' → '+d.people.find(p=>role(p)===to)?.name:''),line,tag)
+   }
+   for(const row of [...spoken.children].sort((a,b)=>a.dataset.at-b.dataset.at))spoken.append(row)
+   for(const {x,t,peer} of pending)if(!current.some(([n,j,k,a,to])=>n>t&&a===x.index&&role(d.people[j])===x.peer&&to===g.seat&&['yes','no','hold'].includes(k)))say('我',peer.name+' · '+d.actions[x.index].name+'，'+(g.step===t+1||d.actions[x.index].holdSteps>1?'还在等回音。':'这次没等到回音。'))
+   const unlocked=nodes.filter(x=>x.kind!=='idle'&&!turns[0].choices.some(y=>y.id===x.id))
+   const names=[...new Set(unlocked.filter(x=>x.kind==='task'||x.kind==='ask').map(x=>d.actions[x.index].name))]
+   if(!phases[g.step%phases.length]?.replyOnly&&names.length)say('现在可以',names.join('、'))
+   if(current.some(x=>x[2]==='contact')){
+     const quiet=document.createElement('details')
+     quiet.innerHTML='<summary>旁边还有人说话</summary>'+e([...new Set(current.filter(x=>x[2]==='contact').map(x=>d.people[x[1]].name))].join('、'))+' · 没听清内容'
+     spoken.append(quiet)
+   }
+   if(!spoken.textContent.trim())say('此刻','没有新的消息。')
+ }
+ for(const n of left.querySelectorAll('.socialCue'))spoken.append(n.cloneNode(true))
+ const acts=box.querySelector('.acts')
+ if(typeof art.credits==='string'){
+   const info=document.createElement('details')
+   info.innerHTML='<summary>插画与授权</summary><p style="white-space:pre-wrap">'+e(art.credits)+'</p>'
+   box.append(info)
+ }
+ const pilot=left.querySelector('.pilot:has([data-tour])')||right.querySelector('.pilot')
+ if(pilot)acts.append(pilot)
+ const notice=right.querySelector('.reply-now')
+ if(notice)acts.append(notice)
+ const chooser=right.querySelector('#basket')
+ if(chooser)acts.append(chooser)
+ for(const n of [...right.querySelectorAll(':scope>.action,:scope>.family')])acts.append(n)
+ const advance=right.querySelector('.hint [data-pick=idle]')?.closest('.hint')
+ if(advance)acts.append(advance)
+ const extra=right.querySelector('#coach')
+ if(extra)acts.append(extra)
+ journey.before(box)
+ box.querySelector('.drawer').append(left)
+ journey.classList.add('extraTools')
+ for(const x of nodes){
+   const b=pick(x)||box.querySelector('[data-pick="'+CSS.escape(x.id)+'"]')
+   const a=d.actions[x.index]
+   if(x.kind==='idle'){b.textContent='听听周围';continue}
+   if(x.kind==='move'){b.textContent='去'+d.places.find(z=>z.id===x.index)?.name;continue}
+   if(x.kind==='offer'){b.querySelector('b').textContent=a.name;continue}
+   if(!a||x.kind==='move'||!['task','yes','no','ask'].includes(x.kind)||a.process||a.pledge||x.quantity)continue
+   const peer=d.people.find(p=>role(p)===x.peer)
+   const line=a[['ask','task'].includes(x.kind)?'say':x.kind]
+   const title=({yes:book().labels?.yes||'答复',no:book().labels?.no||'答复'})[x.kind]||a.name
+   b.innerHTML='<small>'+e((peer?peer.name+' · ':'')+title)+'</small><b>'+e(line||a.name)+'</b>'
+ }
+ for(const family of box.querySelectorAll('.family')){
+   const head=family.querySelector('summary')
+   head.textContent=head.textContent.replace(/^(办理|发起|回应) · /,'').replace(/　选择对象.*$/,'')
+   if(!f.space)family.querySelector(':scope>small')?.remove()
+ }
+ const focus=k=>{
+   box.querySelectorAll('[data-focus]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.focus===k)))
+   const match=x=>k==='all'||x.peer===k||(k.startsWith('item')&&touched(x,+k.slice(4)))||(k.startsWith('to')&&x.kind==='move'&&x.index===+k.slice(2))
+   let count=0
+   for(const x of nodes){
+     const btn=box.querySelector('[data-pick="'+CSS.escape(x.id)+'"]')||pick(x)
+     btn.hidden=!match(x)
+     if(!btn.hidden)count++
+   }
+   box.querySelectorAll('.family').forEach(node=>{node.hidden=!node.querySelector('[data-pick]:not([hidden])');node.open=k!=='all'&&!node.hidden})
+   const target=d.people.find(p=>role(p)===k)
+   const desc=target?'与'+target.name+'有关的行动':k.startsWith('item')?'与此物品有关的行动':k.startsWith('to')?'确认前往':'接下来'
+   box.querySelector('.pickTitle').textContent=(count?desc+(f.space?' · 选好一起提交':''):'暂时没有相关行动，点「全部」返回')
+ }
+ box.addEventListener('click',ev=>{
+   const hit=ev.target.closest('[data-focus]')
+   if(hit){
+     focus(hit.getAttribute('aria-pressed')==='true'?'all':hit.dataset.focus)
+     const title=box.querySelector('.pickTitle')
+     if(title.getBoundingClientRect().top>innerHeight*.43)scrollBy({top:title.getBoundingClientRect().top-innerHeight*.32,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+   }
+ })
+ focus('all')
+}

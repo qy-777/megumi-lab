@@ -1,0 +1,36 @@
+{
+  "actions": [
+    {
+      "name": "给厨房留一盏灯",
+      "kind": "task",
+      "id": 6,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        1,
+        2,
+        3
+      ],
+      "targets": [
+        0
+      ],
+      "place": -1,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 0,
+      "price": 1,
+      "reward": 1,
+      "follow": false,
+      "say": "别关灯，我收了麦就回来。",
+      "yes": "好，我来帮你。",
+      "no": "这次帮不上忙。",
+      "finish": "确认完成",
+      "directed": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "format": "megumi-worldkit/1",
+  "modules": [
+    "parts/base.json",
+    "parts/people/0.json",
+    "parts/people/1.json",
+    "parts/people/2.json",
+    "parts/people/3.json",
+    "parts/places.json",
+    "parts/actions/0.json",
+    "parts/actions/1.json",
+    "parts/actions/2.json",
+    "parts/actions/3.json",
+    "parts/stock.json",
+    "parts/channels.json"
+  ]
+}

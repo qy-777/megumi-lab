@@ -1,0 +1,45 @@
+{
+  "actions": [
+    {
+      "name": "开库",
+      "kind": "deal",
+      "id": 2,
+      "needs": [],
+      "deadline": 5,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        3
+      ],
+      "targets": [],
+      "place": -1,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 0,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "请边镇前来领银。",
+      "yes": "",
+      "no": "",
+      "finish": "",
+      "offer": {
+        "seller": 2,
+        "give": 0,
+        "get": -1,
+        "amount": 1,
+        "price": 1,
+        "preferred": -1
+      },
+      "sellerNeeds": [
+        {
+          "person": 1,
+          "action": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "people": [
+    {
+      "id": 2,
+      "name": "户部",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "内阁转达后，制度上允许开库。自动值守只在上步看到转达时放款。",
+      "energy": 6,
+      "goal": 0,
+      "mode": "ask",
+      "chance": 100,
+      "normal": "愿意帮忙",
+      "other": "另有安排",
+      "strategy": "rules",
+      "rules": [
+        {
+          "when": "seen",
+          "kind": "offer",
+          "action": 2,
+          "event": 1,
+          "source": 1,
+          "peer": -1,
+          "place": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

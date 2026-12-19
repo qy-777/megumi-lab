@@ -1,7 +1,16 @@
 {
-  "tag": "lab-unified-rc22-1a03c699a1",
-  "sha256": "1a03c699a1efaf52ef54bdcb22de7912c741c35d317abaeee72df7df510ab1bd",
-  "dependencies": {
+  "version": "2.0.0rc22",
+  "source": "https://github.com/qy-777/megumi/releases/download/engine-v2.0.0rc22/",
+  "files": {
+    "manifest.json": "030354785d94a42e83aa481abdd9226019ad009edb8341a6bc071ee3692f036a",
+    "browser-sdk.zip": "4e93ec7c825548f1171db1bcfe5f0b4692f2282a98bffb44827bd1322d970ec0",
+    "authoring_spec.json": "d13a3d961cdf01094b4a208e34d5ba24e466e0d2f9a7a2b4050856bf285f601c",
+    "capabilities.json": "8acc5791f021b87c8f2f96786940e6f4b3277ac781a42146d52d95e85842d25c",
+    "megumi_engine-2.0.0rc22-py3-none-any.whl": "49aa55c9d446d8033245c3d67aae836986ea9f6507d5e50027971ddbbf3c29b8"
+  },
+  "audit": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1/worldkit-audit-1.zip",
+  "auditSha256": "5d7d6a4e114f231b860eea0d8102b41060f17c1280e86e25f8c41674691c5288",
+  "py": {
     "annotated_types-0.7.0-py3-none-any.whl": "107c6d0a31af3ce347cad1990976cca76373de2ef51dfbffff84fe10cb7b2c19",
     "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl": "6eaab6a7bb658d71ebe702911a3deab715323642462eb41b65565ca6a7cc23f1",
     "pydantic-2.12.5-py3-none-any.whl": "a56b56d0a0942fbd5cf24a9c9195eb5bdfeceea17ddb3e1cd174db43be4e88dc",
@@ -15,5 +24,7 @@
     "qrcode.js": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780",
     "typing_extensions-4.15.0-py3-none-any.whl": "b57583f623dd3df72e6ace8a4061c3e4f0683755165ef73b4cd44ac3df92ddb9",
     "typing_inspection-0.4.2-py3-none-any.whl": "5c4d0bade04cec6ac0d03c227c8bdb7c59218e4c6d759b5ac0cea5c34f6a72aa"
-  }
+  },
+  "python": "https://www.python.org/ftp/python/3.13.14/python-3.13.14-embed-amd64.zip",
+  "pythonSha256": "90b4e5b9898b72d744650524bff92377c367f44bd5fbd09e3148656c080ad907"
 }

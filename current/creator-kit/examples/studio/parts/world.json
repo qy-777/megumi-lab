@@ -1,0 +1,16 @@
+{
+  "format": "megumi-lab-creator/2",
+  "title": "两人同时约棚",
+  "intro": "",
+  "rounds": 6,
+  "travel": 1,
+  "resource": "精力",
+  "unit": "进度",
+  "seat": 0,
+  "places": [
+    {
+      "id": 0,
+      "name": "起点"
+    }
+  ]
+}

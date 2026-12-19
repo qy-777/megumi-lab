@@ -1,0 +1,47 @@
+{
+  "actions": [
+    {
+      "name": "一起收拾道具",
+      "kind": "ask",
+      "id": 3,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        1,
+        2,
+        3
+      ],
+      "targets": [],
+      "place": -1,
+      "near": true,
+      "public": false,
+      "cost": 1,
+      "gain": 1,
+      "price": 1,
+      "reward": 0,
+      "follow": false,
+      "say": "能搭把手吗？我还得去还钥匙。",
+      "yes": "你拿轻的，我来搬这个。",
+      "no": "我有件事得先去办。",
+      "finish": "确认完成",
+      "changes": [
+        {
+          "on": "yes",
+          "who": "peer",
+          "meter": 0,
+          "delta": 1
+        },
+        {
+          "on": "yes",
+          "who": "self",
+          "meter": 0,
+          "delta": 1
+        }
+      ]
+    }
+  ]
+}

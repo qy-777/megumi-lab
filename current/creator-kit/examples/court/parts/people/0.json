@@ -1,0 +1,33 @@
+{
+  "people": [
+    {
+      "id": 0,
+      "name": "崇祯",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "你决定何时下令。传达和收讫都需时间，第三步起再下令来不及在第六步前收到文书。",
+      "energy": 6,
+      "goal": 0,
+      "mode": "ask",
+      "chance": 100,
+      "normal": "愿意帮忙",
+      "other": "另有安排",
+      "strategy": "rules",
+      "rules": [
+        {
+          "when": "always",
+          "kind": "task",
+          "action": 0,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "place": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -2,3 +2,5 @@
 *.zip binary
 *.whl binary
 *.png binary
+*.webp binary
+current/create/demos/*.json -text

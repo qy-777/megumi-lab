@@ -1,0 +1,49 @@
+{
+  "actions": [
+    {
+      "name": "预约",
+      "kind": "ask",
+      "id": 0,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0,
+        2
+      ],
+      "targets": [
+        1
+      ],
+      "place": -1,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 1,
+      "price": 1,
+      "reward": 1,
+      "follow": true,
+      "say": "可以录一段吗？",
+      "yes": "好，我来帮你。",
+      "no": "这次帮不上忙。",
+      "finish": "确认完成"
+    }
+  ],
+  "relations": [
+    {
+      "id": 0,
+      "name": "感谢",
+      "start": 0,
+      "events": [
+        {
+          "action": 0,
+          "kind": "yes",
+          "scope": "direct",
+          "delta": 1
+        }
+      ]
+    }
+  ]
+}

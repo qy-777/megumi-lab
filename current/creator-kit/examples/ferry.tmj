@@ -1,0 +1,101 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 12,
+  "height": 6,
+  "tilewidth": 32,
+  "tileheight": 32,
+  "nextlayerid": 2,
+  "nextobjectid": 34,
+  "tilesets": [],
+  "layers": [
+    {
+      "id": 1,
+      "type": "objectgroup",
+      "name": "MEGUMI",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 11,
+          "type": "Place",
+          "name": "仓库",
+          "x": 10,
+          "y": 40,
+          "width": 32,
+          "height": 32,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "placeId",
+              "type": "int",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "type": "Place",
+          "name": "码头",
+          "x": 220,
+          "y": 40,
+          "width": 32,
+          "height": 32,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "placeId",
+              "type": "int",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "type": "Route",
+          "name": "单行",
+          "x": 120,
+          "y": 40,
+          "width": 32,
+          "height": 32,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "source",
+              "type": "object",
+              "value": 11
+            },
+            {
+              "name": "target",
+              "type": "object",
+              "value": 22
+            },
+            {
+              "name": "duration",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "cost",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "travelers",
+              "type": "string",
+              "value": "0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

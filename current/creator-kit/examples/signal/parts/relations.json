@@ -1,0 +1,66 @@
+{
+  "relations": [
+    {
+      "id": 0,
+      "name": "接住过我的话",
+      "start": 0,
+      "events": [
+        {
+          "kind": "yes",
+          "delta": 1,
+          "scope": "direct",
+          "action": 0
+        },
+        {
+          "kind": "yes",
+          "delta": 1,
+          "scope": "direct",
+          "action": 1
+        },
+        {
+          "kind": "yes",
+          "delta": 1,
+          "scope": "direct",
+          "action": 2
+        },
+        {
+          "kind": "yes",
+          "delta": 1,
+          "scope": "direct",
+          "action": 3
+        },
+        {
+          "kind": "yes",
+          "delta": 1,
+          "scope": "direct",
+          "action": 4
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "向我发来邀约",
+      "start": 0,
+      "events": [
+        {
+          "kind": "ask",
+          "delta": 1,
+          "scope": "direct",
+          "action": 1
+        },
+        {
+          "kind": "ask",
+          "delta": 1,
+          "scope": "direct",
+          "action": 2
+        },
+        {
+          "kind": "ask",
+          "delta": 1,
+          "scope": "direct",
+          "action": 4
+        }
+      ]
+    }
+  ]
+}

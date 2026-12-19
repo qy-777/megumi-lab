@@ -1,0 +1,50 @@
+{
+  "actions": [
+    {
+      "name": "录下两个人的片尾",
+      "kind": "ask",
+      "id": 2,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "place": -1,
+      "near": true,
+      "public": false,
+      "cost": 1,
+      "gain": 0,
+      "price": 1,
+      "reward": 1,
+      "follow": false,
+      "say": "你按开机，我按停。就留给我们自己。",
+      "yes": "好，我们再录最后一段。",
+      "no": "今天就到这里吧。",
+      "finish": "确认完成",
+      "checks": [
+        {
+          "kind": "score",
+          "ref": 0,
+          "value": 1
+        }
+      ],
+      "changes": [
+        {
+          "on": "yes",
+          "who": "peer",
+          "meter": 2,
+          "delta": 1
+        }
+      ]
+    }
+  ]
+}

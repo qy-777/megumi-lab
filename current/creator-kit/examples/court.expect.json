@@ -1,0 +1,87 @@
+[
+  {
+    "seat": 0,
+    "turn": 1,
+    "seed": 0,
+    "expect": {
+      "submitted": [
+        {
+          "kind": "task",
+          "target": null,
+          "ref": 0
+        }
+      ],
+      "receipts": []
+    }
+  },
+  {
+    "seat": 1,
+    "turn": 2,
+    "seed": 0,
+    "expect": {
+      "submitted": [
+        {
+          "kind": "task",
+          "target": null,
+          "ref": 1
+        }
+      ]
+    }
+  },
+  {
+    "seat": 2,
+    "turn": 3,
+    "seed": 0,
+    "expect": {
+      "submitted": [
+        {
+          "kind": "offer",
+          "target": null,
+          "ref": 2
+        }
+      ],
+      "receipts": []
+    }
+  },
+  {
+    "seat": 3,
+    "turn": 4,
+    "seed": 0,
+    "expect": {
+      "submitted": [
+        {
+          "kind": "take",
+          "target": "r2",
+          "ref": 2
+        }
+      ],
+      "transfers": [
+        {
+          "actionId": 2,
+          "seller": 2,
+          "buyer": 3,
+          "turn": 4,
+          "settled": true
+        }
+      ]
+    }
+  },
+  {
+    "seat": 0,
+    "turn": 5,
+    "seed": 0,
+    "expect": {
+      "receipts": [],
+      "delivered": [
+        {
+          "step": 5,
+          "sender": "边镇",
+          "kind": "task",
+          "action": "出具收讫文书",
+          "actionId": 3,
+          "senderId": 3
+        }
+      ]
+    }
+  }
+]

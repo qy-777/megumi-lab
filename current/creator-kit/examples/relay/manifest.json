@@ -1,0 +1,7 @@
+{
+  "format": "megumi-worldkit/1",
+  "modules": [
+    "parts/main.json",
+    "parts/edge.json"
+  ]
+}

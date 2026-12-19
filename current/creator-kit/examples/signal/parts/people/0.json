@@ -1,0 +1,159 @@
+{
+  "people": [
+    {
+      "id": 0,
+      "name": "青禾",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "下工了。闻舟常去放映室，南枝爱上天台，程野想约人拍照。先换个地方，或贴张字条。碰面才能搭话，下一步等回音。你有两张邀约卡。",
+      "energy": 4,
+      "goal": 1,
+      "mode": "wait",
+      "chance": 100,
+      "normal": "在屋里住四天",
+      "other": "另有安排",
+      "rules": [
+        {
+          "kind": "yes",
+          "when": "always",
+          "action": -1,
+          "event": -1,
+          "peer": -1,
+          "source": -1,
+          "value": 1,
+          "priority": 14,
+          "weight": 1,
+          "place": -1
+        },
+        {
+          "kind": "task",
+          "when": "always",
+          "action": 5,
+          "event": -1,
+          "peer": -1,
+          "source": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 1,
+          "place": -1
+        }
+      ],
+      "endings": [
+        {
+          "title": "晚来的回音",
+          "text": "先前的邀请落了空。后来有人愿意和你一起等车，或答应了你的邀约。",
+          "goal": "met",
+          "meter": 1,
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "title": "那张没送出去的卡",
+          "text": "有一次，对方没有答应你的邀约。以后你们还可以再见。",
+          "goal": "any",
+          "meter": 1,
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "title": "我们拍下了彼此",
+          "text": "有过来回的邀请，也一起留下了一段录像。散场后这盘带子归你们了。",
+          "goal": "met",
+          "meter": 2,
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "title": "明天还会见吗",
+          "text": "有一张卡片收到了答复。镜头关了，接下来要自己约。",
+          "goal": "met"
+        },
+        {
+          "title": "我们本来不会认识",
+          "text": "两张卡，四个傍晚。换个地方下工，也许会遇见不同的人。",
+          "goal": "any"
+        }
+      ],
+      "cues": [
+        {
+          "relation": 0,
+          "op": "gte",
+          "value": 1,
+          "pose": "yes",
+          "line": "再遇见时，你想起了上一次的那声「好」。"
+        }
+      ],
+      "utility": [
+        {
+          "kind": "meter",
+          "ref": 2,
+          "weight": 5
+        },
+        {
+          "kind": "meter",
+          "ref": 0,
+          "weight": 1
+        }
+      ],
+      "strategy": "rules",
+      "forecasts": [
+        {
+          "kind": "ask",
+          "action": 0,
+          "changes": [
+            {
+              "kind": "meter",
+              "ref": 0,
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "kind": "ask",
+          "action": 1,
+          "changes": [
+            {
+              "kind": "meter",
+              "ref": 0,
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "kind": "ask",
+          "action": 2,
+          "changes": [
+            {
+              "kind": "meter",
+              "ref": 2,
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "kind": "yes",
+          "action": 3,
+          "changes": [
+            {
+              "kind": "meter",
+              "ref": 0,
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "kind": "yes",
+          "action": 4,
+          "changes": [
+            {
+              "kind": "meter",
+              "ref": 0,
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

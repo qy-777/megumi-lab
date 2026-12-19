@@ -1,0 +1,10 @@
+{
+  "format": "megumi-lab-creator/2",
+  "title": "崇祯·一纸调饷令",
+  "intro": "架空廷议。一封饷银，要经过内阁转达、户部放款、边镇领银。限六步。",
+  "rounds": 6,
+  "travel": 1,
+  "resource": "时辰",
+  "unit": "办结",
+  "seat": 0
+}

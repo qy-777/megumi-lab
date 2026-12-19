@@ -1,0 +1,31 @@
+[
+  {
+    "seed": 0,
+    "seat": 1,
+    "turn": 1,
+    "expect": {
+      "delivered": [
+        {
+          "step": 1,
+          "sender": "中继台",
+          "senderId": 0,
+          "kind": "task",
+          "actionId": 10,
+          "action": "设备就绪",
+          "target": "r1"
+        }
+      ],
+      "receipts": [],
+      "relationEvents": [
+        {
+          "turn": 0,
+          "peer": "r0",
+          "relation": 0,
+          "action": 10,
+          "kind": "task",
+          "delta": 1
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "people": [
+    {
+      "id": 1,
+      "name": "内阁",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "须有公开诏令，且上步实际收到，才能转达。",
+      "energy": 6,
+      "goal": 0,
+      "mode": "ask",
+      "chance": 100,
+      "normal": "愿意帮忙",
+      "other": "另有安排",
+      "strategy": "rules",
+      "rules": [
+        {
+          "when": "always",
+          "kind": "task",
+          "action": 1,
+          "event": -1,
+          "source": -1,
+          "peer": -1,
+          "place": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

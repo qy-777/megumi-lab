@@ -1,0 +1,31 @@
+{
+  "actions": [
+    {
+      "name": "下令",
+      "kind": "task",
+      "id": 0,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [],
+      "place": -1,
+      "near": false,
+      "public": true,
+      "cost": 1,
+      "gain": 0,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "准拨一封饷银，交内阁票拟。",
+      "yes": "",
+      "no": "",
+      "finish": ""
+    }
+  ]
+}

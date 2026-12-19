@@ -1,0 +1,61 @@
+{
+  "people": [
+    {
+      "id": 0,
+      "name": "中继台",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "",
+      "energy": 6,
+      "goal": 0,
+      "mode": "ask",
+      "chance": 100,
+      "normal": "工作",
+      "other": "休眠",
+      "strategy": "rules",
+      "rules": [
+        {
+          "when": "always",
+          "kind": "task",
+          "action": 10,
+          "event": -1,
+          "source": -1,
+          "peer": 1,
+          "place": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 1
+        }
+      ],
+      "cues": [
+        {
+          "relation": 0,
+          "op": "gte",
+          "value": 1,
+          "pose": "yes",
+          "line": "你记得那条「设备就绪」。"
+        }
+      ],
+      "art": {
+        "yes": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII="
+      }
+    },
+    {
+      "id": 1,
+      "name": "接收站",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "",
+      "energy": 6,
+      "goal": 0,
+      "mode": "ask",
+      "chance": 100,
+      "normal": "工作",
+      "other": "休眠",
+      "strategy": "rules",
+      "rules": []
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "seed": 0,
+    "seat": 1,
+    "turn": 2,
+    "expect": {
+      "submitted": [
+        {
+          "kind": "task",
+          "ref": 1,
+          "target": null
+        }
+      ]
+    }
+  },
+  {
+    "seed": 0,
+    "seat": 2,
+    "turn": 2,
+    "expect": {
+      "delivered": []
+    }
+  },
+  {
+    "seed": 0,
+    "seat": 2,
+    "turn": 3,
+    "expect": {
+      "submitted": [
+        {
+          "kind": "idle"
+        }
+      ],
+      "receipts": []
+    }
+  },
+  {
+    "seed": 0,
+    "seat": 3,
+    "turn": 4,
+    "expect": {
+      "receipts": [],
+      "submitted": [
+        {
+          "kind": "idle"
+        }
+      ]
+    }
+  }
+]

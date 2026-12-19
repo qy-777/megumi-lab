@@ -1,0 +1,31 @@
+{
+  "actions": [
+    {
+      "name": "把自己的下工时间贴出去",
+      "kind": "task",
+      "id": 5,
+      "needs": [],
+      "deadline": 12,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [],
+      "place": -1,
+      "near": false,
+      "public": true,
+      "cost": 1,
+      "gain": 0,
+      "price": 1,
+      "reward": 1,
+      "follow": false,
+      "say": "明晚不加拍。要是你也没安排，收工后我在厨房煮面。",
+      "yes": "好，我来帮你。",
+      "no": "这次帮不上忙。",
+      "finish": "确认完成"
+    }
+  ]
+}
