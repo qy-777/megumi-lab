@@ -18,3 +18,6 @@ $p = ".\runtime\python.exe"
 ~~~
 
 先核对 selected、labels 和 decision.planning，后看 evidence 的 submitted、after、delivered 与 transfers。path 中后续项是预期，只有实际执行记录能证明到达与履行。诊断和试跑记录只交作者。历史工程保留原策略，打开某人再保存偏好不应替其他角色设置规划。
+
+## 一次拒绝之后
+用 examples/tide 的阿苇（r1）试演。parts/printer.json 只有估值，没有逐步规则。开局 0、1 都会先等待、装版、坐船，在第 5 步请求。开局 0 遇到谢绝后第 7 步印小报，开局 1 收到同意。仅把 parts/harbor.json 的票价 cost 从 2 改到 8，开局 0 会从第一步改接近单。当前仍付得起票价。history 需要本人收到相应内容，沉默不等于拒绝。

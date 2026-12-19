@@ -97,6 +97,6 @@ New-Item -ItemType Directory -Force $work | Out-Null
 
 ## 可选地理工具
 
-在 [Tiled JSON 地图](https://doc.mapeditor.org/en/stable/reference/json-map-format/) 打开 examples/ferry.tmj。顶层 MEGUMI 对象层里 Place 的名即地点名，placeId 为整数。Route 的 source/target 必须是 [object 属性引用](https://doc.mapeditor.org/en/stable/manual/custom-properties/)，cost 和 duration 为整数，firstStep / lastStep 为可选整数出发步（含两端，1 至总步数），travelers 可选字符串如 0,2。路段编号用 Tiled 对象 ID。导入替换全部地点和路段，同编号保留已有背景。只读对象层，不解释瓦片、坐标、碰撞、外部模板，不自动寻路。没有本地任务的中转站应为自动角色明确写 move 规则，place 填下一站。地图不会自动改变角色或生成行动。
+在 [Tiled JSON 地图](https://doc.mapeditor.org/en/stable/reference/json-map-format/) 打开 examples/ferry.tmj。顶层 MEGUMI 对象层里 Place 的名即地点名，placeId 为整数。Route 的 source/target 必须是 [object 属性引用](https://doc.mapeditor.org/en/stable/manual/custom-properties/)，cost 和 duration 为整数，firstStep / lastStep 为可选整数出发步（含两端，1 至总步数），travelers 可选字符串如 0,2。路段编号用 Tiled 对象 ID。导入替换全部地点和路段，同编号保留已有背景。只读对象层，不解释瓦片、坐标、碰撞、外部模板，不自动寻路。仅用 rules 策略时，无任务的中转站可明确写 move 规则，place 填下一站。plan 策略会在规划范围内自行考虑路线与等待，无需逐段写 move，详见 PLANNING.md。地图不会自动改变角色或生成行动。
 
 多局验真与同题分叉见 [AUDIT.md](AUDIT.md)。

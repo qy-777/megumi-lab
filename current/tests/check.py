@@ -142,6 +142,7 @@ if __name__=='__main__':
     if len(sys.argv)==1:
         architecture()
         call(sys.executable,"-I",HERE/"resume.py")
+        call(sys.executable,"-I",HERE/"paths.py")
         vectors()
         planning()
     browsers()

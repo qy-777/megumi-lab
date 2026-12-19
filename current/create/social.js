@@ -1,7 +1,7 @@
 import {esc as e,poses} from './model.js'
 
 export const verbs={ask:'请求',yes:'同意',no:'拒绝',hold:'待确认',finish:'收尾',task:'发信',offer:'报价',take:'接受报价',pass:'谢绝报价',loan:'申请授权'}
-function sources(d){
+export function sources(d){
  return d.actions.flatMap(a=>{
    const kinds=a.kind==='ask'?['ask','yes','no',...(a.hold?['hold']:[]),...(a.follow?['finish']:[])]:
     a.kind==='task'?(a.directed||a.public?['task']:[]):a.offer?['offer','take','pass']:['loan']

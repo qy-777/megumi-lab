@@ -35,6 +35,31 @@ const base=process.argv[2]+'night/preview/create/'
   assert(!/本人预计|planning|witnesses/.test(await p.innerText('body')))
   assert.match(await p.innerText('body'),/保存原始记录|资料价值.*9/)
   await p.screenshot({path:'build/checks/plan-end.png'})
+  const tide=base+'?demo=tide&mode='
+  for(const seat of ['r1','r2']){
+    await p.goto(tide+'play&auto=1&seat='+seat+'&sdk=2.0.0rc23&seed=0&hash=bd95968a6fbb646871db36b5c62d64a0adf25e86207681b387df8381d0d62614')
+    await p.waitForSelector('[data-tour=take]')
+    if(seat==='r1'){
+      await p.click('[data-tour="7"]')
+      await p.waitForSelector('#atlas')
+      assert.match(await p.innerText('body'),/小报/)
+    }else{
+      for(let i=1;i<=5;i++)await p.click('[data-tour="'+i+'"]')
+      await p.click('[data-tour=take]')
+      await p.waitForSelector('.pilot:not(:has([data-tour]))')
+      assert.match(await p.innerText('body'),/阿苇/)
+    }
+    await p.screenshot({path:'build/checks/tide-'+seat+'.png'})
+  }
+  await p.goto(tide+'edit')
+  await p.locator('[data-tab=people]').first().click()
+  const printer=p.locator('[data-care="1"]').first()
+  await printer.evaluate(x=>{for(let a=x.parentElement;a;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true})
+  await printer.click()
+  assert.equal(await p.inputValue('dialog [data-key=within]'),'2')
+  await p.click('dialog [data-act=unsee]')
+  assert.equal(await p.locator('dialog [data-key=within]').count(),0)
+  await p.click('dialog [data-act=cancel]')
   assert.deepEqual(errors,[])
   console.log('PASS mobile planner, diagnostics and delegation')
  }catch(err){console.error((await p.innerText('body')).slice(-440));throw err}

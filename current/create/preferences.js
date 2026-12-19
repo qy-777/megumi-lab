@@ -1,5 +1,5 @@
 import {esc as e,planning} from './model.js'
-import {verbs} from './social.js'
+import {verbs,sources} from './social.js'
 const key=x=>[x.kind,x.ref,x.peer].join(':')
 export function readProfile(row){
  const out={}
@@ -40,6 +40,11 @@ export function editPreferences(d,p,profile,apply,personal=false){
  const btn=(id,label)=>'<button data-act="'+id+'">'+label+'</button>'
  const optional=()=>u.filter(x=>!['energy','supply'].includes(x.kind))
  const label=x=>opts.find(([o])=>key(x)===key(o))?.[1]||'失效'
+ const evidence=sources(d)
+ function history(x){
+   if(personal||strategy!=='plan')return ''
+   return (x.history||[]).map((h,i)=>'<div data-h="'+i+'"><label>已见线索'+sel('signal',evidence.map((v,n)=>[n,v.label]),evidence.findIndex(v=>v.kind===h.kind&&v.action===h.action))+'</label><label>来自'+sel('sender',d.people.map(v=>[v.id,v.name]),h.source)+'</label><label>最近几步'+number('within',h.within??d.rounds)+'</label><small>至少 '+e(h.min??1)+' 次'+(h.max!=null?'，至多 '+e(h.max)+' 次':'')+'</small>'+btn('unsee','移除线索')+'</div>').join('')+(evidence.length&&peers.length?btn('see','＋ 收到指定消息后再考虑'):'')
+ }
  const actionIndex=x=>stages.findIndex(([k,a])=>x.kind===k&&x.action===a)
  function draw(){
    box.innerHTML='<h2>'+e(p.name)+' · 在乎什么</h2><p>只按本人实际可见的结果加权。拿到一张票才多一张，发请求或对方口头同意不算。负数代表希望更少。与达标条件分开。</p>'+
@@ -50,10 +55,10 @@ export function editPreferences(d,p,profile,apply,personal=false){
     f.map((x,i)=>'<section data-f="'+i+'" class="policy">'+sel('stage',stages.map((v,j)=>[j,v[2]]),actionIndex(x))+
      (stages[actionIndex(x)]?.[3]?sel('peer',[[-1,'对任何人 · 一条通用预测'],...peers.map(q=>[q.id,q.name])],x.peer??-1):'')+
      (strategy==='plan'&&!personal?
-       ((x.peer>=0&&stages[actionIndex(x)]?.[3]?'<label>预计在哪儿遇见（不保证在场）'+sel('meetAt',[[-1,'不预判'],...d.places.map(v=>[v.id,v.name])],x.meetAt??-1)+'</label>':'')+
+       ((x.peer>=0&&['ask','task'].includes(x.kind)&&d.actions.find(a=>a.id===x.action)?.near?'<label>预计在哪儿遇见（不保证在场）'+sel('meetAt',[[-1,'不预判'],...d.places.map(v=>[v.id,v.name])],x.meetAt??-1)+'</label>':'')+
         (x.kind!=='move'?'<label>最多尝试次数（留空不限）<input data-key="attempts" type="number" min="1" value="'+e(x.attempts??'')+'"></label>':'')+
         '<small>尝试价值不代表对方同意。只试一次时，未回或被拒后改看其他选择。</small>'):'')+
-     x.changes.map((c,j)=>'<div data-c="'+j+'" class="grid"><label>'+e(label(c))+' 预计变化'+number('delta',c.delta)+'</label>'+btn('drop','移除变化')+'</div>').join('')+
+     history(x)+x.changes.map((c,j)=>'<div data-c="'+j+'" class="grid"><label>'+e(label(c))+' 预计变化'+number('delta',c.delta)+'</label>'+btn('drop','移除变化')+'</div>').join('')+
      sel('extra',[['','＋ 加一种变化'],...optional().filter(z=>!x.changes.some(c=>key(c)===key(z))).map(z=>[key(z),label(z)])],'')+btn('delete','删预测')+'</section>').join('')+
     (stages.length?btn('forecast','＋ 添加预测'):'')+
     (!personal?'<p>复制后仍可逐人调整。指定对象的预测和关系不能批量复制。</p>'+btn('all','应用给所有人'):'')+
@@ -63,6 +68,10 @@ export function editPreferences(d,p,profile,apply,personal=false){
  const indices=t=>[+t.closest('[data-u]')?.dataset.u,+t.closest('[data-f]')?.dataset.f,+t.closest('[data-c]')?.dataset.c]
  box.oninput=({target:t})=>{
    const [i,j,k]=indices(t),v=t.value,x=f[j],field=t.dataset.key
+   const h=x?.history?.[+t.closest('[data-h]')?.dataset.h]
+   if(h&&field==='signal'){h.kind=evidence[+v].kind;h.action=evidence[+v].action}
+   if(h&&field==='sender')h.source=+v
+   if(h&&field==='within')h.within=+v
    if(field==='strategy'){strategy=v;draw();return}
    if(field==='horizon')horizon=t.valueAsNumber
    if(field==='attempts'){if(v==='')delete x.attempts;else x.attempts=t.valueAsNumber}
@@ -80,6 +89,8 @@ export function editPreferences(d,p,profile,apply,personal=false){
  box.onclick=({target:t})=>{
    const [i,j,k]=indices(t),op=t.dataset.act
    if(!op)return
+   if(op==='see'){const {action,kind}=evidence[0];(f[j].history??=[]).push({action,kind,source:peers[0].id,within:Math.min(2,d.rounds)});return draw()}
+   if(op==='unsee'){f[j].history.splice(+t.closest('[data-h]').dataset.h,1);if(!f[j].history.length)delete f[j].history;return draw()}
    if(op==='cancel')return box.close()
    if(op==='add'){
      const next=opts.find(([q])=>!u.some(x=>key(x)===key(q)))
