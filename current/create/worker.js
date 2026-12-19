@@ -46,10 +46,12 @@ async def respond(raw):
         job=json.loads(raw)
         if job.get("study") is True:
             from worldkit_audit import audit
+            from megumi.worldkit import streams_for
             try:
                 report=await audit(job["d"],job["spec"])
                 for row in report["runs"]:
-                    if not row["ok"]:continue
+                    if not row["ok"] or row.get("masterSeed")!=17:continue
+                    if row.get("streams")!=streams_for(job["d"],row["seed"]):continue
                     witness=report["witnesses"][row["witness"]]
                     actor=witness["names"].index(job["spec"]["role"])
                     own={t:ids for t,i,ids in witness["wire"]["actions"] if i==actor}

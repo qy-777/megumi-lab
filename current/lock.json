@@ -8,8 +8,8 @@
     "capabilities.json": "8acc5791f021b87c8f2f96786940e6f4b3277ac781a42146d52d95e85842d25c",
     "megumi_engine-2.0.0rc22-py3-none-any.whl": "49aa55c9d446d8033245c3d67aae836986ea9f6507d5e50027971ddbbf3c29b8"
   },
-  "audit": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1/worldkit-audit-1.zip",
-  "auditSha256": "5d7d6a4e114f231b860eea0d8102b41060f17c1280e86e25f8c41674691c5288",
+  "audit": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.0.1/worldkit-audit-1.0.1.zip",
+  "auditSha256": "1e9ca2b15662b9e400a3cf0ef53cc42b01531a7ea29455b8a63d9b69e6b28f53",
   "py": {
     "annotated_types-0.7.0-py3-none-any.whl": "107c6d0a31af3ce347cad1990976cca76373de2ef51dfbffff84fe10cb7b2c19",
     "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl": "6eaab6a7bb658d71ebe702911a3deab715323642462eb41b65565ca6a7cc23f1",

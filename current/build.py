@@ -41,7 +41,7 @@ def workshop(target, manifest, spec):
             shutil.copyfile(file, create / file.name)
     for file in ("author.py","tiled.py"):
         shutil.copyfile(HERE / "creator-kit" / file, create / file)
-    with zipfile.ZipFile(CACHE / "audit.zip") as z:
+    with zipfile.ZipFile(CACHE / LOCK["audit"].split("/")[-1]) as z:
         (create / "worldkit_audit.py").write_bytes(z.read("worldkit_audit.py"))
     shutil.copyfile(HERE / "shell.css", target / "shell.css")
     py = preview / "py"
@@ -120,7 +120,7 @@ def author(manifest, spec):
     write(KIT / "capabilities.json", dict(sdk=VERSION, format=declared["format"],
         instructions="START_HERE.md", contract="worldkit.spec.json",
         **{k:spec[k] for k in ("capabilities","counts","extended","channels","routeWindows","exchangeLottery")}))
-    with zipfile.ZipFile(CACHE / "audit.zip") as z:
+    with zipfile.ZipFile(CACHE / LOCK["audit"].split("/")[-1]) as z:
         for name in ("README.md","worldkit_audit.py","checks.json","world.json","summary.example.json"):
             z.extract(name, KIT / "audit")
     create = workshop(KIT / "workshop", manifest, spec)
@@ -153,6 +153,11 @@ def portable():
     subprocess.run(pip+["--no-index",str(CACHE/WHEEL)],check=True)
     for path in dest.glob("*.dist-info/direct_url.json"):
         path.unlink()
+    # pip-generated command shims embed the build interpreter path.
+    for folder in ("bin","Scripts"):
+        for path in (dest / folder).glob("*"):
+            if path.is_file():
+                path.unlink()
     for path in KIT.rglob("*"):
         if path.is_file():
             check(path.suffix not in (".pyc",".env",".log") and str(ROOT).encode() not in path.read_bytes(), path)

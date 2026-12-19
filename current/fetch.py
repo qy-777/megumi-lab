@@ -47,7 +47,7 @@ def fetch(row):
 def prepare():
     CACHE.mkdir(parents=True, exist_ok=True)
     rows = [(name, LOCK["source"] + name, sha) for name, sha in LOCK["files"].items()]
-    rows += [("audit.zip", LOCK["audit"], LOCK["auditSha256"]),
+    rows += [(LOCK["audit"].split("/")[-1], LOCK["audit"], LOCK["auditSha256"]),
              ("python.zip", LOCK["python"], LOCK["pythonSha256"])]
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(fetch, rows))

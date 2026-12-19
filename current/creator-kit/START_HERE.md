@@ -10,6 +10,10 @@ $p = ".\runtime\python.exe"
 & $p kit.py expect examples/signal --file examples/signal.expect.json
 ~~~
 
+## 抽样前先确定变的是哪一项
+
+游戏开局变化时物理主种仍为 17。不要把 56 个开局当成 56 次独立察觉试验。要观察察觉差异，使用「只换物理主种」，核对每局实际发出、只见接触与内容送达。详见 [多局验真](AUDIT.md)。
+
 ## 多人演出与结果核验
 - 新字段见 FIELDS.md 开头。运行 explore 查看 seats 的每席 initial、changes、final，含 goods、supply；这些只给作者。关键结果仍需 evidence 和 expect。
 - 与 world.zip 并列放可选 dialogue.json，格式 {"lines":[{"speaker":3,"action":8,"kind":"yes","texts":["我来。","换我来。"]}]}。speaker 是观察到的发送者，action 是收到的行动 ID，kind 选 ask/yes/no/hold/finish/task/offer/take/pass，每组唯一，最多 32 句、每句 250 字。按此人此类消息在本席此前出现的次数轮换，没收到内容就没有对白。勿代替收据。套件源码不需要改。

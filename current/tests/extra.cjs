@@ -7,6 +7,9 @@ const root=process.argv[2]||'http://127.0.0.1:1943/', url=root+'night/preview/cr
  await p.goto(root)
  const scripts=await p.evaluate(()=>performance.getEntriesByType('resource').map(x=>x.name))
  assert(!scripts.some(s=>/wasm|pyodide|engine/.test(s)))
+ await p.goto(url+'?demo=a&mode=play&seed=999')
+ await p.getByText(/挑战版本或开局号不匹配/).first().waitFor()
+ assert.equal(await p.locator('.theatre').count(),0)
  await p.goto(url)
  await p.click('[data-do=new]')
  await p.fill('[data-field=title]','第三份独立模板')
@@ -25,6 +28,12 @@ const root=process.argv[2]||'http://127.0.0.1:1943/', url=root+'night/preview/cr
  console.log((await p.innerText('#authorAudit [role=status]')).slice(0,300))
  assert.match(await p.innerText('#authorAudit [role=status]'),/完成 1 . 2，失败 1/)
  assert.match(await p.innerText('#authorAudit [role=status]'),/改选验证 · 有效 0 . 1，失败 1/)
+ await p.fill('#auditSpec','')
+ await p.selectOption('#sampleKind','master')
+ await p.click('#runAudit')
+ await p.waitForSelector('#report')
+ assert.equal(await p.locator('[data-view-run]').count(),0)
+ assert.match(await p.innerText('#authorAudit [role=status]'),/初始化 固定 0/)
  for(const [demo,n] of [['a',6],['b',7]]){
  for(let i=0;i<n;i++){
  await p.goto(url+'?demo='+demo+'&mode=play&seat=r'+i)
