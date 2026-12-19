@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 
 PIN = json.loads(Path(__file__).with_name("showcase.lock.json").read_bytes())
 SEASON = json.loads(Path(__file__).with_name("season.lock.json").read_bytes())
+NIGHT = json.loads(Path(__file__).with_name("night.lock.json").read_bytes())
 ASSET = "https://github.com/qy-777/megumi-lab/releases/download/" + PIN["tag"] + "/showcase.zip"
 
 
@@ -45,7 +46,7 @@ def stage(dist, raw, pin=PIN, section="showcase"):
             p = PurePosixPath(name)
             if (p.is_absolute() or ".." in p.parts or "\\" in name or ":" in name
                     or not (name in {"index.html", "shell.css"}
-                            or (section == "season" and name in {"cover-a.webp", "cover-b.webp"})
+                            or (section in {"season", "night"} and name in {"cover-a.webp", "cover-b.webp"})
                             or name.startswith(("preview/create/", "preview/engine/")))):
                 raise ValueError("invalid asset path")
         target.mkdir()
@@ -64,3 +65,5 @@ if __name__ == "__main__":
     stage(Path("dist"), Path(sys.argv[1]).read_bytes() if len(sys.argv) > 1 else fetch())
     url = "https://github.com/qy-777/megumi-lab/releases/download/" + SEASON["tag"] + "/season.zip"
     stage(Path("dist"), Path(sys.argv[2]).read_bytes() if len(sys.argv) > 2 else fetch(url), SEASON, "season")
+    url = "https://github.com/qy-777/megumi-lab/releases/download/" + NIGHT["tag"] + "/night.zip"
+    stage(Path("dist"), Path(sys.argv[3]).read_bytes() if len(sys.argv) > 3 else fetch(url), NIGHT, "night")
