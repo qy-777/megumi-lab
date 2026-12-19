@@ -67,3 +67,12 @@ if __name__ == "__main__":
     stage(Path("dist"), Path(sys.argv[2]).read_bytes() if len(sys.argv) > 2 else fetch(url), SEASON, "season")
     url = "https://github.com/qy-777/megumi-lab/releases/download/" + NIGHT["tag"] + "/night.zip"
     stage(Path("dist"), Path(sys.argv[3]).read_bytes() if len(sys.argv) > 3 else fetch(url), NIGHT, "night")
+
+    home = Path("dist/index.html")
+    shutil.copyfile(home, home.with_name("legacy.html"))
+    template = Path("dist/night/index.html").read_text(encoding="utf8")
+    if template.count("<!--root-->") != 1:
+        raise ValueError("missing root marker")
+    header = ('<script>if(location.hash||new URLSearchParams(location.search).has("view"))'
+              'location.replace("./legacy.html"+location.search+location.hash)</script><base href="./night/">')
+    home.write_text(template.replace("<!--root-->", header), encoding="utf8")

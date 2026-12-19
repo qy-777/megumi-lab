@@ -1,6 +1,6 @@
 {
-  "tag": "lab-night-rc22-e2620d14ff",
-  "sha256": "e2620d14ffeb5075ea84b031694dd9df604234f27f2fba3fd1a46d32b830d093",
+  "tag": "lab-unified-rc22-1a03c699a1",
+  "sha256": "1a03c699a1efaf52ef54bdcb22de7912c741c35d317abaeee72df7df510ab1bd",
   "dependencies": {
     "annotated_types-0.7.0-py3-none-any.whl": "107c6d0a31af3ce347cad1990976cca76373de2ef51dfbffff84fe10cb7b2c19",
     "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl": "6eaab6a7bb658d71ebe702911a3deab715323642462eb41b65565ca6a7cc23f1",
