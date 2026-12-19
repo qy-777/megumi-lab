@@ -1,0 +1,58 @@
+{
+  "people": [
+    {
+      "id": 0,
+      "name": "采样车",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "去山顶需要留两格电，先校准再保存。也可以只留摘要。",
+      "energy": 4,
+      "goal": 9,
+      "mode": "task",
+      "chance": 100,
+      "normal": "愿意帮忙",
+      "other": "另有安排",
+      "strategy": "plan",
+      "rules": [],
+      "horizon": 4,
+      "utility": [
+        {
+          "kind": "score",
+          "weight": 1
+        },
+        {
+          "kind": "energy",
+          "weight": 1
+        }
+      ],
+      "forecasts": [
+        {
+          "kind": "task",
+          "action": 10,
+          "changes": []
+        },
+        {
+          "kind": "task",
+          "action": 11,
+          "changes": [
+            {
+              "kind": "score",
+              "delta": 9
+            }
+          ]
+        },
+        {
+          "kind": "task",
+          "action": 12,
+          "changes": [
+            {
+              "kind": "score",
+              "delta": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

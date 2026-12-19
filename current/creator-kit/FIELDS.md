@@ -1,10 +1,10 @@
-# Lab 创作字段 · 2.0.0rc22
+# Lab 创作字段 · 2.0.0rc23
 
 - 环境条件 environment:[{"id":1,"chance":60}]。直接行动 hiddenEnv:1 绑定真实结果，不能作菜单提示。done 检查本人已完成动作（例如递出卡片）；history 检查本人实际收到的内容（例如对方答应）。ack 只适用于本人可发起、带 hiddenEnv 或有效 hiddenBy 的即时 task，ref 是该行动的稳定 ID，value 是累计成功次数门槛，不能证明对方收到。请用 evidence 核对。规则 history:[{"kind":"no","action":3,"source":2,"within":6,"min":1}] 表示本席最近六步确实收到过拒绝，max:0 表示未见，不能断言未发生。放在 people[].rules[] 内，规则总量交由 SDK 工作量门禁。
 - 世界可选 reveal:{"activity":[0,1],"messages":[{"from":0,"to":1,"action":3}]}。activity 终局授权公开这些席的活动名称，不含私有目标。messages 只揭晓列出的具体发送→接收→行动，反向另列。curtain 只揭晓地点。公开改编包本身包含完整剧本，不要写真实秘密。
 
 
-具体类型、上下界、枚举、必填项以 project.schema.json 为准，引用和特殊限制再过 check。建议复制最近的样例对象后修改。省略无关扩展，不用 null。ID 在各自集合内唯一。单文件根为 type=project、runtime=2.0.0rc22 和 world。模块没有这层包装。
+具体类型、上下界、枚举、必填项以 project.schema.json 为准，引用和特殊限制再过 check。建议复制最近的样例对象后修改。省略无关扩展，不用 null。ID 在各自集合内唯一。规划策略参见 [PLANNING.md](PLANNING.md)，字段 strategy、horizon、utility、forecasts、meetAt 和 attempts。单文件根为 type=project、runtime=2.0.0rc23 和 world。模块没有这层包装。
 
 ## 开局和时间
 - world.format 固定 megumi-lab-creator/2。title 标题、intro 公共开场、seat 试玩接管的角色 id、curtain 终局可揭晓路线的角色 id 列表。resource 和 unit 是主预算、进度的显示名。completionLayout=dense 仅用于旧档。

@@ -28,7 +28,7 @@ export function advise(d,frame,picks,planMenu,game){
  const title=x=>e(labels.get(x.id)||'等待')
  const row=x=>'<li><b>'+title(x)+'</b> · '+e(d.resource)+' −'+x.cost+' · '+(value(x)==null?'未估值':'预计变化 '+value(x))+'</li>'
  slot.innerHTML='<p>帮 '+e(p.name)+' · '+e(goalText(d,p,profile))+'</p><button data-personal="1">修改本局偏好与预测</button>'+
-  (!picks.length?'<button data-do="policyStep" class="assist">按'+e(p.name)+'的原策略代打本步 · '+(p.strategy==='utility'?'本人估值':'规则与默认行为')+'</button>':'')+
+  (!picks.length?'<button data-do="policyStep" class="assist">按'+e(p.name)+'的原策略代打本步 · '+(p.strategy==='plan'?'多步规划':p.strategy==='utility'?'本人估值':'规则与默认行为')+'</button>':'')+
   '<p>另外委托一项 · 不替换角色原策略</p><div class="row">'+[['utility','按正向估值'],['save','非等待中最省'+d.resource],['reply','明确同意请求']].map(([id,t])=>'<button data-guideby="'+id+'" class="'+(mode===id?'selected':'')+'">'+e(t)+'</button>').join('')+'</div>'+
   '<small>作者预测不是收据，硬成本已计入估值。单项建议同分按菜单顺序，自动角色同分可抽取。长期结果未知。</small>'+
   (!mode?'先选一条命名规则才可委托。':!next?'没有符合此规则的建议，请自己决定。':'')+

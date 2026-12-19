@@ -1,0 +1,39 @@
+{
+  "people": [
+    {
+      "id": 0,
+      "name": "钟叔",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "趁码头还亮着灯，核一遍旧报的字样。",
+      "energy": 12,
+      "goal": 1,
+      "mode": "task",
+      "chance": 100,
+      "normal": "有空",
+      "other": "忙碌",
+      "strategy": "plan",
+      "rules": [],
+      "utility": [
+        {
+          "kind": "score",
+          "weight": 1
+        }
+      ],
+      "horizon": 2,
+      "forecasts": [
+        {
+          "kind": "task",
+          "action": 30,
+          "changes": [
+            {
+              "kind": "score",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

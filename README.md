@@ -1,4 +1,16 @@
-# MEGUMI Lab · 社会模拟沙盒
+# MEGUMI Lab
+
+[进入世界](https://qy-777.github.io/megumi-lab/) · [工坊](https://qy-777.github.io/megumi-lab/night/preview/create/) · [我的作品](https://qy-777.github.io/megumi-lab/night/preview/create/?mine=1)
+
+给作者与 AI 的入口是 [Creator Kit](https://github.com/qy-777/megumi-lab/releases/download/lab-kit-rc23-stable1/Creator-Kit.zip)。解压后先读 START_HERE.md。作者无需从源码安装 SDK。旧版 [Audit1](https://github.com/qy-777/megumi-lab/releases/tag/lab-creator-audit-1) 仍保留，旧工程请按 [接力改稿](current/creator-kit/TEAM.md) 重新验真。
+
+- [中文快速上手](current/creator-kit/START_HERE.md) · [多步规划](current/creator-kit/PLANNING.md) · [多人改稿](current/creator-kit/TEAM.md) · [重复试跑](current/creator-kit/AUDIT.md)
+- [当前源码与构建流程](current/README.md) · [SDK 锁](current/lock.json)
+
+## 历史版本与保留的深链接
+
+以下是旧版入口和历史实验说明。现行工坊仅维护 current 目录。
+ · 社会模拟沙盒
 
 [打开网页](https://qy-777.github.io/megumi-lab/) · [引擎仓库](https://github.com/qy-777/megumi) · [MEGUMI 项目家族](https://github.com/topics/megumi-simulation) · [下载渡轮世界](lab/dispatch.yaml)
 

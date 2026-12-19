@@ -10,7 +10,7 @@ import urllib.request
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LOCK = json.loads((HERE / "lock.json").read_bytes())
-CACHE = ROOT / "vendor/current"
+CACHE = ROOT / "vendor/current" / LOCK["version"]
 VERSION = LOCK["version"]
 
 

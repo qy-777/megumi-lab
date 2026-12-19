@@ -1,0 +1,79 @@
+{
+  "people": [
+    {
+      "id": 1,
+      "name": "阿苇",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "今天要印满十二份。感光片能印码头告示，也能装成海报版。收到师傅谢绝的回话后，可以把版改印成掌心小报。",
+      "energy": 12,
+      "goal": 12,
+      "mode": "task",
+      "chance": 100,
+      "normal": "有空",
+      "other": "忙碌",
+      "strategy": "plan",
+      "rules": [],
+      "horizon": 7,
+      "utility": [
+        {
+          "kind": "score",
+          "weight": 1
+        },
+        {
+          "kind": "energy",
+          "weight": 1
+        }
+      ],
+      "forecasts": [
+        {
+          "kind": "task",
+          "action": 20,
+          "changes": [
+            {
+              "kind": "score",
+              "delta": 4
+            }
+          ]
+        },
+        {
+          "kind": "task",
+          "action": 21,
+          "changes": []
+        },
+        {
+          "kind": "ask",
+          "action": 22,
+          "changes": [
+            {
+              "kind": "score",
+              "delta": 12
+            }
+          ],
+          "peer": 2,
+          "meetAt": 1,
+          "attempts": 1
+        },
+        {
+          "kind": "task",
+          "action": 23,
+          "changes": [
+            {
+              "kind": "score",
+              "delta": 3
+            }
+          ],
+          "history": [
+            {
+              "kind": "no",
+              "action": 22,
+              "source": 2,
+              "within": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

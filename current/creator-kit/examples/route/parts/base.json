@@ -1,0 +1,10 @@
+{
+  "format": "megumi-lab-creator/2",
+  "title": "雪线前的采样车",
+  "intro": "日落前只能用剩余电力抢救一份记录。直达山顶要耗三格电，旧轨道绕路只耗两格。留在站里也能保存摘要。",
+  "rounds": 4,
+  "travel": 1,
+  "resource": "电量",
+  "unit": "资料价值",
+  "seat": 0
+}

@@ -8,7 +8,7 @@ from megumi.worldkit import (evidence_for, relation_events_for, assemble_project
                              compile_world, policies_for, streams_for)
 from megumi import history_fingerprint
 
-RUNTIME = '2.0.0rc22'
+RUNTIME = '2.0.0rc23'
 MANIFEST = 'manifest.json'
 GROUPS = ('people','places','actions','meters','stock','relations','routes','environment')
 
@@ -206,6 +206,25 @@ def _report(d,role,turn,origins,w,names,menu,signals,policies,s,view,selected):
         row=dict(kind=a['kind'],target=a['peer'],ref=a['index'] if a['kind']=='move' else d['actions'][a['index']]['id'])
         if 'quantity' in a:row['quantity']=a['quantity']
         return row
+    def label(key):
+        item=chosen(key)
+        k=item['kind']
+        if k=='idle':return '等待'
+        if k=='move':
+            dest=next((p['name'] for p in d['places'] if p['id']==item.get('ref')),str(item.get('ref')))
+            return '前往'+dest
+        a=next((x for x in d['actions'] if x['id']==item.get('ref')),None)
+        if not a:return key
+        peer=item.get('target')
+        to=' → '+d['people'][names.index(peer)]['name'] if peer in names else ''
+        verb={'ask':'请求','yes':'答复','no':'答复','task':'执行','finish':'收尾',
+              'offer':'提出','take':'接受','pass':'放弃','hold':'待定','withdraw':'撤回','pay':'支付'}.get(k,k)
+        text=a.get(k) if k in ('yes','no','hold') else None
+        return verb+'「'+a['name']+'」'+to+('：'+text if isinstance(text,str) and text else '')
+    planning=reports.get('planning') or {}
+    keys=list(reports.get('legal',[]))+list(selected)+[x['id'] for x in planning.get('path',[]) if x.get('id')]
+    keys.extend(key for row in reports.get('passes',[]) for key in row.get('legal',[]) if isinstance(key,str))
+    labels={key:label(key) for key in dict.fromkeys(keys)}
     receipts=[r for r in after.exchange_receipts or [] if r['step']==turn-1]
     def transfer(row):
         # Same public exchange key convention as the existing Lab seat adapter.
@@ -227,7 +246,7 @@ def _report(d,role,turn,origins,w,names,menu,signals,policies,s,view,selected):
                 relationEvents=[item for item in relation_events_for(d,names,signals,after)
                                 if item['turn']==turn-1],
                 payments=[r.model_dump(mode='json') for r in after.commitment_receipts or []],
-                location=locate(path),selected=selected,decision=reports,
+                location=locate(path),selected=selected,labels=labels,decision=reports,
                 rules=[dict(source=locate(path+'.rules.'+str(i)),rule=r)
                        for i,r in enumerate(person.get('rules',[]))],
                 observations=list(view.info.observations),trace=policies[role].trace.get(turn-1))

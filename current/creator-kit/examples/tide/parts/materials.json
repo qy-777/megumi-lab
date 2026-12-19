@@ -1,0 +1,22 @@
+{
+  "stock": [
+    {
+      "id": 1,
+      "name": "感光片",
+      "type": "supply",
+      "start": {
+        "r1": 1
+      },
+      "target": {}
+    },
+    {
+      "id": 2,
+      "name": "油墨包",
+      "type": "supply",
+      "start": {
+        "r1": 2
+      },
+      "target": {}
+    }
+  ]
+}

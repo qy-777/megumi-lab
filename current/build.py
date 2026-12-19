@@ -65,11 +65,18 @@ def workshop(target, manifest, spec):
 
 def index(create, spec):
     profile = {k:spec[k] for k in ("capabilities","counts","extended")}
-    profile["verified"] = dict(conditions="condition" in spec and "condition" in spec["fields"]["actions"]["optional"],
+    profile["verified"] = dict(planning=spec["capabilities"].get("planning") is True,conditions="condition" in spec and "condition" in spec["fields"]["actions"]["optional"],
                                refill="refill" in spec["fields"]["cycle"]["optional"],
                                pledges="pledge" in spec["actionKinds"], trades="deal" in spec["actionKinds"])
     write(create / "build.json", dict(version=VERSION, author=profile, manifest=LOCK["files"]["manifest.json"],
          files={p.name:digest(p.read_bytes()) for p in sorted(create.iterdir()) if p.is_file() and p.name!="build.json"}))
+
+
+def stage_route(demos,name="route"):
+    file = demos / (name+".json")
+    subprocess.run([sys.executable,"-B","kit.py","join","examples/"+name,str(file)],cwd=KIT,check=True)
+    raw = file.read_bytes()
+    return dict(live=True,title=json.loads(raw)["world"]["title"],id=name,sha256=digest(raw))
 
 
 def site(manifest, spec):
@@ -82,15 +89,23 @@ def site(manifest, spec):
     demos = create / "demos"
     demos.mkdir()
     shutil.copyfile(HERE / "create/demos/index.json", demos / "index.json")
-    for item in json.loads((demos / "index.json").read_bytes()):
+    catalog = json.loads((demos / "index.json").read_bytes())
+    for item in catalog:
         file = item["id"] + ".json"
         raw = (HERE / "create/demos" / file).read_bytes()
         check(Path(file).name == file and digest(raw) == item["sha256"], file)
         (demos / file).write_bytes(raw)
-        d = json.loads(raw)["world"]
+        source = json.loads(raw)
+        if source["runtime"] != VERSION:
+            check(source["runtime"]=="2.0.0rc22", "unknown historical project")
+            item["sourceVersion"]=source["runtime"]
+        d = source["world"]
         cast = "".join('<option value="r%d"%s>%s</option>' % (
             p["id"], " selected" if p["id"]==d["seat"] else "", html.escape(p["name"])) for p in d["people"])
         page = page.replace("<!--cast-"+item["id"]+"-->", cast)
+    if "horizon" in spec["fields"]["people"]["optional"]:
+        catalog.extend(stage_route(demos,k) for k in ("route","tide"))
+    write(demos / "index.json", catalog)
     check(page.count("<!--root-->")==1 and "<!--cast-" not in page, "landing page markers")
     (night / "index.html").write_text(page, encoding="utf8")
     home = DIST / "index.html"
@@ -103,6 +118,7 @@ def site(manifest, spec):
 def author(manifest, spec):
     shutil.copytree(HERE / "creator-kit", KIT, ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
     write(KIT / "worldkit.spec.json", spec)
+    check(json.loads((KIT / "project.schema.json").read_bytes())["properties"]["runtime"]["const"]==VERSION,"Author schema version")
     schema = json.loads((KIT / "project.schema.json").read_bytes())
     module = schema["$defs"]["world"].copy()
     del module["required"]
@@ -119,7 +135,7 @@ def author(manifest, spec):
     declared=json.loads((CACHE / "capabilities.json").read_bytes())
     write(KIT / "capabilities.json", dict(sdk=VERSION, format=declared["format"],
         instructions="START_HERE.md", contract="worldkit.spec.json",
-        **{k:spec[k] for k in ("capabilities","counts","extended","channels","routeWindows","exchangeLottery")}))
+        **{k:spec[k] for k in ("capabilities","counts","extended","channels","routeWindows","exchangeLottery","planning")}))
     with zipfile.ZipFile(CACHE / LOCK["audit"].split("/")[-1]) as z:
         for name in ("README.md","worldkit_audit.py","checks.json","world.json","summary.example.json"):
             z.extract(name, KIT / "audit")
@@ -137,6 +153,8 @@ def author(manifest, spec):
         subprocess.run([sys.executable,"-B","kit.py","join","examples/"+name,str(file)], cwd=KIT, check=True)
         raw = file.read_bytes()
         rows.append(dict(live=True,title=json.loads(raw)["world"]["title"],id=name,sha256=digest(raw)))
+    if "horizon" in spec["fields"]["people"]["optional"]:
+        rows[:0]=[stage_route(demos,k) for k in ("route","tide")]
     write(demos / "index.json", rows)
     subprocess.run([sys.executable,"-B","kit.py","join","examples/studio",str(OUTPUT/"checks/third.json")],cwd=KIT,check=True)
 
@@ -168,8 +186,8 @@ def portable():
 if __name__ == "__main__":
     manifest, spec = verify()
     (OUTPUT / "checks").mkdir(exist_ok=True, parents=True)
+    author(manifest, spec)
     if "--kit-only" not in sys.argv:
         site(manifest, spec)
-    author(manifest, spec)
     if "--zip" in sys.argv:
         portable()

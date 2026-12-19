@@ -29,7 +29,7 @@ export function tools(app,d,layout,run,update,adopt){
  ['firstStep','lastStep'].map((key,j)=>'<label>'+(j?'最晚出发':'最早出发')+'<input type="number" min="1" max="'+d.rounds+'" data-time="'+key+'" placeholder="'+(j?d.rounds:1)+'" value="'+esc(r[key]??'')+'"></label>').join('')+'</div>'+
  d.people.map(p=>'<label class="inline"><input type="checkbox" value="'+p.id+'" '+(!r.travelers||r.travelers.includes(p.id)?'checked':'')+'>'+esc(p.name)+'</label>').join('')+'</details>').join('')+
  '<button type="button" id="applyRoads">检查并应用路段修改</button><p role="alert"></p></details>':'')+
- '<h3>全自动试跑（不含刚才的玩家操作）</h3><p>从开局重新执行所有角色策略。即使开局号相同，玩家选择不同也会改变结果。</p><div class="row"><select aria-label="观察角色">'+d.people.map(p=>'<option value="r'+Number(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select><label>开局号 <input id="probeSeed" type="number" min="0" max="4294967295" value="0"></label><label>第几步 <input id="probeTurn" type="number" min="1" max="'+Number(d.rounds)+'" value="1"></label><button type="button" id="debugRun">看规则命中</button></div><div role="status" style="overflow-wrap:anywhere"></div>'
+ '<h3>全自动试跑（不含刚才的玩家操作）</h3><p>从开局重新执行所有角色策略。即使开局号相同，玩家选择不同也会改变结果。</p><div class="row"><select aria-label="观察角色">'+d.people.map(p=>'<option value="r'+Number(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select><label>开局号 <input id="probeSeed" type="number" min="0" max="4294967295" value="0"></label><label>第几步 <input id="probeTurn" type="number" min="1" max="'+Number(d.rounds)+'" value="1"></label><button type="button" id="debugRun">看实际选择与规划</button></div><div role="status" style="overflow-wrap:anywhere"></div>'
  app.prepend(panel)
  const get=s=>panel.querySelector(s),out=get('[role=status]')
  const capabilities=document.createElement('details')
@@ -125,9 +125,19 @@ export function tools(app,d,layout,run,update,adopt){
   if(!Number.isInteger(seed)||seed<0||seed>=2**32)throw Error('请填写有效开局号')
   const {report:r}=await ask(run,{author:'debug',d,layout,role:get('[aria-label=观察角色]').value,seed,turn})
   const line=text=>{const p=document.createElement('p');p.textContent=text;out.append(p)}
-  line(r.name+' · 第 '+turn+' 步 · '+r.location.file+' · '+r.location.field+' · '+(r.active?r.selected.join(' + ')||'等待':'未轮到该席'))
-  for(const row of r.evidence)line('决策前已见 · 第 '+row.step+' 步 · '+row.sender+' · '+(row.action||'仅知接触')+' '+row.kind)
-  for(const row of r.delivered)line('本步结算后收到 · '+row.sender+' · '+(row.action||'只见往来')+' '+row.kind)
+  const action=id=>id==null?'本步不行动':r.labels?.[id]?r.labels[id]+' ('+id+')':id
+  const to=row=>{const target=d.people.find(p=>'r'+p.id===row.target);return target?' → '+target.name:''}
+  line(r.name+' · 第 '+turn+' 步 · '+r.location.file+' · '+r.location.field+' · '+(r.active?r.selected.map(action).join(' + ')||'等待':'未轮到该席'))
+  const plan=r.decision.planning
+  if(plan){
+    line('本人预计 · 向前看 '+plan.horizon+' 步，检查 '+plan.expanded+' 个节点。预估净值 '+(plan.estimate??'未知')+'，只执行当下决定。')
+    for(const item of plan.path||[])line('第 '+item.step+' 步 · '+action(item.id)+' · '+item.kind)
+    line('选策依据 · '+({chosen:'选择当前估值最高的可行首步',wait:'等待',no_positive:'没有正净值的可行计划'}[plan.reason]||plan.reason))
+    const limits={attempts:'部分目标已用尽尝试次数',history:'部分方案缺少本人收到的证据',unpriced:'部分行动未估值',future_gate_or_response:'部分未来条件或回应无法预知',transition_cap:'达到搜索上限，仅比较已找到的候选'}
+    if(plan.limits?.length)line('估算边界 · '+(Array.isArray(plan.limits)?plan.limits.map(k=>limits[k]||k).join('，'):plan.limits))
+  }
+  for(const row of r.evidence)line('决策前已见 · 第 '+row.step+' 步 · '+row.sender+to(row)+' · '+(row.action||'仅知接触')+' '+row.kind)
+  for(const row of r.delivered)line('本步结算后收到 · '+row.sender+to(row)+' · '+(row.action||'只见往来')+' '+row.kind)
   line('本人地点 · '+[r.before,r.after].map(v=>d.places.find(p=>p.id===v.location)?.name||'在途中').join(' → ')+' · '+d.resource+' '+r.before.energy+' → '+r.after.energy)
   for(const item of r.transfers){
    const name=id=>d.people.find(p=>p.id===id)?.name
@@ -136,7 +146,7 @@ export function tools(app,d,layout,run,update,adopt){
   }
   for(const [key,item] of Object.entries(r.afterGoods))line(item.name+' · '+r.beforeGoods[key].count+' → '+item.count)
   for(const [i,pass] of (r.decision.passes||[]).entries()){
-   line('选择 '+(i+1)+' · 可用 '+pass.legal.join('、'))
+   line('选择 '+(i+1)+' · 可用 '+pass.legal.map(action).join('、'))
    for(const row of pass.rules){
     const {source,rule}=r.rules[row.rule]
     line(source.file+' → '+source.field+' · '+rule.when+' → '+rule.kind+' '+(d.actions.find(x=>x.id===rule.action)?.name||'')+' · 优先级 '+row.priority+' · '+(labels[row.status]||row.status)+(row.failed?' · '+JSON.stringify(row.failed):''))

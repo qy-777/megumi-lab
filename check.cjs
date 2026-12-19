@@ -305,7 +305,9 @@ async function main(){
     assert.match(await page.locator('#outcome').innerText(),/3 分/)
     let heavy=0
     await page.route('**/preview/py/**',r=>{heavy++;return r.abort()})
-    await page.goto(preview.href)
+    // Before packaging /preview/ redirects to the historical home. Once composed,
+    // test that same document explicitly without redirecting to the new homepage.
+    await page.goto(process.argv[2]?.endsWith('/legacy.html')?process.argv[2]:preview.href)
     await page.selectOption('#stories','night-market')
     await page.locator('.start').first().click()
     await page.locator('[data-turn="0"]').waitFor()

@@ -1,0 +1,11 @@
+{
+  "format": "megumi-lab-creator/2",
+  "title": "最后一版潮声",
+  "intro": "渡船第三刻才开。码头的告示立等可取，海岛的旧报馆却有最后一台对开机。只有一张感光片，谁也不知道掌机师傅今晚是否要替班。",
+  "rounds": 7,
+  "travel": 1,
+  "resource": "工钱",
+  "unit": "印数",
+  "seat": 0,
+  "detection": 100
+}

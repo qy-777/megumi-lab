@@ -1,15 +1,15 @@
 {
-  "version": "2.0.0rc22",
-  "source": "https://github.com/qy-777/megumi/releases/download/engine-v2.0.0rc22/",
+  "version": "2.0.0rc23",
+  "source": "https://github.com/qy-777/megumi/releases/download/engine-v2.0.0rc23/",
   "files": {
-    "manifest.json": "030354785d94a42e83aa481abdd9226019ad009edb8341a6bc071ee3692f036a",
-    "browser-sdk.zip": "4e93ec7c825548f1171db1bcfe5f0b4692f2282a98bffb44827bd1322d970ec0",
-    "authoring_spec.json": "d13a3d961cdf01094b4a208e34d5ba24e466e0d2f9a7a2b4050856bf285f601c",
-    "capabilities.json": "8acc5791f021b87c8f2f96786940e6f4b3277ac781a42146d52d95e85842d25c",
-    "megumi_engine-2.0.0rc22-py3-none-any.whl": "49aa55c9d446d8033245c3d67aae836986ea9f6507d5e50027971ddbbf3c29b8"
+    "manifest.json": "1e48548c33e683b9f1ec2ce2b07395be755ff3c0c9492a1e57604f1c31802e8d",
+    "browser-sdk.zip": "d22cb9adf40ae65012a7c08b4ead6fc10f0d85ccc75a65b7d9ebdb431edb5b1c",
+    "authoring_spec.json": "2eb1b84b6d3f07eb02f53a9004ff3d44fa14cd17aa5f95db528c0b2513c8e6d1",
+    "capabilities.json": "e43f65e33937575f5571dcb0d25bc2547700cff8ec7c12b93c10625ca7c83336",
+    "megumi_engine-2.0.0rc23-py3-none-any.whl": "5c05926a1ea8322776aa85d720aace6e261ed515d9a31dfd597b1c31949a1177"
   },
-  "audit": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.0.1/worldkit-audit-1.0.1.zip",
-  "auditSha256": "1e9ca2b15662b9e400a3cf0ef53cc42b01531a7ea29455b8a63d9b69e6b28f53",
+  "audit": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.0.2/worldkit-audit-1.0.2.zip",
+  "auditSha256": "76c7667e96e6bb9ff1027ef3b9a649f943fc55dd5966b7f20248523e455c340b",
   "py": {
     "annotated_types-0.7.0-py3-none-any.whl": "107c6d0a31af3ce347cad1990976cca76373de2ef51dfbffff84fe10cb7b2c19",
     "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl": "6eaab6a7bb658d71ebe702911a3deab715323642462eb41b65565ca6a7cc23f1",

@@ -18,13 +18,18 @@ from author import (RUNTIME, MANIFEST, split, pack, unpack, checked, safe, dump,
 ROOT=Path(__file__).resolve().parent
 
 
-def load(path):
+def load(path, writing=False):
     if not path.is_dir():
         if path.stat().st_size>15*1024**2:raise ValueError('输入超过 15 MB')
         if path.suffix.lower()=='.zip':
             return unpack(path.read_bytes())
         try:doc=json.loads(path.read_bytes())
         except json.JSONDecodeError as err:raise ValueError(f'{path.name} · JSON 第 {err.lineno} 行第 {err.colno} 列 · {err.msg}') from err
+        if isinstance(doc,dict) and doc.get("type")=="project" and doc.get("runtime")=="2.0.0rc22" and RUNTIME!=doc["runtime"]:
+            doc["runtime"]=RUNTIME
+            print("旧工程按 "+RUNTIME+" 重新校验，保留原件。",file=sys.stderr)
+        if writing and doc.get("presentation"):
+            print("命令行输出只包含世界数据。外层台词与舞台请另存原工程。",file=sys.stderr)
         schema(doc,{})
         return split(doc['world'])
     files={}
@@ -111,7 +116,7 @@ def main():
     if args.command=='schemas':
         print(json.dumps({'json.schemas':[dict(fileMatch=[glob],url=(ROOT/(name+'.schema.json')).as_uri()) for name,glob in [('manifest','/manifest.json'),('module','/parts/**/*.json'),('project','/*.world.json')]]},ensure_ascii=False,indent=2))
         return
-    files=load(args.project)
+    files=load(args.project,writing=args.output is not None)
     if args.command=='replace':
         if not args.file or args.module not in files or args.module==MANIFEST:
             raise ValueError('需要 --module 清单内路径 和 --file 新模块文件')

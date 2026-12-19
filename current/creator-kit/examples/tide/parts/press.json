@@ -1,0 +1,154 @@
+{
+  "actions": [
+    {
+      "id": 20,
+      "name": "印码头告示",
+      "kind": "task",
+      "needs": [],
+      "deadline": 1,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        1
+      ],
+      "targets": [],
+      "place": 0,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 4,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "印码头告示",
+      "yes": "",
+      "no": "",
+      "finish": "",
+      "spend": {
+        "s1": 1,
+        "s2": 2
+      }
+    },
+    {
+      "id": 21,
+      "name": "装海报版",
+      "kind": "task",
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        1
+      ],
+      "targets": [],
+      "place": 0,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 0,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "装海报版",
+      "yes": "",
+      "no": "",
+      "finish": "",
+      "spend": {
+        "s1": 1
+      }
+    },
+    {
+      "id": 22,
+      "name": "合印潮声海报",
+      "kind": "ask",
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": 21,
+      "owners": [
+        1
+      ],
+      "targets": [
+        2
+      ],
+      "place": 1,
+      "near": true,
+      "public": false,
+      "cost": 1,
+      "gain": 12,
+      "price": 1,
+      "reward": 1,
+      "follow": false,
+      "say": "师傅，能一起上机吗？",
+      "yes": "空班，开机吧。",
+      "no": "我在替班，今天开不了机。",
+      "finish": "",
+      "spend": {
+        "s2": 1
+      }
+    },
+    {
+      "id": 23,
+      "name": "改印掌心小报",
+      "kind": "task",
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": 21,
+      "owners": [
+        1
+      ],
+      "targets": [],
+      "place": 1,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 3,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "改印掌心小报",
+      "yes": "",
+      "no": "",
+      "finish": "",
+      "spend": {
+        "s2": 1
+      }
+    },
+    {
+      "id": 30,
+      "name": "核旧报字样",
+      "kind": "task",
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [],
+      "place": 0,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 1,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "核旧报字样",
+      "yes": "",
+      "no": "",
+      "finish": ""
+    }
+  ]
+}

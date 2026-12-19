@@ -42,6 +42,12 @@ def architecture():
         assert (DEMO.parent/name).read_bytes()==(KIT/'workshop/preview/create'/name).read_bytes()
     assert not list(DIST.rglob('*.jsonl'))
     assert (DIST/'legacy.html').exists()
+    assert not list((DIST/'night').rglob('*.log'))
+    for file in (DIST/'night/preview/create').iterdir():
+        if file.is_file():
+            content=file.read_bytes().lower()
+            for token in (b'localhost',b'127.0.0.1',b'github_pat_',b'ghp_',b'c:/users',b'-----begin private',b'.megumi_runs',b'api_key'):
+                assert token not in content,file
     assert (DIST/'index.html').read_bytes().count(b'data-cast=') >= 2
 
 
@@ -57,6 +63,43 @@ def vectors():
         result=cli('run',project,'--seed',str(seed))
         assert result['fingerprint']==expected, result
         print(demo,seed,expected)
+
+
+def planning():
+    with TemporaryDirectory() as temp:
+        project=Path(temp)/"planning.world.json"
+        route=DEMO/"route.json"
+        sample=json.loads(route.read_bytes())
+        d=sample["world"]
+        assert d["people"][0]["strategy"]=="plan"
+        def evidence(file,t):
+            return cli('debug',file,'--seat','0','--turn',str(t),'--seed','0')
+        rows=[evidence(route,t) for t in range(1,5)]
+        assert [r['after']['location'] for r in rows]==[1,2,2,2]
+        assert rows[-1]['after']['score']==9 and rows[-1]['after']['energy']==0
+        assert rows[0]['decision']['planning']['path']
+        d['people'][0]['energy']=3
+        project.write_text(json.dumps(sample),encoding='utf8')
+        assert evidence(project,1)['submitted'][0]['ref']==12
+        for name in ['a','b']:
+            source=json.loads((DEMO/(name+'.json')).read_bytes())
+            world=source['world']
+            person=world['people'][0]
+            old=person.copy()
+            person.update(strategy='plan',horizon=4,utility=[{'kind':'score','weight':1},{'kind':'energy','weight':1}],
+                forecasts=[dict(kind='ask',action=next(x['id'] for x in world['actions'] if x['kind']=='ask' and
+                    (not x['owners'] or 0 in x['owners'])),changes=[{'kind':'score','delta':4}])])
+            project.write_text(json.dumps({k:source[k] for k in ['world','runtime','type']}),encoding='utf8')
+            result=evidence(project,1)
+            if name=='b':
+                assert result['decision']['reason']=='rule'
+                person['rules']=[]
+                project.write_text(json.dumps({k:source[k] for k in ['world','runtime','type']}),encoding='utf8')
+                result=evidence(project,1)
+            assert result['decision']['planning'] and result['submitted'][0]['kind']=='ask',result['selected']
+            assert cli('run',project)['steps']==world['rounds']
+            print('Planning derivative',name,result['labels'])
+            assert old['strategy']=='rules'
 
 
 def modules(url, document, directory):
@@ -89,7 +132,7 @@ def browsers():
                 modules(url,story,directory)
                 call(sys.executable,'-I','-B',KIT/'audit/worldkit_audit.py',KIT/'audit/world.json',
                      KIT/'audit/checks.json','--out',directory/'evidence')
-            for test in ['rename','audit','turns','unified','extra']:
+            for test in ['rename','audit','turns','unified','extra','planning','restart']:
                 call('node',HERE/(test+'.cjs'),url)
         finally:
             server.shutdown()
@@ -98,5 +141,7 @@ def browsers():
 if __name__=='__main__':
     if len(sys.argv)==1:
         architecture()
+        call(sys.executable,"-I",HERE/"resume.py")
         vectors()
+        planning()
     browsers()

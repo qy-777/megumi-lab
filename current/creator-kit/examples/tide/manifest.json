@@ -1,0 +1,13 @@
+{
+  "format": "megumi-worldkit/1",
+  "modules": [
+    "parts/stage.json",
+    "parts/cast.json",
+    "parts/printer.json",
+    "parts/partner.json",
+    "parts/harbor.json",
+    "parts/materials.json",
+    "parts/press.json",
+    "parts/channel.json"
+  ]
+}

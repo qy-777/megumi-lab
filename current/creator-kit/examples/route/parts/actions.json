@@ -1,0 +1,112 @@
+{
+  "actions": [
+    {
+      "name": "校准读头",
+      "kind": "task",
+      "id": 10,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [],
+      "place": 2,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 0,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "校准读头",
+      "yes": "",
+      "no": "",
+      "finish": ""
+    },
+    {
+      "name": "保存原始记录",
+      "kind": "task",
+      "id": 11,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": 10,
+      "owners": [
+        0
+      ],
+      "targets": [],
+      "place": 2,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 9,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "保存原始记录",
+      "yes": "",
+      "no": "",
+      "finish": ""
+    },
+    {
+      "name": "留存摘要",
+      "kind": "task",
+      "id": 12,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        0
+      ],
+      "targets": [],
+      "place": 0,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 3,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "留存摘要",
+      "yes": "",
+      "no": "",
+      "finish": ""
+    },
+    {
+      "name": "记录风速",
+      "kind": "task",
+      "id": 13,
+      "needs": [],
+      "deadline": 0,
+      "ownersTeam": "",
+      "targetsTeam": "",
+      "once": true,
+      "requires": -1,
+      "owners": [
+        1
+      ],
+      "targets": [],
+      "place": 0,
+      "near": false,
+      "public": false,
+      "cost": 1,
+      "gain": 1,
+      "price": 0,
+      "reward": 0,
+      "follow": false,
+      "say": "记录风速",
+      "yes": "",
+      "no": "",
+      "finish": ""
+    }
+  ]
+}

@@ -88,7 +88,7 @@ export function editor(d,tab,open,playing,trade,pacts){
    }else if(tab==='people'){
      hint=(x.team?x.team+' · ':'')+d.places.find(p=>p.id===x.start)?.name+' · '+x.energy+' '+d.resource
      fields=`<div class="pair">${photo(x)}<div>${input(k+'name','角色名称')}${input(k+'key','稳定身份 · 改编号时保留',{placeholder:'可自动生成'})}<button data-identities>补齐所有空白身份</button></div></div>${asset}${artEditor(x,id,open)}
-       <div class="row"><button data-care="${i}">在乎什么 · ${x.utility?.length||'未设'}</button><button data-behavior="${i}">怎么行动</button><button data-control="${i}">${d.seat===x.id?'由我操作':'由策略操作 · 换我接管'}</button></div>
+       <div class="row"><button data-care="${i}">${x.strategy==='plan'?'多步规划':'在乎什么'} · ${x.utility?.length||'未设'}</button><button data-behavior="${i}">怎么行动</button><button data-control="${i}">${d.seat===x.id?'由我操作':'由策略操作 · 换我接管'}</button></div>
        <button data-curtain="${x.id}" aria-pressed="${!!d.curtain?.includes(x.id)}">${d.curtain?.includes(x.id)?'✓ 已授权 · 点击取消':'未授权 · 点击允许'}终局公开本人路线</button><small>只在重放校验后显示经过的地点，不含私信。</small>
        ${social?'<button data-dynamics="cues" data-index="'+i+'">按关系换立绘与短句 · '+(x.cues?.length||'设置')+'</button>':''}
        ${input(k+'team','职责分组 · 同名自动成组',{placeholder:'例如，后勤。留空则不分组'})}

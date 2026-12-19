@@ -1,0 +1,48 @@
+{
+  "places": [
+    {
+      "id": 0,
+      "name": "基地"
+    },
+    {
+      "id": 1,
+      "name": "旧轨道"
+    },
+    {
+      "id": 2,
+      "name": "山顶"
+    }
+  ],
+  "routes": [
+    {
+      "id": 10,
+      "source": 0,
+      "target": 2,
+      "cost": 3,
+      "duration": 1,
+      "travelers": [
+        0
+      ]
+    },
+    {
+      "id": 11,
+      "source": 0,
+      "target": 1,
+      "cost": 1,
+      "duration": 1,
+      "travelers": [
+        0
+      ]
+    },
+    {
+      "id": 12,
+      "source": 1,
+      "target": 2,
+      "cost": 1,
+      "duration": 1,
+      "travelers": [
+        0
+      ]
+    }
+  ]
+}

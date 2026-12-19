@@ -1,0 +1,20 @@
+{
+  "people": [
+    {
+      "id": 1,
+      "name": "观测站",
+      "start": 0,
+      "team": "",
+      "mission": -1,
+      "opening": "在站内记录最后一次风速。",
+      "energy": 6,
+      "goal": 0,
+      "mode": "task",
+      "chance": 100,
+      "normal": "愿意帮忙",
+      "other": "另有安排",
+      "strategy": "rules",
+      "rules": []
+    }
+  ]
+}

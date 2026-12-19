@@ -1,0 +1,10 @@
+{
+  "format": "megumi-worldkit/1",
+  "modules": [
+    "parts/base.json",
+    "parts/probe.json",
+    "parts/station.json",
+    "parts/map.json",
+    "parts/actions.json"
+  ]
+}

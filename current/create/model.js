@@ -6,8 +6,9 @@ import {cleanRule} from './behavior.js'
 export const limits={people:10,places:8,actions:16}
 let channels=false
 let supportsRoutes=false
-export let social=false,cycleBudget=false,nativeConditions=false
+export let planning=false,social=false,cycleBudget=false,nativeConditions=false
 export function configureBuild(spec){
+ planning=spec.verified.planning===true
  const features=spec.capabilities
  for(const key of Object.keys(limits))limits[key]=spec.counts[key][1]
  channels=features.channels===true

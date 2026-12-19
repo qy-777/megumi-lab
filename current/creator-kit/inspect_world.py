@@ -26,6 +26,7 @@ def impact(d,origins,key):
             if k=='ref':g=spec['refByKind'].get(v.get('kind'))
             if k=='sender' and v.get('kind')=='inbox':g='people'
             if k=='curtain':g='people'
+            if k=='meetAt' and section=='forecasts':g='places'
             if section=='cues':g={'place':'places','relation':'relations','event':'actions'}.get(k)
             if section=='rules' and k=='place':g='places'
             if section=='endings' and k=='meter':g='meters'

@@ -1,0 +1,45 @@
+{
+  "people": [
+    {
+      "id": 2,
+      "name": "岑师傅",
+      "start": 1,
+      "team": "",
+      "mission": -1,
+      "opening": "空班就帮忙开机，替班时要看好机房。",
+      "energy": 12,
+      "goal": 1,
+      "mode": "task",
+      "chance": 50,
+      "normal": "空班",
+      "other": "替班",
+      "strategy": "rules",
+      "rules": [
+        {
+          "kind": "yes",
+          "when": "ready",
+          "action": 22,
+          "event": -1,
+          "source": -1,
+          "peer": 1,
+          "place": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 1
+        },
+        {
+          "kind": "no",
+          "when": "busy",
+          "action": 22,
+          "event": -1,
+          "source": -1,
+          "peer": 1,
+          "place": -1,
+          "value": 1,
+          "priority": 5,
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

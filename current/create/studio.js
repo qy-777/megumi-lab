@@ -61,7 +61,7 @@ function home(){
  <button class="launch" data-do="sample"><strong>改编《开演前的最后一盏灯》 ↗</strong><small>借灯、回应、接上电源。看看一个请求怎样改变三个人的选择。</small></button></div>
  ${pacts?'<div class="panel"><b>先试玩，或直接改一份</b><div id="featured"></div></div>':''}
  <div class="panel spread"><div><b>收到一个世界？</b><br><small>打开工程继续编辑，或载入试玩包直接游玩。</small></div><button data-do="open">打开文件${build.files['author.py']?' · JSON / ZIP':''}</button></div>
- <p><a href="https://github.com/qy-777/megumi-lab/releases/download/lab-kit-rc22-stable1/Creator-Kit.zip">下载创作规范和离线验真工具 · Windows x64</a></p>
+ <p><a href="https://github.com/qy-777/megumi-lab/releases/download/lab-kit-rc23-stable1/Creator-Kit.zip">下载创作规范和离线验真工具 · Windows x64</a></p>
  <div class="spread"><h2>本机作品库</h2>${doc?'<button data-do="resume">返回当前作品</button>':''}</div>
  ${library()||'<p>尚未保存作品。保存只写入这个浏览器，下载工程可长期保留。</p>'}`
  scrollTo(0,0)
@@ -929,7 +929,7 @@ app.onclick=async ev=>{
     const p=doc.people[+k.care]
     return editPreferences(doc,p,p,(profile,all)=>{for(const q of all?doc.people:[p]){
         delete q.utility;delete q.forecasts
-        if(!all){delete q.strategy;if(profile.strategy)q.strategy=profile.strategy}
+        if(!all){delete q.strategy;delete q.horizon;if(profile.strategy)q.strategy=profile.strategy;if(profile.horizon!==undefined)q.horizon=profile.horizon}
         for(const key of ['utility','forecasts'])if(profile[key])q[key]=structuredClone(profile[key])
       }
       touch();edit()})
@@ -1103,7 +1103,7 @@ async function loadDemo(){
      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
      if(digest!==entry.sha256)throw Error('示例文件已更新，请刷新重试。')
      const source=parse(bytes)
-     if(source.type!=='project'||source.runtime!==build.version)throw Error('示例版本不匹配。')
+     if(source.type!=='project'||source.runtime!==(entry.sourceVersion||build.version))throw Error('示例版本不匹配。')
      d=parseDoc(source.world)
      script={...source.dialogue,stage:source.stage}
      if(source.runtime==='2.0.0rc9')d.completionLayout='dense'
@@ -1137,7 +1137,7 @@ async function loadDemo(){
            screening=null
          }
        }
-       if(query.has('seed')&&(!/^\d{1,10}$/.test(query.get('seed'))||Number(query.get('seed'))>=2**32||query.get('hash')!==digest||query.get('sdk')!==build.version))throw Error('挑战版本或开局号不匹配，请向发起人索取新链接。')
+       if(query.has('seed')&&(!/^\d{1,10}$/.test(query.get('seed'))||Number(query.get('seed'))>=2**32||query.get('hash')!==digest||!(query.get('sdk')===build.version||(entry.sourceVersion&&entry.sourceVersion===query.get('sdk')))))throw Error('挑战版本或开局号不匹配，请向发起人索取新链接。')
        const timer=setTimeout(()=>controller.abort(),9000)
        try{if(!entry.live)sample=await openSample(name,digest,build.files['world.py'],()=>opening)}
        catch{sample=null}
@@ -1161,6 +1161,7 @@ async function loadDemo(){
    if(sample){next.instant=true;next.seed=sample.seeds[next.seed%sample.seeds.length]}
    if(query.has('seed'))next.seed=Number(query.get('seed'))
    await compute(next,'load',d,script)
+   if(query.has('seed')&&query.get('sdk')!==build.version)notify('旧挑战沿用原工程、席位和开局号，按 '+build.version+' 重新计算。')
    if(game&&query.get('auto')==='1'&&game.step===0&&!game.verified)await autoplay('tour')
  }catch(error){
    preparing(error.message)

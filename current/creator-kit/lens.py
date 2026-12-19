@@ -11,6 +11,9 @@ def index(d,origins):
 async def evidence(d,origins,seed,seat,turn):
     report=await diagnose(d,seed,'r'+str(seat),turn,origins)
     concise={k:report[k] for k in ['role','name','turn','location','active','before','submitted','delivered','after','receipts','transfers','payments','relationEvents']}
+    concise['labels']=report['labels']
+    if report['decision'].get('planning') is not None:
+        concise['planning']=report['decision']['planning']
     concise['seed']=seed
     concise['mode']='auto'
     concise['rules']=[[dict(index=row['rule'],status=row['status'],

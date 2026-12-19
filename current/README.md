@@ -1,0 +1,37 @@
+# 现行 Lab 的构建与验证
+
+current/create 是网页和下载包共用的工坊及播放器。current/creator-kit 提供离线作者入口、规范与模块样例。worlds.html 提供首页。已发布作品保存在 create/demos，SHA-256 按文件原始字节校验，不通过重存 JSON 来升级版本。单独维护历史代码的目的仅是复现旧链接，禁止将旧压缩包当作现行源码。
+
+## 从干净克隆开始
+
+在仓库根运行，需 CPython 3.13 x64、Node 22、Chrome。以下是 Linux 命令，Windows 用 Scripts 下的 python.exe 代替 bin/python。两个 Python 环境分开，避免历史 SDK 污染现行构建。推荐直接核对 [.github/workflows/pages.yml](../.github/workflows/pages.yml)。
+
+~~~sh
+python -m venv .venv
+.venv/bin/python -I bootstrap.py
+.venv/bin/python -m pip install --no-deps --require-hashes -r requirements-sdk.txt
+.venv/bin/python -m pip install -r requirements.txt
+npm ci
+.venv/bin/python -m pytest -q
+.venv/bin/python -m lab.build
+.venv/bin/python -m lab.vendor
+.venv/bin/python smoke.py
+.venv/bin/python -m lab.showcase
+
+python -m venv build/current-env
+build/current-env/bin/python -I current/fetch.py
+build/current-env/bin/python -m pip install --only-binary=:all: --require-hashes -r current/requirements.txt
+build/current-env/bin/python -m pip install --no-deps vendor/current/2.0.0rc23/*.whl
+build/current-env/bin/python -m pip check
+build/current-env/bin/python -B current/build.py --offline --zip
+build/current-env/bin/python -B current/tests/protocol.py build/Creator-Kit
+build/current-env/bin/python -B current/tests/check.py
+python -m http.server 1943 --bind 127.0.0.1 --directory dist
+~~~
+
+访问 http://127.0.0.1:1943/ 。历史 smoke 必须在替换根页之前运行。仅复查合成后保留的历史页，可对已启动的服务运行 node check.cjs http://127.0.0.1:1943/legacy.html 。带参数的 current/tests/check.py path/to/story.zip 可在临时目录内验收私有模块包，禁止提交输入、历史或日志。
+
+- fetch.py --offline 只复查 vendor/current 本地缓存，默认通过公开地址下载并校验。构建 --offline 约束该缓存。--zip 仍通过 pip 下载锁哈希的 Windows 依赖，可预先准备本地 wheelhouse 并设置 PIP_NO_INDEX 与 PIP_FIND_LINKS。
+- 当前构建只从原站构建产物复用锁定的 Pyodide 资源与历史入口。SDK 来自公开 wheel 和 browser-sdk.zip。CI 的 Windows x64 工具包位于 build/Creator-Kit.zip。它不依赖构建机或外部仓库。重复构建请用干净目录，避免覆盖既有产物。
+- 发布前独立核对 lock.json、Schema、发布包与兼容测试。仅上传 CI 通过的 dist/ 和明确授权的创作包。站点工作流不自动发布新 Release。旧链接按锁定项目、原席位和开局号载入，新版 SDK 会提示重算，不能用原战报替代。旧套件保留独立下载以便复查。
+- 新代码只调用公开 megumi 与 megumi.worldkit 接口。状态、执行、预算、随机、条件、策略、路线、验真由 SDK 和官方作者工具负责。Lab 处理作者文件、交互、观测呈现和测试。权限以获准视角为限。静态工程与客户端源码可被本机持有者查看，不应放入秘密或未授权数据。

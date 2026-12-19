@@ -1,4 +1,4 @@
-# MEGUMI Creator Kit · 2.0.0rc22
+# MEGUMI Creator Kit · 2.0.0rc23
 
 首次协作先看 [多人改稿与反馈](TEAM.md)。先看下面 5 行。只读相关模块，查可用能力先看 capabilities.json，查字段再看 FIELDS.md 和 worldkit.spec.json。工程是纯数据，禁止引入脚本。Windows x64 在包根目录运行。保持原件不变，在包外独立目录写入。
 
@@ -9,6 +9,10 @@ $p = ".\runtime\python.exe"
 & $p kit.py expect examples/court --file examples/court.expect.json
 & $p kit.py expect examples/signal --file examples/signal.expect.json
 ~~~
+
+## 让角色自行规划
+
+直接打开 examples/route 或在工坊选择「雪线前的采样车」。选择目标、行动预估和退路见 [多步规划](PLANNING.md)。
 
 ## 抽样前先确定变的是哪一项
 
