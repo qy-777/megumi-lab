@@ -818,6 +818,58 @@
             "weight": 4,
             "phase": 18,
             "checks": []
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 1,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 12
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 2,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 12
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 3,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 12
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 4,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 12
           }
         ],
         "horizon": 5,
@@ -865,19 +917,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 3
-              }
-            ],
-            "attempts": 1,
-            "peer": 1,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -894,8 +933,7 @@
                 "source": 1,
                 "within": 8
               }
-            ],
-            "meetAt": 0
+            ]
           },
           {
             "kind": "ask",
@@ -940,19 +978,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 3
-              }
-            ],
-            "attempts": 1,
-            "peer": 2,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -969,8 +994,7 @@
                 "source": 2,
                 "within": 8
               }
-            ],
-            "meetAt": 0
+            ]
           },
           {
             "kind": "task",
@@ -994,19 +1018,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 3
-              }
-            ],
-            "attempts": 1,
-            "peer": 3,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -1023,8 +1034,7 @@
                 "source": 3,
                 "within": 8
               }
-            ],
-            "meetAt": 0
+            ]
           },
           {
             "kind": "ask",
@@ -1069,19 +1079,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 3
-              }
-            ],
-            "attempts": 1,
-            "peer": 4,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -1098,8 +1095,7 @@
                 "source": 4,
                 "within": 8
               }
-            ],
-            "meetAt": 0
+            ]
           },
           {
             "kind": "task",
@@ -1124,49 +1120,9 @@
         ],
         "endings": [
           {
-            "meter": 10,
-            "op": "gte",
-            "value": 1,
-            "title": "第二张全家福",
-            "text": "相册里多了一张背影。两只拖鞋，一只在脚上，一只还在半空。",
-            "goal": "any"
-          },
-          {
-            "meter": 11,
-            "op": "gte",
-            "value": 1,
-            "title": "半张饼",
-            "text": "另外半张装进了盘子。你拿了只碗扣在上头，想了想，留了条缝。捂久了不脆。",
-            "goal": "any"
-          },
-          {
-            "meter": 12,
-            "op": "gte",
-            "value": 1,
-            "title": "晒透了",
-            "text": "你在椅子上打了个盹。醒来一看，栏杆的影子一道一道印在睡裤上。",
-            "goal": "any"
-          },
-          {
-            "meter": 13,
-            "op": "gte",
-            "value": 1,
-            "title": "长了一点",
-            "text": "踮着脚，刚够上最顶上的一道。底下还有一行小字：「穿鞋不算。」",
-            "goal": "any"
-          },
-          {
-            "meter": 14,
-            "op": "gte",
-            "value": 1,
-            "title": "离岸",
-            "text": "回去的路上，耳朵里还响着那一声。再仔细听，连「豆浆油条」四个字也跟回来了。",
-            "goal": "any"
-          },
-          {
-            "title": "早上好",
-            "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
-            "goal": "any"
+            "goal": "any",
+            "title": "十秒",
+            "text": "昨晚进门时，连箱子都没来得及放下。"
           }
         ]
       },
@@ -1670,6 +1626,97 @@
             "weight": 4,
             "phase": 18,
             "checks": []
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "peer": 0,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 6
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "peer": 2,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 6
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "peer": 3,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 6
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "peer": 4,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 6
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 48,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 2,
+            "value": 1,
+            "weight": 4,
+            "phase": 4
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 48,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 3,
+            "value": 1,
+            "weight": 4,
+            "phase": 12
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 30,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 0
           }
         ],
         "horizon": 5,
@@ -1717,19 +1764,6 @@
           },
           {
             "kind": "ask",
-            "action": 6,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 6
-              }
-            ],
-            "attempts": 1,
-            "peer": 0,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 1,
             "changes": [
               {
@@ -1746,8 +1780,7 @@
                 "source": 0,
                 "within": 8
               }
-            ],
-            "meetAt": 3
+            ]
           },
           {
             "kind": "task",
@@ -1771,19 +1804,6 @@
           },
           {
             "kind": "ask",
-            "action": 6,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 6
-              }
-            ],
-            "attempts": 1,
-            "peer": 2,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 1,
             "changes": [
               {
@@ -1800,8 +1820,7 @@
                 "source": 2,
                 "within": 8
               }
-            ],
-            "meetAt": 3
+            ]
           },
           {
             "kind": "ask",
@@ -1846,19 +1865,6 @@
           },
           {
             "kind": "ask",
-            "action": 6,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 6
-              }
-            ],
-            "attempts": 1,
-            "peer": 3,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 1,
             "changes": [
               {
@@ -1875,8 +1881,7 @@
                 "source": 3,
                 "within": 8
               }
-            ],
-            "meetAt": 3
+            ]
           },
           {
             "kind": "task",
@@ -1900,19 +1905,6 @@
           },
           {
             "kind": "ask",
-            "action": 6,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 6
-              }
-            ],
-            "attempts": 1,
-            "peer": 4,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 1,
             "changes": [
               {
@@ -1929,8 +1921,7 @@
                 "source": 4,
                 "within": 8
               }
-            ],
-            "meetAt": 3
+            ]
           },
           {
             "kind": "ask",
@@ -1976,49 +1967,9 @@
         ],
         "endings": [
           {
-            "meter": 10,
-            "op": "gte",
-            "value": 1,
-            "title": "第二张全家福",
-            "text": "相册里多了一张背影。两只拖鞋，一只在脚上，一只还在半空。",
-            "goal": "any"
-          },
-          {
-            "meter": 11,
-            "op": "gte",
-            "value": 1,
-            "title": "半张饼",
-            "text": "另外半张装进了盘子。你拿了只碗扣在上头，想了想，留了条缝。捂久了不脆。",
-            "goal": "any"
-          },
-          {
-            "meter": 12,
-            "op": "gte",
-            "value": 1,
-            "title": "晒透了",
-            "text": "你在椅子上打了个盹。醒来一看，栏杆的影子一道一道印在睡裤上。",
-            "goal": "any"
-          },
-          {
-            "meter": 13,
-            "op": "gte",
-            "value": 1,
-            "title": "长了一点",
-            "text": "踮着脚，刚够上最顶上的一道。底下还有一行小字：「穿鞋不算。」",
-            "goal": "any"
-          },
-          {
-            "meter": 14,
-            "op": "gte",
-            "value": 1,
-            "title": "离岸",
-            "text": "回去的路上，耳朵里还响着那一声。再仔细听，连「豆浆油条」四个字也跟回来了。",
-            "goal": "any"
-          },
-          {
-            "title": "早上好",
-            "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
-            "goal": "any"
+            "goal": "any",
+            "title": "十秒",
+            "text": "昨晚进门时，连箱子都没来得及放下。"
           }
         ]
       },
@@ -2546,6 +2497,71 @@
             "weight": 2,
             "phase": 18,
             "checks": []
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 0,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 4
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 1,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 4
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 3,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 4
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 4,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 4
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 48,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 0,
+            "value": 1,
+            "weight": 2,
+            "phase": 10
           }
         ],
         "horizon": 5,
@@ -2593,19 +2609,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 4
-              }
-            ],
-            "attempts": 1,
-            "peer": 0,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -2622,8 +2625,7 @@
                 "source": 0,
                 "within": 8
               }
-            ],
-            "meetAt": 1
+            ]
           },
           {
             "kind": "ask",
@@ -2668,19 +2670,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 4
-              }
-            ],
-            "attempts": 1,
-            "peer": 1,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -2697,8 +2686,7 @@
                 "source": 1,
                 "within": 8
               }
-            ],
-            "meetAt": 1
+            ]
           },
           {
             "kind": "task",
@@ -2722,19 +2710,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 4
-              }
-            ],
-            "attempts": 1,
-            "peer": 3,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -2751,8 +2726,7 @@
                 "source": 3,
                 "within": 8
               }
-            ],
-            "meetAt": 1
+            ]
           },
           {
             "kind": "ask",
@@ -2797,19 +2771,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 4
-              }
-            ],
-            "attempts": 1,
-            "peer": 4,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -2826,8 +2787,7 @@
                 "source": 4,
                 "within": 8
               }
-            ],
-            "meetAt": 1
+            ]
           },
           {
             "kind": "task",
@@ -2852,49 +2812,9 @@
         ],
         "endings": [
           {
-            "meter": 10,
-            "op": "gte",
-            "value": 1,
-            "title": "第二张全家福",
-            "text": "相册里多了一张背影。两只拖鞋，一只在脚上，一只还在半空。",
-            "goal": "any"
-          },
-          {
-            "meter": 11,
-            "op": "gte",
-            "value": 1,
-            "title": "半张饼",
-            "text": "另外半张装进了盘子。你拿了只碗扣在上头，想了想，留了条缝。捂久了不脆。",
-            "goal": "any"
-          },
-          {
-            "meter": 12,
-            "op": "gte",
-            "value": 1,
-            "title": "晒透了",
-            "text": "你在椅子上打了个盹。醒来一看，栏杆的影子一道一道印在睡裤上。",
-            "goal": "any"
-          },
-          {
-            "meter": 13,
-            "op": "gte",
-            "value": 1,
-            "title": "长了一点",
-            "text": "踮着脚，刚够上最顶上的一道。底下还有一行小字：「穿鞋不算。」",
-            "goal": "any"
-          },
-          {
-            "meter": 14,
-            "op": "gte",
-            "value": 1,
-            "title": "离岸",
-            "text": "回去的路上，耳朵里还响着那一声。再仔细听，连「豆浆油条」四个字也跟回来了。",
-            "goal": "any"
-          },
-          {
-            "title": "早上好",
-            "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
-            "goal": "any"
+            "goal": "any",
+            "title": "十秒",
+            "text": "昨晚进门时，连箱子都没来得及放下。"
           }
         ]
       },
@@ -3398,6 +3318,84 @@
             "weight": 2,
             "phase": 18,
             "checks": []
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "peer": 0,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 0
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "peer": 1,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 0
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "peer": 2,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 0
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "peer": 4,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 0
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 48,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 2
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 48,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 0,
+            "value": 1,
+            "weight": 2,
+            "phase": 12
           }
         ],
         "horizon": 5,
@@ -3445,19 +3443,6 @@
           },
           {
             "kind": "ask",
-            "action": 6,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 13
-              }
-            ],
-            "attempts": 1,
-            "peer": 0,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 1,
             "changes": [
               {
@@ -3474,8 +3459,7 @@
                 "source": 0,
                 "within": 8
               }
-            ],
-            "meetAt": 2
+            ]
           },
           {
             "kind": "task",
@@ -3499,19 +3483,6 @@
           },
           {
             "kind": "ask",
-            "action": 6,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 13
-              }
-            ],
-            "attempts": 1,
-            "peer": 1,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 1,
             "changes": [
               {
@@ -3528,8 +3499,7 @@
                 "source": 1,
                 "within": 8
               }
-            ],
-            "meetAt": 2
+            ]
           },
           {
             "kind": "ask",
@@ -3574,19 +3544,6 @@
           },
           {
             "kind": "ask",
-            "action": 6,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 13
-              }
-            ],
-            "attempts": 1,
-            "peer": 2,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 1,
             "changes": [
               {
@@ -3603,8 +3560,7 @@
                 "source": 2,
                 "within": 8
               }
-            ],
-            "meetAt": 2
+            ]
           },
           {
             "kind": "task",
@@ -3628,19 +3584,6 @@
           },
           {
             "kind": "ask",
-            "action": 6,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 13
-              }
-            ],
-            "attempts": 1,
-            "peer": 4,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 1,
             "changes": [
               {
@@ -3657,8 +3600,7 @@
                 "source": 4,
                 "within": 8
               }
-            ],
-            "meetAt": 2
+            ]
           },
           {
             "kind": "ask",
@@ -3704,49 +3646,9 @@
         ],
         "endings": [
           {
-            "meter": 10,
-            "op": "gte",
-            "value": 1,
-            "title": "第二张全家福",
-            "text": "相册里多了一张背影。两只拖鞋，一只在脚上，一只还在半空。",
-            "goal": "any"
-          },
-          {
-            "meter": 11,
-            "op": "gte",
-            "value": 1,
-            "title": "半张饼",
-            "text": "另外半张装进了盘子。你拿了只碗扣在上头，想了想，留了条缝。捂久了不脆。",
-            "goal": "any"
-          },
-          {
-            "meter": 12,
-            "op": "gte",
-            "value": 1,
-            "title": "晒透了",
-            "text": "你在椅子上打了个盹。醒来一看，栏杆的影子一道一道印在睡裤上。",
-            "goal": "any"
-          },
-          {
-            "meter": 13,
-            "op": "gte",
-            "value": 1,
-            "title": "长了一点",
-            "text": "踮着脚，刚够上最顶上的一道。底下还有一行小字：「穿鞋不算。」",
-            "goal": "any"
-          },
-          {
-            "meter": 14,
-            "op": "gte",
-            "value": 1,
-            "title": "离岸",
-            "text": "回去的路上，耳朵里还响着那一声。再仔细听，连「豆浆油条」四个字也跟回来了。",
-            "goal": "any"
-          },
-          {
-            "title": "早上好",
-            "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
-            "goal": "any"
+            "goal": "any",
+            "title": "十秒",
+            "text": "昨晚进门时，连箱子都没来得及放下。"
           }
         ]
       },
@@ -4274,6 +4176,84 @@
             "weight": 2,
             "phase": 18,
             "checks": []
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 0,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 8
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 1,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 8
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 2,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 8
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 3,
+            "priority": 76,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 8
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 48,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 2,
+            "value": 1,
+            "weight": 2,
+            "phase": 6
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 48,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 2,
+            "value": 1,
+            "weight": 2,
+            "phase": 12
           }
         ],
         "horizon": 5,
@@ -4321,19 +4301,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 5
-              }
-            ],
-            "attempts": 1,
-            "peer": 0,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -4350,8 +4317,7 @@
                 "source": 0,
                 "within": 8
               }
-            ],
-            "meetAt": 4
+            ]
           },
           {
             "kind": "ask",
@@ -4396,19 +4362,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 5
-              }
-            ],
-            "attempts": 1,
-            "peer": 1,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -4425,8 +4378,7 @@
                 "source": 1,
                 "within": 8
               }
-            ],
-            "meetAt": 4
+            ]
           },
           {
             "kind": "task",
@@ -4450,19 +4402,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 5
-              }
-            ],
-            "attempts": 1,
-            "peer": 2,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -4479,8 +4418,7 @@
                 "source": 2,
                 "within": 8
               }
-            ],
-            "meetAt": 4
+            ]
           },
           {
             "kind": "ask",
@@ -4525,19 +4463,6 @@
           },
           {
             "kind": "ask",
-            "action": 1,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 5
-              }
-            ],
-            "attempts": 1,
-            "peer": 3,
-            "meetAt": 1
-          },
-          {
-            "kind": "ask",
             "action": 6,
             "changes": [
               {
@@ -4554,8 +4479,7 @@
                 "source": 3,
                 "within": 8
               }
-            ],
-            "meetAt": 4
+            ]
           },
           {
             "kind": "task",
@@ -4580,49 +4504,9 @@
         ],
         "endings": [
           {
-            "meter": 10,
-            "op": "gte",
-            "value": 1,
-            "title": "第二张全家福",
-            "text": "相册里多了一张背影。两只拖鞋，一只在脚上，一只还在半空。",
-            "goal": "any"
-          },
-          {
-            "meter": 11,
-            "op": "gte",
-            "value": 1,
-            "title": "半张饼",
-            "text": "另外半张装进了盘子。你拿了只碗扣在上头，想了想，留了条缝。捂久了不脆。",
-            "goal": "any"
-          },
-          {
-            "meter": 12,
-            "op": "gte",
-            "value": 1,
-            "title": "晒透了",
-            "text": "你在椅子上打了个盹。醒来一看，栏杆的影子一道一道印在睡裤上。",
-            "goal": "any"
-          },
-          {
-            "meter": 13,
-            "op": "gte",
-            "value": 1,
-            "title": "长了一点",
-            "text": "踮着脚，刚够上最顶上的一道。底下还有一行小字：「穿鞋不算。」",
-            "goal": "any"
-          },
-          {
-            "meter": 14,
-            "op": "gte",
-            "value": 1,
-            "title": "离岸",
-            "text": "回去的路上，耳朵里还响着那一声。再仔细听，连「豆浆油条」四个字也跟回来了。",
-            "goal": "any"
-          },
-          {
-            "title": "早上好",
-            "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
-            "goal": "any"
+            "goal": "any",
+            "title": "十秒",
+            "text": "昨晚进门时，连箱子都没来得及放下。"
           }
         ]
       }
@@ -4677,13 +4561,13 @@
       },
       {
         "id": 2,
-        "name": "一起弄",
+        "name": "腾手帮忙",
         "kind": "task",
         "owners": [],
         "targets": [],
         "place": -1,
         "near": true,
-        "public": false,
+        "public": true,
         "once": false,
         "requires": -1,
         "needs": [],
@@ -4695,7 +4579,7 @@
         "price": 0,
         "reward": 0,
         "follow": false,
-        "say": "来，给我。",
+        "say": "「这个我来。」",
         "yes": "",
         "no": "",
         "finish": "",
@@ -4724,7 +4608,8 @@
         "say": "一起坐会儿？",
         "yes": "你往旁边挪了挪。",
         "no": "抱歉，想自己待会儿。",
-        "finish": ""
+        "finish": "",
+        "trace": true
       },
       {
         "id": 8,
@@ -5504,391 +5389,6 @@
             }
           ]
         }
-      },
-      {
-        "id": 300,
-        "name": "架好手机，拍张定时照",
-        "kind": "task",
-        "owners": [],
-        "targets": [],
-        "place": 0,
-        "near": false,
-        "public": false,
-        "once": true,
-        "requires": -1,
-        "needs": [],
-        "deadline": 0,
-        "ownersTeam": "",
-        "targetsTeam": "",
-        "cost": 0,
-        "gain": 0,
-        "price": 0,
-        "reward": 0,
-        "follow": false,
-        "say": "这回定时十秒。你跑到一半，快门就响了。",
-        "yes": "",
-        "no": "",
-        "finish": "",
-        "condition": {
-          "all": [
-            {
-              "kind": "since",
-              "ref": -1,
-              "value": 16
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 10,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 11,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 12,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 13,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 14,
-                "value": 1
-              }
-            }
-          ]
-        },
-        "changes": [
-          {
-            "on": "task",
-            "who": "self",
-            "meter": 10,
-            "delta": 1
-          }
-        ]
-      },
-      {
-        "id": 301,
-        "name": "把饼切开，留半张",
-        "kind": "task",
-        "owners": [],
-        "targets": [],
-        "place": 1,
-        "near": false,
-        "public": false,
-        "once": true,
-        "requires": -1,
-        "needs": [],
-        "deadline": 0,
-        "ownersTeam": "",
-        "targetsTeam": "",
-        "cost": 0,
-        "gain": 0,
-        "price": 0,
-        "reward": 0,
-        "follow": false,
-        "say": "你沿着折痕一撕。薄脆的边掉了一桌。",
-        "yes": "",
-        "no": "",
-        "finish": "",
-        "condition": {
-          "all": [
-            {
-              "kind": "since",
-              "ref": -1,
-              "value": 16
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 10,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 11,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 12,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 13,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 14,
-                "value": 1
-              }
-            }
-          ]
-        },
-        "changes": [
-          {
-            "on": "task",
-            "who": "self",
-            "meter": 11,
-            "delta": 1
-          }
-        ]
-      },
-      {
-        "id": 302,
-        "name": "在露台晒晒太阳",
-        "kind": "task",
-        "owners": [],
-        "targets": [],
-        "place": 2,
-        "near": false,
-        "public": false,
-        "once": true,
-        "requires": -1,
-        "needs": [],
-        "deadline": 0,
-        "ownersTeam": "",
-        "targetsTeam": "",
-        "cost": 0,
-        "gain": 0,
-        "price": 0,
-        "reward": 0,
-        "follow": false,
-        "say": "朝海的那把椅子上，汪着一小窝露水。你拿袖子抹干了。",
-        "yes": "",
-        "no": "",
-        "finish": "",
-        "condition": {
-          "all": [
-            {
-              "kind": "since",
-              "ref": -1,
-              "value": 16
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 10,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 11,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 12,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 13,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 14,
-                "value": 1
-              }
-            }
-          ]
-        },
-        "changes": [
-          {
-            "on": "task",
-            "who": "self",
-            "meter": 12,
-            "delta": 1
-          }
-        ]
-      },
-      {
-        "id": 303,
-        "name": "在车棚门口量身高",
-        "kind": "task",
-        "owners": [],
-        "targets": [],
-        "place": 3,
-        "near": false,
-        "public": false,
-        "once": true,
-        "requires": -1,
-        "needs": [],
-        "deadline": 0,
-        "ownersTeam": "",
-        "targetsTeam": "",
-        "cost": 0,
-        "gain": 0,
-        "price": 0,
-        "reward": 0,
-        "follow": false,
-        "say": "门框上密密麻麻刻着年月。你伸手在头顶比了比。",
-        "yes": "",
-        "no": "",
-        "finish": "",
-        "condition": {
-          "all": [
-            {
-              "kind": "since",
-              "ref": -1,
-              "value": 16
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 10,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 11,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 12,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 13,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 14,
-                "value": 1
-              }
-            }
-          ]
-        },
-        "changes": [
-          {
-            "on": "task",
-            "who": "self",
-            "meter": 13,
-            "delta": 1
-          }
-        ]
-      },
-      {
-        "id": 304,
-        "name": "听一班船开走",
-        "kind": "task",
-        "owners": [],
-        "targets": [],
-        "place": 4,
-        "near": false,
-        "public": false,
-        "once": true,
-        "requires": -1,
-        "needs": [],
-        "deadline": 0,
-        "ownersTeam": "",
-        "targetsTeam": "",
-        "cost": 0,
-        "gain": 0,
-        "price": 0,
-        "reward": 0,
-        "follow": false,
-        "say": "汽笛一响，岸上卖早点的人照旧在喊。",
-        "yes": "",
-        "no": "",
-        "finish": "",
-        "condition": {
-          "all": [
-            {
-              "kind": "since",
-              "ref": -1,
-              "value": 16
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 10,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 11,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 12,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 13,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 14,
-                "value": 1
-              }
-            }
-          ]
-        },
-        "changes": [
-          {
-            "on": "task",
-            "who": "self",
-            "meter": 14,
-            "delta": 1
-          }
-        ]
       }
     ],
     "meters": [
@@ -5940,31 +5440,6 @@
       {
         "id": 9,
         "name": "夏至、陈禾的早饭",
-        "start": 0
-      },
-      {
-        "id": 10,
-        "name": "第二张全家福",
-        "start": 0
-      },
-      {
-        "id": 11,
-        "name": "半张饼",
-        "start": 0
-      },
-      {
-        "id": 12,
-        "name": "晒透了",
-        "start": 0
-      },
-      {
-        "id": 13,
-        "name": "长了一点",
-        "start": 0
-      },
-      {
-        "id": 14,
-        "name": "离岸",
         "start": 0
       }
     ]
