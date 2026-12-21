@@ -274,7 +274,7 @@
         "id": 0,
         "key": "p0",
         "name": "林舟",
-        "opening": "26岁，给老房子拍照。出门前一天就把路线画好了，偶尔也会跟着一只猫拐弯。",
+        "opening": "你叫林舟，给老房子拍照。今天刚到海边，相机还在包里。",
         "normal": "想早起拍空街",
         "other": "想找人一起吃早饭",
         "chance": 50,
@@ -1120,28 +1120,49 @@
                 "within": 8
               }
             ]
-          },
-          {
-            "kind": "task",
-            "action": 27,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 8
-              }
-            ],
-            "attempts": 1,
-            "history": [
-              {
-                "kind": "no",
-                "action": 1,
-                "source": -1,
-                "within": 8
-              }
-            ]
           }
         ],
         "endings": [
+          {
+            "meter": 10,
+            "op": "gte",
+            "value": 1,
+            "title": "第二张全家福",
+            "text": "相册里多了一张背影。两只拖鞋，一只在脚上，一只还在半空。",
+            "goal": "any"
+          },
+          {
+            "meter": 11,
+            "op": "gte",
+            "value": 1,
+            "title": "半张饼",
+            "text": "另外半张装进了盘子。你拿了只碗扣在上头，想了想，留了条缝。捂久了不脆。",
+            "goal": "any"
+          },
+          {
+            "meter": 12,
+            "op": "gte",
+            "value": 1,
+            "title": "晒透了",
+            "text": "你在椅子上打了个盹。醒来一看，栏杆的影子一道一道印在睡裤上。",
+            "goal": "any"
+          },
+          {
+            "meter": 13,
+            "op": "gte",
+            "value": 1,
+            "title": "长了一点",
+            "text": "踮着脚，刚够上最顶上的一道。底下还有一行小字：「穿鞋不算。」",
+            "goal": "any"
+          },
+          {
+            "meter": 14,
+            "op": "gte",
+            "value": 1,
+            "title": "离岸",
+            "text": "回去的路上，耳朵里还响着那一声。再仔细听，连「豆浆油条」四个字也跟回来了。",
+            "goal": "any"
+          },
           {
             "title": "早上好",
             "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
@@ -1951,28 +1972,49 @@
                 "within": 8
               }
             ]
-          },
-          {
-            "kind": "task",
-            "action": 25,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 8
-              }
-            ],
-            "attempts": 1,
-            "history": [
-              {
-                "kind": "no",
-                "action": 6,
-                "source": -1,
-                "within": 8
-              }
-            ]
           }
         ],
         "endings": [
+          {
+            "meter": 10,
+            "op": "gte",
+            "value": 1,
+            "title": "第二张全家福",
+            "text": "相册里多了一张背影。两只拖鞋，一只在脚上，一只还在半空。",
+            "goal": "any"
+          },
+          {
+            "meter": 11,
+            "op": "gte",
+            "value": 1,
+            "title": "半张饼",
+            "text": "另外半张装进了盘子。你拿了只碗扣在上头，想了想，留了条缝。捂久了不脆。",
+            "goal": "any"
+          },
+          {
+            "meter": 12,
+            "op": "gte",
+            "value": 1,
+            "title": "晒透了",
+            "text": "你在椅子上打了个盹。醒来一看，栏杆的影子一道一道印在睡裤上。",
+            "goal": "any"
+          },
+          {
+            "meter": 13,
+            "op": "gte",
+            "value": 1,
+            "title": "长了一点",
+            "text": "踮着脚，刚够上最顶上的一道。底下还有一行小字：「穿鞋不算。」",
+            "goal": "any"
+          },
+          {
+            "meter": 14,
+            "op": "gte",
+            "value": 1,
+            "title": "离岸",
+            "text": "回去的路上，耳朵里还响着那一声。再仔细听，连「豆浆油条」四个字也跟回来了。",
+            "goal": "any"
+          },
           {
             "title": "早上好",
             "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
@@ -2806,28 +2848,49 @@
                 "within": 8
               }
             ]
-          },
-          {
-            "kind": "task",
-            "action": 29,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 8
-              }
-            ],
-            "attempts": 1,
-            "history": [
-              {
-                "kind": "no",
-                "action": 1,
-                "source": -1,
-                "within": 8
-              }
-            ]
           }
         ],
         "endings": [
+          {
+            "meter": 10,
+            "op": "gte",
+            "value": 1,
+            "title": "第二张全家福",
+            "text": "相册里多了一张背影。两只拖鞋，一只在脚上，一只还在半空。",
+            "goal": "any"
+          },
+          {
+            "meter": 11,
+            "op": "gte",
+            "value": 1,
+            "title": "半张饼",
+            "text": "另外半张装进了盘子。你拿了只碗扣在上头，想了想，留了条缝。捂久了不脆。",
+            "goal": "any"
+          },
+          {
+            "meter": 12,
+            "op": "gte",
+            "value": 1,
+            "title": "晒透了",
+            "text": "你在椅子上打了个盹。醒来一看，栏杆的影子一道一道印在睡裤上。",
+            "goal": "any"
+          },
+          {
+            "meter": 13,
+            "op": "gte",
+            "value": 1,
+            "title": "长了一点",
+            "text": "踮着脚，刚够上最顶上的一道。底下还有一行小字：「穿鞋不算。」",
+            "goal": "any"
+          },
+          {
+            "meter": 14,
+            "op": "gte",
+            "value": 1,
+            "title": "离岸",
+            "text": "回去的路上，耳朵里还响着那一声。再仔细听，连「豆浆油条」四个字也跟回来了。",
+            "goal": "any"
+          },
           {
             "title": "早上好",
             "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
@@ -3637,28 +3700,49 @@
                 "within": 8
               }
             ]
-          },
-          {
-            "kind": "task",
-            "action": 24,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 8
-              }
-            ],
-            "attempts": 1,
-            "history": [
-              {
-                "kind": "no",
-                "action": 6,
-                "source": -1,
-                "within": 8
-              }
-            ]
           }
         ],
         "endings": [
+          {
+            "meter": 10,
+            "op": "gte",
+            "value": 1,
+            "title": "第二张全家福",
+            "text": "相册里多了一张背影。两只拖鞋，一只在脚上，一只还在半空。",
+            "goal": "any"
+          },
+          {
+            "meter": 11,
+            "op": "gte",
+            "value": 1,
+            "title": "半张饼",
+            "text": "另外半张装进了盘子。你拿了只碗扣在上头，想了想，留了条缝。捂久了不脆。",
+            "goal": "any"
+          },
+          {
+            "meter": 12,
+            "op": "gte",
+            "value": 1,
+            "title": "晒透了",
+            "text": "你在椅子上打了个盹。醒来一看，栏杆的影子一道一道印在睡裤上。",
+            "goal": "any"
+          },
+          {
+            "meter": 13,
+            "op": "gte",
+            "value": 1,
+            "title": "长了一点",
+            "text": "踮着脚，刚够上最顶上的一道。底下还有一行小字：「穿鞋不算。」",
+            "goal": "any"
+          },
+          {
+            "meter": 14,
+            "op": "gte",
+            "value": 1,
+            "title": "离岸",
+            "text": "回去的路上，耳朵里还响着那一声。再仔细听，连「豆浆油条」四个字也跟回来了。",
+            "goal": "any"
+          },
           {
             "title": "早上好",
             "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
@@ -4492,28 +4576,49 @@
                 "within": 8
               }
             ]
-          },
-          {
-            "kind": "task",
-            "action": 26,
-            "changes": [
-              {
-                "kind": "score",
-                "delta": 8
-              }
-            ],
-            "attempts": 1,
-            "history": [
-              {
-                "kind": "no",
-                "action": 1,
-                "source": -1,
-                "within": 8
-              }
-            ]
           }
         ],
         "endings": [
+          {
+            "meter": 10,
+            "op": "gte",
+            "value": 1,
+            "title": "第二张全家福",
+            "text": "相册里多了一张背影。两只拖鞋，一只在脚上，一只还在半空。",
+            "goal": "any"
+          },
+          {
+            "meter": 11,
+            "op": "gte",
+            "value": 1,
+            "title": "半张饼",
+            "text": "另外半张装进了盘子。你拿了只碗扣在上头，想了想，留了条缝。捂久了不脆。",
+            "goal": "any"
+          },
+          {
+            "meter": 12,
+            "op": "gte",
+            "value": 1,
+            "title": "晒透了",
+            "text": "你在椅子上打了个盹。醒来一看，栏杆的影子一道一道印在睡裤上。",
+            "goal": "any"
+          },
+          {
+            "meter": 13,
+            "op": "gte",
+            "value": 1,
+            "title": "长了一点",
+            "text": "踮着脚，刚够上最顶上的一道。底下还有一行小字：「穿鞋不算。」",
+            "goal": "any"
+          },
+          {
+            "meter": 14,
+            "op": "gte",
+            "value": 1,
+            "title": "离岸",
+            "text": "回去的路上，耳朵里还响着那一声。再仔细听，连「豆浆油条」四个字也跟回来了。",
+            "goal": "any"
+          },
           {
             "title": "早上好",
             "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
@@ -4572,7 +4677,7 @@
       },
       {
         "id": 2,
-        "name": "腾出一只手",
+        "name": "一起弄",
         "kind": "task",
         "owners": [],
         "targets": [],
@@ -4623,7 +4728,7 @@
       },
       {
         "id": 8,
-        "name": "说句悄悄话",
+        "name": "凑近一点说",
         "kind": "task",
         "owners": [],
         "targets": [],
@@ -4641,7 +4746,7 @@
         "price": 0,
         "reward": 0,
         "follow": false,
-        "say": "我也有句话想说。",
+        "say": "「刚才那张照片，我还挺喜欢的。」",
         "yes": "",
         "no": "",
         "finish": "",
@@ -4756,136 +4861,8 @@
         "finish": ""
       },
       {
-        "id": 24,
-        "name": "摸摸补好的车胎",
-        "kind": "task",
-        "owners": [
-          3
-        ],
-        "targets": [],
-        "place": 3,
-        "near": false,
-        "public": true,
-        "once": true,
-        "requires": -1,
-        "needs": [
-          {
-            "person": 1,
-            "action": 20
-          }
-        ],
-        "deadline": 0,
-        "ownersTeam": "",
-        "targetsTeam": "",
-        "cost": 0,
-        "gain": 0,
-        "price": 0,
-        "reward": 0,
-        "follow": false,
-        "say": "拇指按下去，车胎已经硬邦邦了。",
-        "yes": "",
-        "no": "",
-        "finish": ""
-      },
-      {
-        "id": 25,
-        "name": "刮下盆沿的面团",
-        "kind": "task",
-        "owners": [
-          1
-        ],
-        "targets": [],
-        "place": 1,
-        "near": false,
-        "public": true,
-        "once": true,
-        "requires": -1,
-        "needs": [
-          {
-            "person": 2,
-            "action": 21
-          }
-        ],
-        "deadline": 0,
-        "ownersTeam": "",
-        "targetsTeam": "",
-        "cost": 0,
-        "gain": 0,
-        "price": 0,
-        "reward": 0,
-        "follow": false,
-        "say": "发过头的面团黏在指尖，牵出长长的一丝。",
-        "yes": "",
-        "no": "",
-        "finish": ""
-      },
-      {
-        "id": 26,
-        "name": "试试排成一列的杯子",
-        "kind": "task",
-        "owners": [
-          4
-        ],
-        "targets": [],
-        "place": 2,
-        "near": false,
-        "public": true,
-        "once": true,
-        "requires": -1,
-        "needs": [
-          {
-            "person": 3,
-            "action": 22
-          }
-        ],
-        "deadline": 0,
-        "ownersTeam": "",
-        "targetsTeam": "",
-        "cost": 0,
-        "gain": 0,
-        "price": 0,
-        "reward": 0,
-        "follow": false,
-        "say": "从左往右敲，居然是一段下课铃。",
-        "yes": "",
-        "no": "",
-        "finish": ""
-      },
-      {
-        "id": 27,
-        "name": "听录音笔里的回放",
-        "kind": "task",
-        "owners": [
-          0
-        ],
-        "targets": [],
-        "place": 4,
-        "near": false,
-        "public": true,
-        "once": true,
-        "requires": -1,
-        "needs": [
-          {
-            "person": 4,
-            "action": 23
-          }
-        ],
-        "deadline": 0,
-        "ownersTeam": "",
-        "targetsTeam": "",
-        "cost": 0,
-        "gain": 0,
-        "price": 0,
-        "reward": 0,
-        "follow": false,
-        "say": "一阵风吞掉了半句人声。听了两次才听出来，像是有人在骂街。",
-        "yes": "",
-        "no": "",
-        "finish": ""
-      },
-      {
         "id": 28,
-        "name": "把镜头转向窗户",
+        "name": "再拍一张",
         "kind": "task",
         "owners": [
           0
@@ -4905,39 +4882,7 @@
         "price": 0,
         "reward": 0,
         "follow": false,
-        "say": "咔嚓。相纸上慢慢浮出半扇窗，窗帘鼓得像帆。",
-        "yes": "",
-        "no": "",
-        "finish": ""
-      },
-      {
-        "id": 29,
-        "name": "翻看窗边的相纸",
-        "kind": "task",
-        "owners": [
-          2
-        ],
-        "targets": [],
-        "place": 0,
-        "near": false,
-        "public": true,
-        "once": true,
-        "requires": -1,
-        "needs": [
-          {
-            "person": 0,
-            "action": 28
-          }
-        ],
-        "deadline": 0,
-        "ownersTeam": "",
-        "targetsTeam": "",
-        "cost": 0,
-        "gain": 0,
-        "price": 0,
-        "reward": 0,
-        "follow": false,
-        "say": "窗玻璃上还有个小小的人影，端着相机。",
+        "say": "快门按早了。相纸上慢慢浮出半扇窗，窗帘鼓得像帆。",
         "yes": "",
         "no": "",
         "finish": ""
@@ -5559,6 +5504,391 @@
             }
           ]
         }
+      },
+      {
+        "id": 300,
+        "name": "架好手机，拍张定时照",
+        "kind": "task",
+        "owners": [],
+        "targets": [],
+        "place": 0,
+        "near": false,
+        "public": false,
+        "once": true,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "这回定时十秒。你跑到一半，快门就响了。",
+        "yes": "",
+        "no": "",
+        "finish": "",
+        "condition": {
+          "all": [
+            {
+              "kind": "since",
+              "ref": -1,
+              "value": 16
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 10,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 11,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 12,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 13,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 14,
+                "value": 1
+              }
+            }
+          ]
+        },
+        "changes": [
+          {
+            "on": "task",
+            "who": "self",
+            "meter": 10,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "id": 301,
+        "name": "把饼切开，留半张",
+        "kind": "task",
+        "owners": [],
+        "targets": [],
+        "place": 1,
+        "near": false,
+        "public": false,
+        "once": true,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "你沿着折痕一撕。薄脆的边掉了一桌。",
+        "yes": "",
+        "no": "",
+        "finish": "",
+        "condition": {
+          "all": [
+            {
+              "kind": "since",
+              "ref": -1,
+              "value": 16
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 10,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 11,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 12,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 13,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 14,
+                "value": 1
+              }
+            }
+          ]
+        },
+        "changes": [
+          {
+            "on": "task",
+            "who": "self",
+            "meter": 11,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "id": 302,
+        "name": "在露台晒晒太阳",
+        "kind": "task",
+        "owners": [],
+        "targets": [],
+        "place": 2,
+        "near": false,
+        "public": false,
+        "once": true,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "朝海的那把椅子上，汪着一小窝露水。你拿袖子抹干了。",
+        "yes": "",
+        "no": "",
+        "finish": "",
+        "condition": {
+          "all": [
+            {
+              "kind": "since",
+              "ref": -1,
+              "value": 16
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 10,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 11,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 12,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 13,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 14,
+                "value": 1
+              }
+            }
+          ]
+        },
+        "changes": [
+          {
+            "on": "task",
+            "who": "self",
+            "meter": 12,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "id": 303,
+        "name": "在车棚门口量身高",
+        "kind": "task",
+        "owners": [],
+        "targets": [],
+        "place": 3,
+        "near": false,
+        "public": false,
+        "once": true,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "门框上密密麻麻刻着年月。你伸手在头顶比了比。",
+        "yes": "",
+        "no": "",
+        "finish": "",
+        "condition": {
+          "all": [
+            {
+              "kind": "since",
+              "ref": -1,
+              "value": 16
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 10,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 11,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 12,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 13,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 14,
+                "value": 1
+              }
+            }
+          ]
+        },
+        "changes": [
+          {
+            "on": "task",
+            "who": "self",
+            "meter": 13,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "id": 304,
+        "name": "听一班船开走",
+        "kind": "task",
+        "owners": [],
+        "targets": [],
+        "place": 4,
+        "near": false,
+        "public": false,
+        "once": true,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "汽笛一响，岸上卖早点的人照旧在喊。",
+        "yes": "",
+        "no": "",
+        "finish": "",
+        "condition": {
+          "all": [
+            {
+              "kind": "since",
+              "ref": -1,
+              "value": 16
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 10,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 11,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 12,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 13,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 14,
+                "value": 1
+              }
+            }
+          ]
+        },
+        "changes": [
+          {
+            "on": "task",
+            "who": "self",
+            "meter": 14,
+            "delta": 1
+          }
+        ]
       }
     ],
     "meters": [
@@ -5610,6 +5940,31 @@
       {
         "id": 9,
         "name": "夏至、陈禾的早饭",
+        "start": 0
+      },
+      {
+        "id": 10,
+        "name": "第二张全家福",
+        "start": 0
+      },
+      {
+        "id": 11,
+        "name": "半张饼",
+        "start": 0
+      },
+      {
+        "id": 12,
+        "name": "晒透了",
+        "start": 0
+      },
+      {
+        "id": 13,
+        "name": "长了一点",
+        "start": 0
+      },
+      {
+        "id": 14,
+        "name": "离岸",
         "start": 0
       }
     ]
