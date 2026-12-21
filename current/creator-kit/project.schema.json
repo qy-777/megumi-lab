@@ -2096,7 +2096,7 @@
       "const": "project"
     },
     "runtime": {
-      "const": "2.0.0rc23"
+      "const": "2.0.0"
     },
     "presentation": {
       "type": "object",

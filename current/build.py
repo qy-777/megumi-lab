@@ -77,7 +77,10 @@ def stage_route(demos,name="route"):
     file = demos / (name+".json")
     subprocess.run([sys.executable,"-B","kit.py","join","examples/"+name,str(file)],cwd=KIT,check=True)
     raw = file.read_bytes()
-    return dict(live=True,title=json.loads(raw)["world"]["title"],id=name,sha256=digest(raw))
+    # Older challenge links are accepted only if changing the version alone restores their digest.
+    previous = raw.replace(b'"runtime": "2.0.0"', b'"runtime": "2.0.0rc23"', 1)
+    return dict(live=True,title=json.loads(raw)["world"]["title"],id=name,sha256=digest(raw),
+                previous={"2.0.0rc23": digest(previous)})
 
 
 def stage_preview(night, demos, name):
@@ -100,6 +103,23 @@ def stage_preview(night, demos, name):
         check(0 <= int(start) < world["rounds"], "lighting interval")
         check(all(path in images for path in changes.values()), "lighting image")
     project["stage"] = dict(stage, images=images)
+    scenes = folder / "scenes.json"
+    if scenes.exists():
+        rules = json.loads(scenes.read_bytes())["rules"]
+        action_ids = {a["id"] for a in world["actions"]}
+        people = {p["id"] for p in world["people"]}
+        destinations = {"move:" + str(x["id"]) for x in world["places"]}
+        check(set(stage.get("onceTogether", [])) <= action_ids, "unknown encounter action")
+        for rule in rules:
+            check(rule["event"] in {"ask", "yes", "no", "task", "arrive", "leave"}, "scene event")
+            check(all(rule[k] in people for k in ("speaker", "target") if k in rule), "scene person")
+            check("action" not in rule or rule["action"] in action_ids, "scene action")
+            check(0 <= rule.get("delay", 0) < world["rounds"], "scene delay")
+            for key in ("suggest", "hide"):
+                check(set(rule.get(key, [])) <= action_ids, "scene " + key)
+            for reply in rule.get("replies", []):
+                check(reply["label"] and reply["use"] in action_ids | destinations, "scene choice")
+        project["stage"]["rules"] = rules
     project["dialogue"] = json.loads((folder / "dialogue.json").read_bytes())
     output = demos / (name + ".json")
     write(output, project)
@@ -130,7 +150,7 @@ def site(manifest, spec):
         (demos / file).write_bytes(raw)
         source = json.loads(raw)
         if source["runtime"] != VERSION:
-            check(source["runtime"]=="2.0.0rc22", "unknown historical project")
+            check(source["runtime"] in {"2.0.0rc22","2.0.0rc23"}, "unknown historical project")
             item["sourceVersion"]=source["runtime"]
         d = source["world"]
         cast = "".join('<option value="r%d"%s>%s</option>' % (

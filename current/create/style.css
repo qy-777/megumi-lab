@@ -286,3 +286,45 @@ dialog.director{width:min(94vw,620px);max-height:88dvh;overflow:auto;border:none
 .portraits .spoken:empty{display:none}
 .portraits .spoken .exchange{border-left:3px solid #ba503e;background:white;padding:6px 10px}
 .portraits .spoken em{font-size:12px;color:#993f31;font-style:normal}
+/* Single-slot scenes use the existing action list and room navigation. */
+body:has(.novel){background:#102d31}
+body:has(.novel) .lab-shell{display:none}
+#app:has(.novel){width:100%;max-width:920px;padding-bottom:0}
+.novel.theatre{min-height:100svh;background:#133b3e;border-radius:0;color:#fff8ed}
+.novel header{padding:10px 18px;background:#102d31}
+.novel header b{font-size:17px}
+.novel header div:last-child{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.novel header br{display:none}
+.novel .set{height:clamp(206px,36svh,400px)}
+.novel .company{padding-bottom:24px;gap:10px}
+.novel .figure{max-width:156px;height:71%}
+.novel .figure img{border-radius:16px;max-width:17svh;object-position:50% 24%}
+.novel .figure span{font-size:14px;border-radius:20px;padding:6px 10px}
+.novel .set:after{background:linear-gradient(transparent 60%,#102d31)}
+.novel .spoken{position:relative;margin:-15px 12px 0;background:#fffbf4;color:#17393d;border-radius:18px 18px 0 0;padding:14px 16px 8px;font-size:16px;line-height:1.6}
+.novel .spoken p.exchange{border:0;padding:3px 0;background:none}
+.novel .spoken details{font-size:13px}
+.novel .spoken .exchange b{color:#a53a2c}
+.novel .acts{margin:0 12px;border-radius:0 0 18px 18px;background:#fffbf4;color:var(--night)}
+.novel .spoken:empty+.acts{border-radius:18px}
+.novel .acts .action,.novel .answer{width:100%;margin:3px 0;padding:9px 12px;border-radius:10px}
+.novel .acts .action small{color:#536e70;font-size:12px}
+.novel .acts .action b{font-weight:500}
+.novel .answer{background:#a33d2e;color:white;border:0;text-align:left}
+.novel .conversation,.novel .responses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:0 7px}
+.novel .rack{padding:8px 0 2px}
+.novel .pickTitle{padding:3px 0}
+.novel .otherActions summary{font-size:14px;padding:9px 0}
+.novel .drawer,.novel .ambient{background:#fffbf4;color:var(--night);margin:10px 12px;border-radius:12px;border:0;padding:12px}
+.novel .drawer:not([open]),.novel .ambient:not([open]){background:transparent;margin:0 12px}
+.novel :is(.drawer,.ambient):not([open])>summary{color:#e5ece9;font-size:14px}
+.novel>details:not([class]){margin:14px 24px}
+.novel>details:not([class])>summary{color:#e5ece9;font-size:13px}
+.novel .gauges{padding-bottom:18px}
+@media(max-width:390px){.novel .figure span{padding:5px;font-size:13px}.novel .rack{gap:4px}.novel header{gap:5px}.novel header div:last-child{gap:5px}}
+.novel .figure.talking img{border-color:#ffcf8a;box-shadow:0 0 0 2px #a33d2e}
+.novel .figure.talking span{background:#a33d2e}
+.novel header time{font-size:16px;font-weight:600}
+.novel header small{color:#fff8ed}
+.novel .conversation [data-kind=idle]{color:#566a67;text-align:center;background:transparent;border-color:transparent}
+.novel .spoken{z-index:1}

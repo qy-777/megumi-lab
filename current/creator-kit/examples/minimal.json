@@ -1,6 +1,6 @@
 {
   "type": "project",
-  "runtime": "2.0.0rc23",
+  "runtime": "2.0.0",
   "world": {
     "format": "megumi-lab-creator/2",
     "title": "借用录音棚",

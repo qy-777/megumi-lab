@@ -1,3 +1,4 @@
+import {sceneCues,stageChoices} from './scenes.js'
 import {heard,book} from './dialogue.js'
 import {esc as e,role} from './model.js'
 import {pickCue,variant} from './stage.js'
@@ -64,6 +65,18 @@ export function mount(app,d,g){
  '<div class="spoken"></div><div class="rack">'+badge('all','全部')+things+remote+moves+'</div><div class="pickTitle" aria-live="polite"></div><div class="acts"></div>'+
  '<details class="drawer"><summary>我的目标、资源与往来记录</summary></details>'
  const spoken=box.querySelector('.spoken')
+ const narrative=portraits&&Array.isArray(art.rules)&&!f.space&&!g.tour
+ const cues=narrative?sceneCues(d,g,art.rules,art.onceTogether):[]
+ const aside=document.createElement('details')
+ aside.className='ambient'
+ aside.innerHTML='<summary>周围的动静</summary>'
+ if(narrative){
+   box.classList.add('novel')
+   const time=box.querySelector('header div:last-child')
+   time.innerHTML='<time>'+clock+'</time><small>'+e(d.resource)+' '+f.energy+'</small>'
+   const active=cues.find(c=>c.replies.length)?.peer
+   if(active)box.querySelector('.figure[data-focus="'+CSS.escape(active)+'"]')?.classList.add('talking')
+ }
  const docNote=document.createElement('p')
  if(!g.step){const intro=me.opening||d.intro
    docNote.textContent=intro.startsWith('你是'+me.name)?intro.slice(2+me.name.length).replace(/^[，。 、,]+/,''):intro
@@ -84,7 +97,7 @@ export function mount(app,d,g){
    let start=g.step-1
    while(start>0&&(phases[start%phases.length]?.replyOnly||g.frames[start].active===false||g.autos?.[start]==='被动'))start--
    const turns=g.frames.slice(start,g.step)
-   if(start>0){
+   if(start>0&&!narrative){
      const prev=g.frames[start-1]
      const sent=[g.path[start-1]].flat().map(id=>prev.choices.find(x=>x.id===id))
        .filter(x=>x?.kind==='task'&&x.peer).map(x=>d.actions[x.index].name)
@@ -115,11 +128,18 @@ export function mount(app,d,g){
      const t=start+offset;when=t*2
      for(const id of [g.path[t]].flat()){
        const x=prev.choices.find(z=>z.id===id)
+       const caption=narrative&&g.captions?.[t]
+       if(caption){
+         const row=document.createElement('p')
+         row.textContent=caption
+         row.dataset.at=when
+         spoken.append(row)
+       }
        if(!x||x.kind==='idle')continue
        const a=d.actions[x.index],peer=d.people.find(p=>role(p)===x.peer)
-       if(x.kind==='move'){say('我','去'+d.places.find(p=>p.id===x.index)?.name);continue}
+       if(x.kind==='move'){if(!caption)say('我','去'+d.places.find(p=>p.id===x.index)?.name);continue}
        if(!a)continue
-       say('我'+(peer?' → '+peer.name:''),x.kind==='offer'?a.name:(typeof a[['task','ask'].includes(x.kind)?'say':x.kind]==='string'&&a[['task','ask'].includes(x.kind)?'say':x.kind]||a.name))
+       if(!caption)say('我'+(peer?' → '+peer.name:''),x.kind==='offer'?a.name:(typeof a[['task','ask'].includes(x.kind)?'say':x.kind]==='string'&&a[['task','ask'].includes(x.kind)?'say':x.kind]||a.name))
        if(x.kind==='ask')pending.push({x,t,peer})
      }
    }
@@ -131,6 +151,12 @@ export function mount(app,d,g){
      if(!action)continue
      const line=heard(d,f.events,t,i,k,a)||(typeof action[['task','ask'].includes(k)?'say':k]==='string'&&action[['task','ask'].includes(k)?'say':k])||action.name
      const tag=({yes:book().labels?.yes||'答复',no:book().labels?.no||'答复',hold:'待确认',ask:'邀请'})[k]||''
+     if(narrative&&to!==g.seat){
+       const row=document.createElement('p')
+       row.textContent=sender.name+'　'+line
+       aside.append(row)
+       continue
+     }
      if(portraits&&line.includes('\n')){
        const scene=document.createElement('p')
        scene.className='exchange'
@@ -168,11 +194,19 @@ export function mount(app,d,g){
    if(current.some(x=>x[2]==='contact')){
      const quiet=document.createElement('details')
      quiet.innerHTML='<summary>旁边还有人说话</summary>'+e([...new Set(current.filter(x=>x[2]==='contact').map(x=>d.people[x[1]].name))].join('、'))+' · 没听清内容'
-     spoken.append(quiet)
+     if(narrative)aside.append(quiet)
+     else spoken.append(quiet)
    }
    if(!portraits&&!spoken.textContent.trim())say('此刻','没有新的消息。')
  }
  for(const n of left.querySelectorAll('.socialCue'))spoken.append(n.cloneNode(true))
+ for(const cue of cues){
+   if(!cue.text)continue
+   const row=document.createElement('p')
+   row.className='exchange'
+   row.textContent=cue.text
+   spoken.append(row)
+ }
  const acts=box.querySelector('.acts')
  if(typeof art.credits==='string'){
    const info=document.createElement('details')
@@ -213,6 +247,8 @@ export function mount(app,d,g){
    head.textContent=head.textContent.replace(/^(办理|发起|回应) · /,'').replace(/　选择对象.*$/,'')
    if(!f.space)family.querySelector(':scope>small')?.remove()
  }
+ if(narrative&&aside.children.length>1)acts.after(aside)
+ const arrange=narrative?stageChoices(box,d,g,nodes,cues):null
  const focus=k=>{
    box.querySelectorAll('[data-focus]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.focus===k)))
    const match=x=>k==='all'||x.peer===k||(k.startsWith('item')&&touched(x,+k.slice(4)))||(k.startsWith('to')&&x.kind==='move'&&x.index===+k.slice(2))
@@ -223,6 +259,7 @@ export function mount(app,d,g){
      if(!btn.hidden)count++
    }
    box.querySelectorAll('.family').forEach(node=>{node.hidden=!node.querySelector('[data-pick]:not([hidden])');node.open=k!=='all'&&!node.hidden})
+   arrange?.(k)
    const target=d.people.find(p=>role(p)===k)
    const desc=target?'与'+target.name+'有关的行动':k.startsWith('item')?'与此物品有关的行动':k.startsWith('to')?'确认前往':k==='all'&&portraits?'':k==='all'&&count>=7&&near.some(p=>nodes.some(x=>x.peer===role(p)))?'点人物筛选行动，点「全部」还原':'接下来'
    box.querySelector('.pickTitle').textContent=(count?desc+(f.space?' · 选好一起提交':''):'暂时没有相关行动，点「全部」返回')
@@ -231,7 +268,7 @@ export function mount(app,d,g){
    const hit=ev.target.closest('[data-focus]')
    if(hit){
      focus(hit.getAttribute('aria-pressed')==='true'?'all':hit.dataset.focus)
-     const title=box.querySelector('.pickTitle')
+     const title=box.querySelector(narrative?'.conversation':'.pickTitle')
      if(title.getBoundingClientRect().top>innerHeight*.43)scrollBy({top:title.getBoundingClientRect().top-innerHeight*.32,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
    }
  })

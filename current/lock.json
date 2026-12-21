@@ -1,15 +1,15 @@
 {
-  "version": "2.0.0rc23",
-  "source": "https://github.com/qy-777/megumi/releases/download/engine-v2.0.0rc23/",
+  "version": "2.0.0",
+  "source": "https://github.com/qy-777/megumi/releases/download/engine-v2.0.0/",
   "files": {
-    "manifest.json": "1e48548c33e683b9f1ec2ce2b07395be755ff3c0c9492a1e57604f1c31802e8d",
-    "browser-sdk.zip": "d22cb9adf40ae65012a7c08b4ead6fc10f0d85ccc75a65b7d9ebdb431edb5b1c",
-    "authoring_spec.json": "2eb1b84b6d3f07eb02f53a9004ff3d44fa14cd17aa5f95db528c0b2513c8e6d1",
-    "capabilities.json": "e43f65e33937575f5571dcb0d25bc2547700cff8ec7c12b93c10625ca7c83336",
-    "megumi_engine-2.0.0rc23-py3-none-any.whl": "5c05926a1ea8322776aa85d720aace6e261ed515d9a31dfd597b1c31949a1177"
+    "manifest.json": "f6985380a64ebfa92b867803a0964667fefde7fa994f60968befc59d981594b1",
+    "browser-sdk.zip": "dbbd8e7edecf0417503e18357bf4491c4c66493c957a220d753b1fcfe4a1a842",
+    "authoring_spec.json": "86dd6f2a519c3c533adde0c34259a962cee13280c89ef63e3250b0f89197aea6",
+    "capabilities.json": "71cd3fb44b3072926fdde6c9b36096f6aeaf5de9cbeffca929a9533f3c8de44a",
+    "megumi_engine-2.0.0-py3-none-any.whl": "954d87e242117da0a50fca1fbe7d36768406fbfaa5e96bdf4c2ba9b186b6a304"
   },
-  "audit": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.0.2/worldkit-audit-1.0.2.zip",
-  "auditSha256": "76c7667e96e6bb9ff1027ef3b9a649f943fc55dd5966b7f20248523e455c340b",
+  "audit": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.0.3/worldkit-audit-1.0.3.zip",
+  "auditSha256": "563b11e256d9773a55968536fde61dada955ce17f515d1b19d4138a946515fa7",
   "py": {
     "annotated_types-0.7.0-py3-none-any.whl": "107c6d0a31af3ce347cad1990976cca76373de2ef51dfbffff84fe10cb7b2c19",
     "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl": "6eaab6a7bb658d71ebe702911a3deab715323642462eb41b65565ca6a7cc23f1",
@@ -26,5 +26,9 @@
     "typing_inspection-0.4.2-py3-none-any.whl": "5c4d0bade04cec6ac0d03c227c8bdb7c59218e4c6d759b5ac0cea5c34f6a72aa"
   },
   "python": "https://www.python.org/ftp/python/3.13.14/python-3.13.14-embed-amd64.zip",
-  "pythonSha256": "90b4e5b9898b72d744650524bff92377c367f44bd5fbd09e3148656c080ad907"
+  "pythonSha256": "90b4e5b9898b72d744650524bff92377c367f44bd5fbd09e3148656c080ad907",
+  "sources": {
+    "authoring_spec.json": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.0.3/",
+    "capabilities.json": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.0.3/"
+  }
 }

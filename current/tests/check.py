@@ -132,7 +132,7 @@ def browsers():
                 modules(url,story,directory)
                 call(sys.executable,'-I','-B',KIT/'audit/worldkit_audit.py',KIT/'audit/world.json',
                      KIT/'audit/checks.json','--out',directory/'evidence')
-            for test in ['rename','audit','turns','unified','extra','planning','restart']:
+            for test in ['rename','audit','turns','unified','extra','planning','restart','harbor']:
                 call('node',HERE/(test+'.cjs'),url)
         finally:
             server.shutdown()

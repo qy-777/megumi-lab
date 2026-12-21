@@ -558,7 +558,7 @@ async function compute(next,after='play',docToCheck=doc,dialogue=null){
    while(next.path.length<result.frames.length-1){next.autos[next.path.length]='被动';next.path.push('idle')}
    next.step=next.path.length;next.flow=false
  }
- if(next.twist){next.step=doc.rounds;next.twist=null;next.fork=null;next.reports=[];next.autos=[]}
+ if(next.twist){next.captions=[];next.step=doc.rounds;next.twist=null;next.fork=null;next.reports=[];next.autos=[]}
  game={...next,screening:false,history:null,revealed:null,disclosed:null,...result,step:next.step??next.path.length}
  playView()
 }
@@ -579,15 +579,17 @@ async function autoplay(mode){
  if(result.path.length===start)return notify(result.stop+'，请手动选择或委托本步。')
  const autos=result.path.map((_,i)=>i<start?game.autos?.[i]:'原策略')
  const reports=result.path.map((_,i)=>i<start?game.reports?.[i]||{}:{})
- await compute({...game,path:result.path,autos,reports,step:mode==='tour'?0:result.path.length,tour:mode==='tour',instant:false,skipNote:result.stop||''})
+ await compute({...game,path:result.path,autos,reports,captions:game.captions?.slice(0,start),step:mode==='tour'?0:result.path.length,tour:mode==='tour',instant:false,skipNote:result.stop||''})
 }
-async function submit(pick,values,delegated=false){
+async function submit(pick,values,delegated=false,line=''){
+ const captions=(game.captions||[]).slice(0,game.step)
+ captions[game.step]=line
  const path=game.path.slice(0,game.step).concat([pick])
  const reports=(game.reports||[]).slice(0,game.step)
  reports[game.step]=values
  const autos=(game.autos||[]).slice(0,game.step)
  autos[game.step]=delegated
- await compute({...game,flow:!game.fork,twist:game.fork,tour:false,path,reports,autos,step:path.length,skipNote:''})
+ await compute({...game,flow:!game.fork,twist:game.fork,tour:false,path,reports,autos,captions,step:path.length,skipNote:''})
 }
 function author(source){
  workshop(doc,source,next=>compute(initFor(next),'assign',next),(next,frame)=>{
@@ -705,7 +707,7 @@ const commands={
  authorize:()=>compute({...game,authorized:true}),
  hideReports:()=>compute({...game,authorized:false}),
  swapSample:()=>compute({...initFor(doc),seed:sample.seeds.find(x=>x!==game.seed),instant:true,package:true}),
- restart:()=>compute({...game,fork:null,mapPeer:null,mapLayer:null,tour:false,autos:[],origin:null,skipNote:'',path:[],reports:[],authorized:false,eye:null,step:0}),reroll:()=>compute({...init(game.package),seat:game.seat}),
+ restart:()=>compute({...game,fork:null,mapPeer:null,mapLayer:null,tour:false,autos:[],origin:null,skipNote:'',path:[],reports:[],captions:[],authorized:false,eye:null,step:0}),reroll:()=>compute({...init(game.package),seat:game.seat}),
  until:()=>compute({...game},'until'),
  wait:()=>compute({...game},'wait'),
  mine:()=>compute({...game,eye:null})
@@ -1002,10 +1004,10 @@ app.onclick=async ev=>{
     return
   }
   if(k.frame!==undefined){if(game.screening)return screeningFrame(+k.frame);game.step=+k.frame;return playView()}
-  if(k.pick&&!game.eye){
+  if((k.pick||k.reply)&&!game.eye){
     if($('basket')){picks.push(k.pick);basket();return}
     const values=report()
-    if(values)await submit(k.pick,values)
+    if(values)await submit(k.pick||k.reply,values,false,k.line)
   }
  }catch(err){notify(err.message)}
 }
@@ -1137,7 +1139,10 @@ async function loadDemo(){
            screening=null
          }
        }
-       if(query.has('seed')&&(!/^\d{1,10}$/.test(query.get('seed'))||Number(query.get('seed'))>=2**32||query.get('hash')!==digest||!(query.get('sdk')===build.version||(entry.sourceVersion&&entry.sourceVersion===query.get('sdk')))))throw Error('挑战版本或开局号不匹配，请向发起人索取新链接。')
+       const sdk=query.get('sdk'),hash=query.get('hash')
+       const exact=hash===digest&&(sdk===build.version||!!entry.sourceVersion&&entry.sourceVersion===sdk)
+       const migrated=!!hash&&entry.previous?.[sdk]===hash
+       if(query.has('seed')&&(!/^\d{1,10}$/.test(query.get('seed'))||Number(query.get('seed'))>=2**32||!(exact||migrated)))throw Error('挑战版本或开局号不匹配，请向发起人索取新链接。')
        const timer=setTimeout(()=>controller.abort(),9000)
        try{if(!entry.live)sample=await openSample(name,digest,build.files['world.py'],()=>opening)}
        catch{sample=null}

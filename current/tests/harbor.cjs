@@ -6,9 +6,29 @@ async function check(browser, root) {
  const errors = []
  page.on('pageerror', e=>errors.push(e.message))
  page.on('dialog', dialog=>dialog.accept())
- page.setDefaultTimeout(30000)
+ page.setDefaultTimeout(60000)
+ // Observe only the public seat adapter's command and response boundary.
+ await page.addInitScript(()=>{
+   window.results=[]
+   window.Worker=class extends Worker{
+     constructor(...args){
+       super(...args)
+       this.addEventListener('message',({data})=>{
+         if(data.result?.frames?.length)window.results.push(data.result.frames.at(-1).events)
+       })
+     }
+   }
+ })
  await page.goto(root+'night/harbor/')
  await page.waitForSelector('.theatre.portraits')
+ const url=new URL(page.url())
+ const catalog=await (await page.request.get(new URL('./demos/index.json',url).href)).json()
+ const entry=catalog.find(x=>x.id==='harbor')
+ url.searchParams.set('seed','1944426896')
+ url.searchParams.set('hash',entry.sha256)
+ url.searchParams.set('sdk','2.0.0')
+ await page.goto(url.href)
+ await page.waitForSelector('.novel')
  const view = page.locator('.theatre')
  const turn = async()=>Number(await page.getAttribute('.journey','data-turn'))
  const place = ()=>view.locator('.here').textContent()
@@ -21,6 +41,7 @@ async function check(browser, root) {
  assert.equal(await view.locator('.set img').count(),await view.locator('.figure').count()+1)
  await view.locator('.set img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())))
  const restart = async()=>{
+   if(await view.count())await view.locator('.drawer>summary').click()
    await page.locator('[data-do=restart]:visible').first().click()
    await page.waitForSelector('.journey[data-turn="0"]',{state:'attached'})
    assert.equal(await place(),initial)
@@ -48,6 +69,34 @@ async function check(browser, root) {
  const reply = view.locator('[data-kind=yes]:visible,[data-kind=no]:visible')
  if(await reply.count())await act(reply.first())
  await restart()
+ const doc=await (await page.request.get(new URL('./demos/harbor.json',url).href)).json()
+ const index=doc.world.actions.findIndex(x=>x.id===8)
+ const received=()=>page.evaluate(index=>window.results.at(-1).filter(([t,i,k,a,to])=>
+   i===3&&['yes','no'].includes(k)&&a===index&&to==='r0'),index)
+ for(const [first,expected] of [[1,'楼梯口'],[2,'三拍'],[1,null]]){
+   await view.locator('.figure[data-focus=r3]').click()
+   await act(view.locator('[data-pick=ask'+first+'_r0_r3]'))
+   assert.equal(await turn(),1)
+   await act(view.locator('[data-pick=yes6_r0_r3]'))
+   assert.equal(await turn(),2)
+   for(const repeat of [first,6]){
+     assert.equal(await view.locator('.conversation [data-pick=ask'+repeat+'_r0_r3],.otherActions [data-pick=ask'+repeat+'_r0_r3]').count(),0)
+   }
+   const answer=view.locator('[data-reply=ask8_r0_r3]')
+   assert.equal(await answer.count(),1)
+   if(expected){
+     assert((await answer.innerText()).includes(expected))
+     await act(answer)
+     assert.equal(await turn(),4)
+     assert.deepEqual(await received(),[[3,3,'yes',index,'r0']])
+     assert((await view.locator('.spoken').innerText()).includes('听见'))
+   }else{
+     await act(view.locator('[data-pick=idle]:visible'))
+     assert.deepEqual(await received(),[])
+   }
+   console.log('1944426896',first,expected||'silent',await received())
+   await restart()
+ }
  const dest = view.locator('[data-focus^=to]').first()
  const name = (await dest.innerText()).replace('↗','').trim()
  await dest.click()

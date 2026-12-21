@@ -1,6 +1,7 @@
 {
   "layout": "portraits",
   "activeMeters": true,
+  "onceTogether": [1, 2, 6],
   "cover": "assets/cover.webp",
   "people": {
     "0": {"base": "assets/p0.webp"},

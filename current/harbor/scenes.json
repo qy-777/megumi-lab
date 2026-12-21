@@ -1,0 +1,1228 @@
+{
+  "rules": [
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "suggest": [
+        1,
+        2
+      ],
+      "replies": [
+        {
+          "label": "指指自己的左脸",
+          "text": "你指指自己的左脸。「这儿。别用手，越抹越黑。」",
+          "use": 8
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 1,
+      "target": 0,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "texts": [
+        "他没再抹。过了一阵，你发现他在拿手机黑屏照脸。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 1,
+      "target": 0,
+      "delay": 2,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 1,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "suggest": [
+        1,
+        2
+      ],
+      "replies": [
+        {
+          "label": "指指自己的左脸",
+          "text": "你指指自己的左脸。「这儿。别用手，越抹越黑。」",
+          "use": 8
+        }
+      ],
+      "texts": [
+        "周野蹭了蹭脸，手背上也黑了一道。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 1,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "texts": [
+        "他没再抹。过了一阵，你发现他在拿手机黑屏照脸。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 1,
+      "delay": 2,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ],
+      "replies": [
+        {
+          "label": "去车棚找漏气的地方",
+          "text": "你往车棚走。",
+          "use": "move:3"
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 0,
+      "target": 1,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ],
+      "texts": [
+        "周野把两边袖子推到胳膊肘上。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 1,
+      "target": 0,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 0,
+      "target": 1,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 3,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        3
+      ],
+      "replies": [
+        {
+          "label": "动身去厨房",
+          "text": "你朝厨房走去。",
+          "use": "move:1"
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 4,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        4
+      ],
+      "replies": [
+        {
+          "label": "动身去码头",
+          "text": "你朝码头走去。",
+          "use": "move:4"
+        }
+      ]
+    },
+    {
+      "event": "no",
+      "action": 1,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        1
+      ]
+    },
+    {
+      "event": "no",
+      "action": 2,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "no",
+      "action": 3,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        3
+      ]
+    },
+    {
+      "event": "no",
+      "action": 4,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        4
+      ]
+    },
+    {
+      "event": "no",
+      "action": 6,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "no",
+      "action": 8,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        8
+      ]
+    },
+    {
+      "event": "no",
+      "action": 7,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        7
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 1,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        1
+      ],
+      "suggest": [
+        7
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 8,
+      "speaker": 1,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        8
+      ],
+      "suggest": [
+        1,
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "suggest": [
+        1,
+        2
+      ],
+      "replies": [
+        {
+          "label": "把袖口递过去",
+          "text": "你把袖口翻过来。「检查一下，还有没有漏网的。」",
+          "use": 8
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 2,
+      "target": 0,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "texts": [
+        "她用指甲在掌心划了两道。一个小小的井字格。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 2,
+      "target": 0,
+      "delay": 2,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 2,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "suggest": [
+        1,
+        2
+      ],
+      "replies": [
+        {
+          "label": "把袖口递过去",
+          "text": "你把袖口翻过来。「检查一下，还有没有漏网的。」",
+          "use": 8
+        }
+      ],
+      "texts": [
+        "梁青把两只手摊在膝盖上，掌心一层薄薄的粉。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 2,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "texts": [
+        "她用指甲在掌心划了两道。一个小小的井字格。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 2,
+      "delay": 2,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ],
+      "replies": [
+        {
+          "label": "去厨房找盆",
+          "text": "你往厨房走。",
+          "use": "move:1"
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 0,
+      "target": 2,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ],
+      "texts": [
+        "梁青把手背到身后，等你分活。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 2,
+      "target": 0,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 0,
+      "target": 2,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 3,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        3
+      ],
+      "replies": [
+        {
+          "label": "动身去厨房",
+          "text": "你朝厨房走去。",
+          "use": "move:1"
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 4,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        4
+      ],
+      "replies": [
+        {
+          "label": "动身去码头",
+          "text": "你朝码头走去。",
+          "use": "move:4"
+        }
+      ]
+    },
+    {
+      "event": "no",
+      "action": 1,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        1
+      ]
+    },
+    {
+      "event": "no",
+      "action": 2,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "no",
+      "action": 3,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        3
+      ]
+    },
+    {
+      "event": "no",
+      "action": 4,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        4
+      ]
+    },
+    {
+      "event": "no",
+      "action": 6,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "no",
+      "action": 8,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        8
+      ]
+    },
+    {
+      "event": "no",
+      "action": 37,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        37
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 1,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        1
+      ],
+      "suggest": [
+        37
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 8,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        8
+      ],
+      "suggest": [
+        1,
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "suggest": [
+        1,
+        2
+      ],
+      "replies": [
+        {
+          "label": "在她手心敲三拍",
+          "text": "你在她手心敲了三下。「跟不跟得上？」",
+          "use": 8
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 3,
+      "target": 0,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "texts": [
+        "夏至这回没出声。两只脚尖还在一前一后地点。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 3,
+      "target": 0,
+      "delay": 2,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 3,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "suggest": [
+        1,
+        2
+      ],
+      "replies": [
+        {
+          "label": "在她手心敲三拍",
+          "text": "你在她手心敲了三下。「跟不跟得上？」",
+          "use": 8
+        }
+      ],
+      "texts": [
+        "夏至把手掌摊开，停在你膝盖旁边。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 3,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "texts": [
+        "夏至这回没出声。两只脚尖还在一前一后地点。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 3,
+      "delay": 2,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ],
+      "replies": [
+        {
+          "label": "提议去厨房捣乱",
+          "text": "你「去厨房看看？」",
+          "use": 3
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 0,
+      "target": 3,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ],
+      "texts": [
+        "夏至「说吧，听你指挥。」"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 3,
+      "target": 0,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 0,
+      "target": 3,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 3,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        3
+      ],
+      "replies": [
+        {
+          "label": "动身去厨房",
+          "text": "你朝厨房走去。",
+          "use": "move:1"
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 4,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        4
+      ],
+      "replies": [
+        {
+          "label": "动身去码头",
+          "text": "你朝码头走去。",
+          "use": "move:4"
+        }
+      ]
+    },
+    {
+      "event": "no",
+      "action": 1,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        1
+      ]
+    },
+    {
+      "event": "no",
+      "action": 2,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "no",
+      "action": 3,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        3
+      ]
+    },
+    {
+      "event": "no",
+      "action": 4,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        4
+      ]
+    },
+    {
+      "event": "no",
+      "action": 6,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "no",
+      "action": 8,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        8
+      ]
+    },
+    {
+      "event": "no",
+      "action": 67,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        67
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 8,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        8
+      ],
+      "suggest": [
+        1,
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "suggest": [
+        1,
+        2
+      ],
+      "replies": [
+        {
+          "label": "闭上眼听一会儿",
+          "text": "你闭上眼睛。「我还听见一声笑。就刚才那儿。」",
+          "use": 8
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 4,
+      "target": 0,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "texts": [
+        "同一阵风又刮过一遍。你们都没碰暂停键。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 4,
+      "target": 0,
+      "delay": 2,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 4,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "suggest": [
+        1,
+        2
+      ],
+      "replies": [
+        {
+          "label": "闭上眼听一会儿",
+          "text": "你闭上眼睛。「我还听见一声笑。就刚才那儿。」",
+          "use": 8
+        }
+      ],
+      "texts": [
+        "陈禾把耳机线从胳膊下面抽出来，往你这边多让了两寸。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 4,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "texts": [
+        "同一阵风又刮过一遍。你们都没碰暂停键。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 6,
+      "speaker": 0,
+      "target": 4,
+      "delay": 2,
+      "together": true,
+      "hide": [
+        6
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ],
+      "replies": [
+        {
+          "label": "去码头听船",
+          "text": "你往码头走。",
+          "use": "move:4"
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 0,
+      "target": 4,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ],
+      "texts": [
+        "陈禾摘下耳机，绕好线。"
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 4,
+      "target": 0,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 2,
+      "speaker": 0,
+      "target": 4,
+      "delay": 1,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 3,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        3
+      ],
+      "replies": [
+        {
+          "label": "动身去厨房",
+          "text": "你朝厨房走去。",
+          "use": "move:1"
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 4,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        4
+      ],
+      "replies": [
+        {
+          "label": "动身去码头",
+          "text": "你朝码头走去。",
+          "use": "move:4"
+        }
+      ]
+    },
+    {
+      "event": "no",
+      "action": 1,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        1
+      ]
+    },
+    {
+      "event": "no",
+      "action": 2,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        2
+      ]
+    },
+    {
+      "event": "no",
+      "action": 3,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        3
+      ]
+    },
+    {
+      "event": "no",
+      "action": 4,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        4
+      ]
+    },
+    {
+      "event": "no",
+      "action": 6,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        6
+      ],
+      "replies": [
+        {
+          "label": "说你等一会儿",
+          "text": "你「行，我等一会儿。」",
+          "use": 8
+        }
+      ]
+    },
+    {
+      "event": "no",
+      "action": 8,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        8
+      ]
+    },
+    {
+      "event": "no",
+      "action": 97,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        97
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 1,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        1
+      ],
+      "suggest": [
+        97
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 8,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        8
+      ],
+      "suggest": [
+        1,
+        2
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 1,
+      "speaker": 3,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        1
+      ],
+      "replies": [
+        {
+          "label": "告诉她房间在楼梯口",
+          "text": "你「楼梯口那间，门上贴了个歪歪扭扭的五。」",
+          "use": 8
+        },
+        {
+          "label": "说不怕吵，约她练完吃早饭",
+          "text": "你「楼梯口那间。没事，正好叫我起来吃早饭。」",
+          "use": 67
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 37,
+      "speaker": 2,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        37
+      ],
+      "replies": [
+        {
+          "label": "说你喜欢中间软的",
+          "text": "你「我吃中间。你留个圈，我拿个圆。」",
+          "use": 8
+        }
+      ]
+    },
+    {
+      "event": "yes",
+      "action": 97,
+      "speaker": 4,
+      "target": 0,
+      "delay": 0,
+      "together": true,
+      "hide": [
+        97
+      ],
+      "replies": [
+        {
+          "label": "六点，听见船就醒了",
+          "text": "你「六点吧，听见船就醒了。」",
+          "use": 8
+        }
+      ]
+    }
+  ]
+}
