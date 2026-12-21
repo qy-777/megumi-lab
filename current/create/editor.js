@@ -181,6 +181,8 @@ export function editor(d,tab,open,playing,trade,pacts){
          ${input(k+'hold','待确认时怎么说 · 可选，留空关闭',{placeholder:'先问问，下一步再答复'})}
          ${x.hold?'<label>待确认后最多再等几步（1–6）<input type="number" min="1" max="6" data-field="'+k+'holdSteps" value="'+(x.holdSteps??1)+'"></label><small>每笔只答一次，截止仍有效。同步转询至少留两步，收到回信的下一步才能转告。</small>':''}
          ${charges(i,[['yes','答应'],['no','拒绝'],...(x.hold?[['hold','待确认']]:[]),...(x.follow?[['finish','收尾']]:[])])}
+         <label class="inline"><input type="checkbox" data-agreement="${i}" ${x.agreement?'checked':''}>答应后双方都能查看和取消约定</label>
+         ${x.agreement?num(k+'agreement.cancelCost','取消约定消耗',9999):''}
          ${check(k+'follow','同意后，发起人必须再做一步才有成果')}
          ${x.follow?input(k+'finish','这一步叫作什么')+'<small>收到同意后仅下一步可收尾。放弃则发起人没有成果。</small>':'<small>对方同意时，发起人直接获得成果。</small>'}` :''}`
    }

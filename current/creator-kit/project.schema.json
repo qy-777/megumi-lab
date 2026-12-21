@@ -16,7 +16,8 @@
             "inbox",
             "at",
             "energy",
-            "ack"
+            "ack",
+            "agreement"
           ]
         },
         "ref": {
@@ -30,6 +31,11 @@
           "maximum": 2147483647
         },
         "sender": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        "peer": {
           "type": "integer",
           "minimum": 0,
           "maximum": 999999
@@ -53,6 +59,29 @@
             "required": [
               "sender"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "agreement"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "peer"
+            ],
+            "properties": {
+              "value": {
+                "enum": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            }
           }
         }
       ]
@@ -179,7 +208,8 @@
             "revoke",
             "pay",
             "claim",
-            "idle"
+            "idle",
+            "dissolve"
           ]
         },
         "action": {
@@ -1464,6 +1494,52 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 999999
+        },
+        "agreement": {
+          "type": "object",
+          "properties": {
+            "cancelCost": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "cancelCost"
+          ],
+          "additionalProperties": false
+        },
+        "authorizations": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
+              },
+              "peer": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
+              }
+            },
+            "required": [
+              "action",
+              "peer"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "semantics": {
+          "type": "object",
+          "maxProperties": 8,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
         }
       },
       "required": [
@@ -2000,6 +2076,9 @@
           },
           "additionalProperties": false,
           "required": []
+        },
+        "bindingMode": {
+          "const": "bounded"
         }
       },
       "required": [

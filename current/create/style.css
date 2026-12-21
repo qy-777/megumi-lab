@@ -330,3 +330,4 @@ body:has(.novel) .lab-shell{display:none}
 .novel .spoken{z-index:1}
 #intro{margin:2rem auto 0;max-width:36rem;padding:0 1.2rem;line-height:1.8}#intro p:last-child{font-size:1.4em}#warmStatus{display:block;text-align:center}
 #app [data-first][aria-pressed=true]{background:#333;color:white}
+.dawn{white-space:pre-line;margin:1rem auto;padding:1rem;max-width:36rem;line-height:1.8;background:#fff8ee;color:#433832;border-radius:1rem}.dawn button{margin:.25rem}.dawn p:last-child{font-weight:bold}

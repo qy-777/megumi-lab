@@ -1,6 +1,6 @@
 import {auditor} from './auditor.js'
 import {moments,trace,diff} from './turns.js'
-import {mount,backdrop,reunion} from './theatre.js'
+import {mount,backdrop,reunion,closing} from './theatre.js'
 import {dialoguePanel,setBook,book} from './dialogue.js'
 import {tools as moduleTools,openModules} from './modules.js'
 let layout=null
@@ -388,6 +388,14 @@ function playView(){
    }
    graph.querySelector('.verdict').insertAdjacentHTML('beforeend',reunion(doc,game))
    graph.querySelector('.verdict').insertAdjacentHTML('afterend',moments(doc,game))
+   const story=closing(doc,game)
+   if(story){
+     const record=document.createElement('details')
+     record.innerHTML='<summary>查看结局与复盘</summary>'
+     record.append(...graph.childNodes)
+     graph.innerHTML=story
+     graph.append(record)
+   }
    return focusTurn('atlas')
  }
  mount(app,doc,game)
@@ -591,6 +599,8 @@ async function compute(next,after='play',docToCheck=doc,dialogue=null,opening=nu
    next.step=next.path.length;next.flow=false
  }
  if(next.twist){next.captions=[];next.step=doc.rounds;next.twist=null;next.fork=null;next.reports=[];next.autos=(next.autos||[]).slice(0,next.path.length-1)}
+ if(next.morning&&(next.path.length<=next.morning.turn||next.seat!==game?.seat||next.seed!==game?.seed||
+   JSON.stringify(next.path.slice(0,next.morning.turn))!==JSON.stringify(game?.path.slice(0,next.morning.turn))))delete next.morning
  game={...next,screening:false,history:null,revealed:null,disclosed:null,...result,step:next.step??next.path.length}
  playView()
 }
@@ -865,6 +875,17 @@ app.onchange=({target:t})=>{
    touch();edit();scrollTo(0,pos);return
  }
  if(t.id==='eye')return compute({...game,eye:t.value===game.seat?null:t.value})
+ if(t.dataset.agreement!==undefined){
+   const a=doc.actions[+t.dataset.agreement]
+   if(t.checked){
+     if(a.public||a.follow||a.hold||a.gain||a.reward||a.changes?.length){
+       t.checked=false
+       return notify('请先改为私下请求，去掉收尾、待确认和数值变化，双方收益设为零。')
+     }
+     a.agreement={cancelCost:0}
+   }else delete a.agreement
+   touch();edit();return
+ }
  if(t.dataset.need){
    if(t.dataset.need.endsWith('.sellerNeeds'))doc.actions[t.dataset.need.split('.')[1]].sellerNeeds??=[]
    const list=get(doc,t.dataset.need),[person,action]=t.value.split(',').map(Number)
@@ -884,7 +905,7 @@ app.onchange=({target:t})=>{
   if(group==='actions'&&key==='public'&&t.checked)delete doc.actions[idx].trace
   if(group==='actions'&&key==='kind'&&t.value==='ask'){for(const prop of ['hiddenBy','directed','sizes'])delete doc.actions[idx][prop]}
   if(group==='actions'&&key==='kind'&&t.value==='task'){
-   delete doc.actions[idx].hold;delete doc.actions[idx].trace;delete doc.actions[idx].fees
+   delete doc.actions[idx].hold;delete doc.actions[idx].agreement;delete doc.actions[idx].trace;delete doc.actions[idx].fees
   }
   if(key==='hold'){if(!t.value)delete doc.actions[idx].holdSteps;edit();return}
   const pos=scrollY
@@ -1050,7 +1071,7 @@ app.onclick=async ev=>{
     try{
       while(game.step<wake){
         const frame=game.frames[game.step]
-        if(!frame.choices.some(x=>x.kind==='idle')||frame.choices.some(x=>!['idle','task','ask','move'].includes(x.kind)))break
+        if(!frame.choices.some(x=>x.kind==='idle')||frame.choices.some(x=>!['idle','task','ask','move','dissolve'].includes(x.kind)))break
         const values=report(),before=game
         if(!values)break
         await submit('idle',values,'熟睡')

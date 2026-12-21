@@ -51,6 +51,10 @@ export function parseDoc(raw){
  }
  const {people,places,actions,...head}=blank()
  const doc=rules(raw,head)
+ if(raw.bindingMode!==undefined){
+   if(raw.bindingMode!=='bounded')throw Error('未知的行动绑定方式')
+   doc.bindingMode='bounded'
+ }
  if(raw.completionLayout==='dense')doc.completionLayout='dense'
  const amounts=row=>{
    if(!row||typeof row!=='object'||Array.isArray(row)||Object.entries(row).some(([k,v])=>!/^s\d{1,6}$/.test(k)||!Number.isSafeInteger(v)||v<0||v>9999))throw Error('请检查硬消耗。')
@@ -139,6 +143,12 @@ export function parseDoc(raw){
        clean.endings=row.endings.map(x=>rules(x,{goal:'',title:'',text:'',...(Object.hasOwn(x,'meter')?{meter:0,op:'',value:0}:{})}))
      }
      if(key==='people'&&row.motives)clean.motives=records(row.motives,{id:0,name:'',weight:1})
+     if(key==='actions'&&row.agreement)clean.agreement=rules(row.agreement,{cancelCost:0})
+     if(key==='actions'&&row.authorizations)clean.authorizations=records(row.authorizations,{action:0,peer:0})
+     if(key==='actions'&&row.semantics){
+       if(Array.isArray(row.semantics)||typeof row.semantics!=='object'||Object.values(row.semantics).some(v=>typeof v!=='string'))throw Error('行动含义应为文字字段')
+       clean.semantics=structuredClone(row.semantics)
+     }
      if(key==='actions'&&row.changes)clean.changes=records(row.changes,{meter:0,on:'',who:'',delta:1})
      if(key==='people'&&row.estimates)clean.estimates=estimateSpec(row.estimates)
      if(key==='people'&&row.reception){

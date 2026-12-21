@@ -47,7 +47,7 @@ def snapshot(w,s,n,menu,signals,d):
             continue
         if not view.active or kind=='move' and location==a['index']:continue
         rule=None if kind=='move' else d['actions'][a['index']]
-        if kind=='cancel':continue
+        if kind in ('cancel','dissolve'):continue
         if kind in PLEDGE:continue # avoid revealing unreceived requests through hints
         if kind in ('take','pass'):
             sender=next(j for j,r in enumerate(d['people']) if 'r'+str(r['id'])==a['peer'])
@@ -119,6 +119,11 @@ def snapshot(w,s,n,menu,signals,d):
         for item in choices:
             item['fees']={k:v*item.get('quantity',1) for k,v in costs_for(d,item['kind'],item.get('index')).items()}
     ledger={}
+    if any(a.get('agreement') or a.get('semantics') for a in d['actions']):
+        from megumi.worldkit import memory_for
+        memory=memory_for(d,['r'+str(p['id']) for p in d['people']],signals,info)
+        ledger['agreements']=memory['agreements']
+        ledger['meanings']=[row for row in memory['events'] if row.get('semantics') and row['turn']==info.turn-1]
     if any(x.get('utility') for x in d['people']):
         from megumi.worldkit import utility_for, estimates_for
         names=['r'+str(person['id']) for person in d['people']]
@@ -164,7 +169,7 @@ def terminal_activity(d,wire):
     activity={'r'+str(i):[[] for _ in range(d['rounds'])] for i in rules.get('activity',[])}
     links={('r'+str(r['from']),'r'+str(r['to']),r['action']) for r in rules.get('messages',[])}
     texts={a['id']:a['name'] for a in d['actions']}
-    verbs=dict(ask='询问',yes='答应',no='拒绝',hold='待确认',finish='收尾',offer='提出',take='尝试接受',move='移动',task='行动',loan='申请',pay='支付',agree='同意',deny='拒绝授权',claim='领取',withdraw='撤回',revoke='撤销')
+    verbs=dict(dissolve='取消约定',ask='询问',yes='答应',no='拒绝',hold='待确认',finish='收尾',offer='提出',take='尝试接受',move='移动',task='行动',loan='申请',pay='支付',agree='同意',deny='拒绝授权',claim='领取',withdraw='撤回',revoke='撤销')
     verbs['pass']='谢绝'
     def label(x):
         return verbs.get(x['kind'],'行动')+(' · '+texts.get(x['action'],'') if x['kind']!='move' else '')

@@ -4,7 +4,7 @@ import {esc as e,role} from './model.js'
 // Lab's curved paths and Studio's ring / focus filter, using only projected evidence.
 const loc=(d,i)=>i===-1?'在途':d.places.find(x=>x.id===i)?.name
 const actor=(d,k)=>d.people.find(x=>role(x)===k)?.name||'未公开'
-const kinds={ask:'请求',yes:'答应',no:'婉拒',hold:'待确认',task:'行动',offer:'报价',take:'接受',pass:'谢绝',finish:'交付',move:'移动',pay:'付款',loan:'申请',agree:'同意授权',deny:'拒绝授权',claim:'领取',withdraw:'撤回',revoke:'撤销'}
+const kinds={dissolve:'取消约定',ask:'请求',yes:'答应',no:'婉拒',hold:'待确认',task:'行动',offer:'报价',take:'接受',pass:'谢绝',finish:'交付',move:'移动',pay:'付款',loan:'申请',agree:'同意授权',deny:'拒绝授权',claim:'领取',withdraw:'撤回',revoke:'撤销'}
 const bare=(d,g,t)=>[g.path[t-1]].flat().map(id=>g.frames[t-1].choices.find(o=>o.id===id)).filter(Boolean)
 function projected(d,g){
  const rows=[]

@@ -24,9 +24,9 @@ export function renderGame(d,game,promptOnly=false){
   if(x.kind==='move')return '去'+places[x.index]
   const a=d.actions[x.index],peer=ids[x.peer]
   if(a.pledge)return pactLabel[x.kind]+' · '+e(a.name)+' · '+peer
-  return ({hold:'请'+peer+'等我核实 · '+e(a.name),offer:'发出承诺 · '+e(a.name),take:'接受 · '+e(a.name),pass:'谢绝 · '+e(a.name),ask:'向'+peer+'发起「'+e(a.name)+'」',yes:'同意'+peer+'的「'+e(a.name)+'」',no:'拒绝'+peer+'的「'+e(a.name)+'」',task:e(a.name)+(peer?' → '+peer:'')+(x.quantity?' × '+x.quantity:''),finish:e(a.finish)+' · '+peer})[x.kind]
+  return ({dissolve:'取消与'+peer+'的「'+e(a.name)+'」',hold:'请'+peer+'等我核实 · '+e(a.name),offer:'发出承诺 · '+e(a.name),take:'接受 · '+e(a.name),pass:'谢绝 · '+e(a.name),ask:'向'+peer+'发起「'+e(a.name)+'」',yes:'同意'+peer+'的「'+e(a.name)+'」',no:'拒绝'+peer+'的「'+e(a.name)+'」',task:e(a.name)+(peer?' → '+peer:'')+(x.quantity?' × '+x.quantity:''),finish:e(a.finish)+' · '+peer})[x.kind]
  }
- const text=(a,k)=>a.pledge?e(a.say)+' · '+pactTerms(a):a.kind==='deal'?e(({offer:a.say+' '+terms(d,a),take:'已申请交割，结果以收据为准。',pass:'这次不接受。'})[k]):e(a[({hold:'hold',ask:'say',task:'say',yes:'yes',no:'no',finish:'finish'})[k]])
+ const text=(a,k)=>k==='dissolve'?'取消约定 · '+e(a.name):a.pledge?e(a.say)+' · '+pactTerms(a):a.kind==='deal'?e(({offer:a.say+' '+terms(d,a),take:'已申请交割，结果以收据为准。',pass:'这次不接受。'})[k]):e(a[({hold:'hold',ask:'say',task:'say',yes:'yes',no:'no',finish:'finish'})[k]])
  function message([t,i,kind,index,peer,q]){
    const a=d.actions[index],origin=e(d.people[i].name)
    if(kind==='contact')return '<div class="msg"><small>第 '+(t+1)+' 步 · 只见往来</small><b>'+origin+' 联系了别人</b>你看不到收件人和内容。</div>'
@@ -97,7 +97,7 @@ export function renderGame(d,game,promptOnly=false){
    const gain=x.kind==='yes'?a.reward:['finish','task'].includes(x.kind)?a.gain*(x.quantity||1):0
    return '<button class="action '+(['finish','yes'].includes(x.kind)?'soft':'')+'" data-pick="'+e(x.id)+'" data-kind="'+x.kind+'" '+(eye?'disabled':'')+'><b>'+label(x)+'</b>'+note+'<small>'+(x.cost?res+' −'+x.cost:'不消耗'+res)+(gain?' · '+((a.hiddenBy>=0||a.hiddenEnv>=0)||a.process?'成功时':'')+unit+' +'+gain:'')+'</small></button>'
  }
- const priorities=['cancel','agree','deny','pay','claim','revoke','withdraw','loan','finish','take','pass','yes','no','hold','task','offer','ask','move','idle']
+ const priorities=['dissolve','cancel','agree','deny','pay','claim','revoke','withdraw','loan','finish','take','pass','yes','no','hold','task','offer','ask','move','idle']
  const families=new Map()
  for(const x of at.choices.slice().sort((a,b)=>priorities.indexOf(a.kind)-priorities.indexOf(b.kind))){
    const key=x.kind+'-'+(x.index??x.id)
@@ -107,7 +107,7 @@ export function renderGame(d,game,promptOnly=false){
  const buttons=[...families.values()].map(rows=>{
    const x=rows[0]
    if(rows.length===1)return button(x)
-   const title=({task:'办理',ask:'发起',yes:'同意',no:'拒绝',hold:'待确认',finish:'收尾'})[x.kind]
+   const title=({dissolve:'取消约定',task:'办理',ask:'发起',yes:'同意',no:'拒绝',hold:'待确认',finish:'收尾'})[x.kind]
    return '<details class="family" data-family="'+x.kind+'"><summary>'+title+' · '+e(d.actions[x.index].name)+(x.kind==='task'?'　选择对象或数量（':'　选择对象（')+rows.length+'）</summary><small>每个对象分别消耗。'+(at.space?'选择后加入本步计划，确认后再执行。':'点选一个对象立即执行。')+'</small>'+rows.map(button).join('')+'</details>'
  }).join('')
  const relevantLocks=at.locked.filter(x=>x.route==null||x.source===at.location)

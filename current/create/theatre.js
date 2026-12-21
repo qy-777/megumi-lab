@@ -88,7 +88,7 @@ export function mount(app,d,g){
  const cues=narrative?sceneCues(d,g,art.rules,art.onceTogether):[]
  const aside=document.createElement('details')
  aside.className='ambient'
- aside.innerHTML='<summary>周围的动静</summary>'
+ aside.innerHTML='<summary>'+e(art.watchLabel||'周围的动静')+'</summary>'
  if(narrative){
    box.classList.add('novel')
    const time=box.querySelector('header div:last-child')
@@ -163,6 +163,7 @@ export function mount(app,d,g){
        const a=d.actions[x.index],peer=d.people.find(p=>role(p)===x.peer)
        if(x.kind==='move'){if(!caption)say('我','去'+d.places.find(p=>p.id===x.index)?.name);continue}
        if(!a)continue
+       if(x.kind==='dissolve'){say('我','取消了和'+peer.name+'的约定 · '+a.name);continue}
        if(!caption)say('我'+(peer?' → '+peer.name:''),x.kind==='offer'?a.name:(typeof a[['task','ask'].includes(x.kind)?'say':x.kind]==='string'&&a[['task','ask'].includes(x.kind)?'say':x.kind]||a.name))
        if(x.kind==='ask')pending.push({x,t,peer})
      }
@@ -258,6 +259,7 @@ export function mount(app,d,g){
  for(const x of nodes){
    const b=pick(x)||box.querySelector('[data-pick="'+CSS.escape(x.id)+'"]')
    const a=d.actions[x.index]
+   if(x.kind==='dissolve')continue
    if(x.kind==='idle'){b.textContent='听听周围';continue}
    if(x.kind==='move'){b.textContent='去'+d.places.find(z=>z.id===x.index)?.name;continue}
    if(x.kind==='offer'){b.querySelector('b').textContent=a.name;continue}
@@ -273,7 +275,18 @@ export function mount(app,d,g){
    head.textContent=head.textContent.replace(/^(办理|发起|回应) · /,'').replace(/　选择对象.*$/,'')
    if(!f.space)family.querySelector(':scope>small')?.remove()
  }
- if(narrative&&aside.children.length>1)acts.after(aside)
+ if(narrative&&aside.children.length>1)spoken.append(aside)
+ for(const pact of f.agreements||[]){
+   const peer=d.people.find(p=>role(p)===pact.peer)
+   const action=d.actions.find(a=>a.id===pact.action)
+   if(!action||!peer)continue
+   const prev=previous?.agreements?.find(x=>x.peer===pact.peer&&x.action===pact.action)
+   if(pact.active||prev?.active){
+     const note=document.createElement('small')
+     note.textContent=peer.name+' · '+action.name+' · '+(pact.active?'约好了':'约定已取消')
+     spoken.append(note)
+   }
+ }
  const arrange=narrative?stageChoices(box,d,g,nodes,cues):null
  const focus=k=>{
    box.querySelectorAll('[data-focus]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.focus===k)))
@@ -299,6 +312,32 @@ export function mount(app,d,g){
    }
  })
  focus('all')
+ const morning=art.morning
+ if(narrative&&morning&&g.step===morning.turn&&!g.fork){
+   const promises=(f.agreements||[]).filter(x=>x.active&&art.reunion?.actions?.includes(x.action))
+   const met=f.location===morning.place&&near.find(p=>promises.some(x=>x.peer===role(p)))
+   const present=met||near[0]
+   const line=met?morning.together:promises.length?morning.missed:present?morning.company:morning.alone
+   const panel=document.createElement('section')
+   panel.className='dawn'
+   const voice=key=>present&&morning[key]?.[present.id]?'<p>'+e(present.name)+'　'+e(morning[key][present.id])+'</p>':''
+   const answer=photo=>{
+     g.morning={photo,turn:g.step,peer:present?.id}
+     panel.innerHTML='<p>'+e(photo?morning.taken:morning.skipped)+'</p>'+voice(photo?'afterPhoto':'afterSkip')
+   }
+   if(g.morning)answer(g.morning.photo)
+   else{
+     panel.innerHTML='<p>'+e(line)+'</p>'+voice('voices')
+     for(const photo of [true,false]){
+       const b=document.createElement('button')
+       b.dataset.photo=String(photo)
+       b.textContent=photo?morning.photo:morning.skip
+       b.onclick=()=>answer(photo)
+       panel.append(b)
+     }
+   }
+   spoken.after(panel)
+ }
  const alarm=art.alarm
  if(alarm&&g.step===alarm.at&&!g.fork&&!g.tour&&!f.space&&g.step===g.path.length&&Array.isArray(alarm.choices)){
    const panel=document.createElement('section')
@@ -318,11 +357,28 @@ export function mount(app,d,g){
  }
 }
 
+export function closing(d,g){
+ if(!Array.isArray(art.roll)||g.eye||g.screening)return ''
+ const choice=g.morning
+ const shot=choice&&art.morning?(choice.photo?art.morning.photoTail:art.morning.skipTail):''
+ return '<section class="dawn">'+[shot,...art.roll].filter(Boolean).map(line=>'<p>'+e(line)+'</p>').join('')+'</section>'
+}
+
 export function reunion(d,g){
  const rule=art.reunion
  if(!Array.isArray(rule?.actions)||!Array.isArray(rule.meters)||g.eye||g.screening)return ''
  const place=d.places.find(p=>p.id===rule.place)
  if(!place)return ''
+ if(g.frames[g.step].agreements){
+   const lines=[]
+   for(const pact of g.frames[g.step].agreements){
+     if(!rule.actions.includes(pact.action))continue
+     const peer=d.people.find(p=>role(p)===pact.peer)
+     const met=g.frames.some((f,t)=>t>=rule.from&&g.autos?.[t]!=='熟睡'&&f.location===rule.place&&f.present.includes(pact.peer)&&f.agreements?.some(x=>x.active&&x.peer===pact.peer&&x.action===pact.action))
+     lines.push(peer.name+' · '+(met?'在'+place.name+'碰面':pact.active?'约好了，没在'+place.name+'碰面':'约定已取消'))
+   }
+   return lines.length?'<p>'+lines.map(e).join('<br>')+'</p>':''
+ }
  const accepted=new Map(),met=new Map()
  const record=(index,peer)=>{
    const i=rule.actions.indexOf(d.actions[index]?.id)

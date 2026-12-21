@@ -2,11 +2,11 @@ import {readChecks,editChecks,describeChecks} from './checks.js'
 import {esc as e} from './model.js'
 const conditions={sentYes:'我上一步答应了',above:'本人存量高于',below:'本人存量低于',stock:'本人存量不超过',always:'只要能做',ready:'我有余力',busy:'我另有安排',low:'剩余精力不超过',received:'上一步收到求助',accepted:'上一步收到同意',rejected:'上一步收到拒绝',seen:'上一步看见行动消息',here:'有人与我同地',done:'我已完成'}
 const pact={loan:'申请授权',agree:'同意授权',deny:'拒绝授权',withdraw:'撤回申请',revoke:'撤销余额',pay:'主动交付一份',claim:'支取一份'}
-const actions={...pact,cancel:'取消办理',offer:'发出交易承诺',take:'接受交易',pass:'谢绝交易',hold:'答复待确认',yes:'接受请求',no:'拒绝请求',finish:'兑现或收尾',ask:'发起请求',task:'直接行动 / 发消息',move:'前往地点',idle:'等一步'}
+const actions={...pact,dissolve:'取消双方约定',cancel:'取消办理',offer:'发出交易承诺',take:'接受交易',pass:'谢绝交易',hold:'答复待确认',yes:'接受请求',no:'拒绝请求',finish:'兑现或收尾',ask:'发起请求',task:'直接行动 / 发消息',move:'前往地点',idle:'等一步'}
 const base=()=>({when:'always',kind:'yes',action:-1,event:-1,source:-1,peer:-1,value:1,priority:5,weight:1,place:-1})
 const asset=r=>['stock','above','below'].includes(r.when)
 const event=r=>['sentYes','received','accepted','rejected','seen'].includes(r.when)
-const interpersonal=r=>Object.hasOwn(pact,r.kind)||['yes','no','hold','finish','ask','take','pass'].includes(r.kind)
+const interpersonal=r=>Object.hasOwn(pact,r.kind)||['dissolve','yes','no','hold','finish','ask','take','pass'].includes(r.kind)
 export function cleanRule(r){
  if(!r||!Object.hasOwn(conditions,r.when)||!Object.hasOwn(actions,r.kind))throw Error('无法读取条件行为。')
  if(asset(r)&&!Number.isSafeInteger(r.stock))throw Error('请选择资源。')
@@ -71,9 +71,9 @@ export function behavior(d,index,commit,suggested,focus){
    if(r.when==='low')fields+=number('value','数量')
    if(event(r)||r.when==='here')fields+=select('source','来自谁 / 谁在场',people)
    if(event(r)||r.when==='done')fields+=select('event','观察哪件事',[...(r.when==='done'?[]:[[-1,'任一消息']]),...opt(d.actions.filter(a=>['seen','done'].includes(r.when)||a.kind==='ask'))])
-   fields+=select('kind','就尝试',Object.entries(actions).filter(([key])=>Object.hasOwn(pact,key)?d.actions.some(a=>a.pledge):key==='cancel'?d.actions.some(a=>a.process?.cancel):key==='hold'?d.actions.some(a=>a.hold):!['take','offer','pass'].includes(key)||d.actions.some(a=>a.kind==='deal')))
+   fields+=select('kind','就尝试',Object.entries(actions).filter(([key])=>Object.hasOwn(pact,key)?d.actions.some(a=>a.pledge):key==='dissolve'?d.actions.some(a=>a.agreement):key==='cancel'?d.actions.some(a=>a.process?.cancel):key==='hold'?d.actions.some(a=>a.hold):!['take','offer','pass'].includes(key)||d.actions.some(a=>a.kind==='deal')))
    if(r.kind==='move')fields+=select('place','目的地',opt(d.places))
-   else if(r.kind!=='idle')fields+=select('action','具体行动',any.concat(opt(d.actions.filter(a=>a.kind===(Object.hasOwn(pact,r.kind)?'pledge':['task','cancel'].includes(r.kind)?'task':['take','pass','offer'].includes(r.kind)?'deal':'ask')&&(r.kind!=='cancel'||a.process?.cancel)&&(r.kind!=='finish'||a.follow)&&(r.kind!=='hold'||a.hold)))))
+   else if(r.kind!=='idle')fields+=select('action','具体行动',any.concat(opt(d.actions.filter(a=>a.kind===(Object.hasOwn(pact,r.kind)?'pledge':['task','cancel'].includes(r.kind)?'task':['take','pass','offer'].includes(r.kind)?'deal':'ask')&&(r.kind!=='dissolve'||a.agreement)&&(r.kind!=='cancel'||a.process?.cancel)&&(r.kind!=='finish'||a.follow)&&(r.kind!=='hold'||a.hold)))))
    if(interpersonal(r)||r.kind==='task'&&d.actions.some(a=>a.directed))fields+=select('peer','对谁',people)
    if((d.relations?.length&&r.peer===-1&&(interpersonal(r)||r.kind==='task'&&d.actions.some(a=>a.directed&&[a.id,-1].includes(r.action))))||r.rank){
      const items=[['','按可选名单顺序'],...(d.relations||[]).flatMap(x=>[['max:'+x.id,x.name+'最高'],['min:'+x.id,x.name+'最低']])]
