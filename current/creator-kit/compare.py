@@ -3,6 +3,7 @@ import argparse
 import asyncio
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 from time import perf_counter
 
@@ -18,13 +19,30 @@ def variants(world):
             p["horizon"] = 1
     for p in swapped["people"]:
         terms = p.get("utility", [])
-        if terms:
+        score = next((x for x in terms if x["kind"] == "score"), None)
+        meters = [x for x in terms if x["kind"] == "meter"]
+        if score and len({x["weight"] for x in meters}) == 1:
+            value = score["weight"]
+            score["weight"] = meters[0]["weight"]
+            for term in meters:
+                term["weight"] = value
+        elif terms:
             lo = min(terms, key=lambda t:t["weight"])
             hi = max(terms, key=lambda t:t["weight"])
             lo["weight"], hi["weight"] = hi["weight"], lo["weight"]
+    no_task = deepcopy(world)
+    individual = {a["id"] for a in world["actions"]
+                  if a["kind"]=="task" and not a.get("directed")}
+    for p in no_task["people"]:
+        for prediction in p.get("forecasts", []):
+            if prediction["kind"]=="task" and prediction["action"] in individual:
+                for change in prediction["changes"]:
+                    if change["kind"]=="score":
+                        change["delta"]=0
+    validate(no_task)
     validate(short)
     validate(swapped)
-    return {"original":world, "short":short, "swap":swapped}
+    return {"original":world, "short":short, "swap":swapped, "noTaskScore":no_task}
 
 
 class Probe(SeatPolicy):
@@ -71,13 +89,14 @@ async def compare(world, seed):
             raise ValueError("unexpected planning horizon")
         summary[role] = dict(calls=len(own), planned=len(plans),
             changes={k:sum(r[k]["actions"] != r["original"]["actions"] for r in own)
-                     for k in ("short","swap")},
+                     for k in policies if k!="original"},
             utility=utility_for(d,names,signals,w.observe(s,role).info) if p.get("utility") else None)
     return dict(seed=seed, fingerprint=digest, summary=summary, rows=rows,
                 seconds=round(perf_counter()-start,3))
 
 
 if __name__ == "__main__":
+    os.environ["MEGUMI_SANDBOX_MODE"]="1"
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project",type=Path)
     parser.add_argument("seed",type=int,nargs="+")

@@ -143,6 +143,7 @@ if __name__=='__main__':
         architecture()
         call(sys.executable,"-I",HERE/"resume.py")
         call(sys.executable,"-I",HERE/"paths.py")
+        call(sys.executable,"-I",HERE/"pairs.py")
         vectors()
         planning()
     browsers()

@@ -1,7 +1,7 @@
 const { chromium } = require('playwright-core')
 const assert = require('node:assert/strict')
 
-async function check(browser, root) {
+async function check(browser, root, edition) {
  const page = await browser.newPage({ viewport:{width:360,height:740}, isMobile:true, hasTouch:true, reducedMotion:'reduce' })
  const errors = []
  page.on('pageerror', e=>errors.push(e.message))
@@ -19,11 +19,13 @@ async function check(browser, root) {
      }
    }
  })
- await page.goto(root+'night/harbor1/')
+ await page.goto(root+(edition==='harbor'?'night/harbor1/':'night/harbor/'))
  await page.waitForSelector('.theatre.portraits')
  const url=new URL(page.url())
  const catalog=await (await page.request.get(new URL('./demos/index.json',url).href)).json()
- const entry=catalog.find(x=>x.id==='harbor')
+ const entry=catalog.find(x=>x.id===edition)
+ assert.equal(url.searchParams.get('demo'),edition)
+ if(edition==='harbor')assert.equal(entry.sha256,'159446802b207268104169e6cf297b2b45e96ec9f5b1cc11ea489ccb5955cfd5')
  url.searchParams.set('seed','1944426896')
  url.searchParams.set('hash',entry.sha256)
  url.searchParams.set('sdk','2.0.0')
@@ -69,18 +71,19 @@ async function check(browser, root) {
  const reply = view.locator('[data-kind=yes]:visible,[data-kind=no]:visible')
  if(await reply.count())await act(reply.first())
  await restart()
- const doc=await (await page.request.get(new URL('./demos/harbor.json',url).href)).json()
+ const doc=await (await page.request.get(new URL('./demos/'+edition+'.json',url).href)).json()
  const index=doc.world.actions.findIndex(x=>x.id===8)
  const received=()=>page.evaluate(index=>window.results.at(-1).filter(([t,i,k,a,to])=>
    i===3&&['yes','no'].includes(k)&&a===index&&to==='r0'),index)
  for(const [first,expected] of [[1,'楼梯口'],[2,'三拍'],[1,null]]){
    await view.locator('.figure[data-focus=r3]').click()
-   await act(view.locator('[data-pick=ask'+first+'_r0_r3]'))
+   const pick=edition==='harbor2'&&first===2?'a27':'ask'+first+'_r0_r3'
+   await act(view.locator('[data-pick='+pick+']:visible'))
    assert.equal(await turn(),1)
    await act(view.locator('[data-pick=yes6_r0_r3]'))
    assert.equal(await turn(),2)
-   for(const repeat of [first,6]){
-     assert.equal(await view.locator('.conversation [data-pick=ask'+repeat+'_r0_r3],.otherActions [data-pick=ask'+repeat+'_r0_r3]').count(),0)
+   for(const repeat of [pick,'ask6_r0_r3']){
+     assert.equal(await view.locator('.conversation [data-pick='+repeat+'],.otherActions [data-pick='+repeat+']').count(),0)
    }
    const answer=view.locator('[data-reply=ask8_r0_r3]')
    assert.equal(await answer.count(),1)
@@ -117,12 +120,50 @@ async function check(browser, root) {
  assert(lights.size>=3)
  await page.waitForSelector('#atlas')
  await restart()
+ if(edition==='harbor2'){
+   // Rewording an utterance is a display-only operation. Exercise the shipped
+   // dialogue adapter against identical delivered signals.
+   const lines=await page.evaluate(async doc=>{
+     const {heard,setBook}=await import('./dialogue.js')
+     const a=doc.world.actions.findIndex(x=>x.id===6)
+     const events=[[0,3,'ask',a,'r0'],[2,3,'ask',a,'r0']]
+     const before=JSON.stringify([doc.world,events])
+     setBook(doc.world,doc.dialogue)
+     const lines=events.map(([t])=>heard(doc.world,events,t,3,'ask',a))
+     const script=structuredClone(doc.dialogue)
+     script.lines.find(x=>x.action===6&&x.kind==='ask'&&x.speaker===3).texts.reverse()
+     setBook(doc.world,script)
+     lines.push(heard(doc.world,events,0,3,'ask',a))
+     setBook(doc.world,{...doc.dialogue,stage:doc.stage})
+     if(JSON.stringify([doc.world,events])!==before)throw Error('dialogue mutated simulation inputs')
+     return lines
+   },doc)
+   assert.equal(new Set(lines).size,3)
+   for(const p of doc.world.people.slice(1)){
+     await view.locator('.drawer>summary').click()
+     await view.locator('.drawer .challenge:has([data-recast])>summary').click()
+     await view.locator('[data-recast=r'+p.id+']').click()
+     await page.waitForFunction(id=>new URL(document.querySelector('input[aria-label="挑战链接"]').value).searchParams.get('seat')==='r'+id,p.id)
+     assert.equal(await turn(),0)
+   }
+   await act(view.locator('[data-pick=idle]:visible'))
+   const start=await turn()
+   await view.locator('.drawer>summary').click()
+   await view.locator('.drawer .challenge:has([data-recast])>summary').click()
+   await view.locator('[data-do=tourFromHere]').click()
+   await view.locator('[data-tour=take]').waitFor()
+   assert.equal(await turn(),start)
+   await view.locator('[data-tour=take]').click()
+   await view.locator('.conversation').waitFor()
+   assert.equal(await turn(),start)
+ }
+ await page.close()
  assert.deepEqual(errors,[])
  console.log('PASS viewport, target isolation, request, movement, idle, lighting, 24-step replay, restart')
 }
 
 ;(async()=>{
  const browser = await chromium.launch({channel:'chrome'})
- try{await check(browser,process.argv[2])}
+ try{for(const edition of ['harbor','harbor2'])await check(browser,process.argv[2],edition)}
  finally{await browser.close()}
 })()
