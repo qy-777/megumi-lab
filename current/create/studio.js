@@ -7,7 +7,7 @@ let layout=null
 import {editPreferences} from './preferences.js'
 import {rehearse} from './rehearse.js'
 import {advise,poster,checkpoint,compareRuns} from './insight.js'
-import {openSample,playback,hasSample,takeEarly,sampleFile} from './instant.js'
+import {buildFetch,openSample,playback,hasSample,takeEarly,sampleFile} from './instant.js'
 let sample=null,sampleDoc=null,publicDemo=null,screening=null
 import {dynamics,endings,delaySheet} from './dynamics.js'
 import {timetable,sizes} from './schedule.js'
@@ -23,7 +23,7 @@ import {editor,tabs} from './editor.js'
 import {renderGame} from './play.js'
 import {importCard} from './card.js'
 const $=id=>document.getElementById(id),app=$('app'),storage='megumi.creation.v1.'
-const buildResponse=await fetch('build.json',{cache:'no-cache',signal:AbortSignal.timeout?.(25000)})
+const buildResponse=await buildFetch
 if(!buildResponse.ok)throw Error('构建清单下载失败')
 const build=await buildResponse.json()
 $('sdk').textContent='候选 '+build.version
@@ -49,6 +49,7 @@ function library(){
  return entries.sort((a,b)=>b.date-a.date).map(x=>'<div class="panel spread"><div><b>'+e(x.title)+'</b><br><small>'+new Date(x.date).toLocaleString()+'</small></div><button data-load="'+e(x.id)+'">继续编辑 →</button></div>').join('')
 }
 function home(){
+ $('intro')?.remove()
  if(new URLSearchParams(location.search).has('demo'))history.replaceState(null,'',location.pathname)
  mode='home'
  if(new URLSearchParams(location.search).has('mine')){
@@ -75,8 +76,9 @@ function home(){
    history.replaceState(null,'',location.pathname)
  }
 }
+const published=new WeakSet()
 function start(d,key,section='world',editing=true,source=null,dialogue=null){
- setBook(d,dialogue)
+ setBook(d,published.has(dialogue)?{...dialogue,stage:{...dialogue.stage,images:{}}}:dialogue)
  backdrop(dialogue?.stage)
  layout=source
  doc=d;tab=section;id=key||crypto.randomUUID();dirty=false;open=new Set();game=null;scroll=0;if(editing)edit()
@@ -310,9 +312,19 @@ function showControls(){
  else $('options').prepend(row)
 }
 function playView(){
+ $('intro')?.remove()
  mode='play';picks=[];app.innerHTML=renderGame(doc,game);basket();extras();
  if(game.package&&sampleDoc===doc&&publicDemo){
    if(screening)showControls()
+   if(game.opening&&game.step===0){
+     const intro=document.createElement('details')
+     intro.className='challenge'
+     intro.innerHTML='<summary>开场 · 第 '+(game.seed+1)+' 组</summary>'+
+       game.opening.map(line=>'<p>'+e(line)+'</p>').join('')+
+       '<small>从八组引擎记录随机抽取首帧，后续按相同开局号在本机计算。</small>'
+     app.prepend(intro)
+     intro.insertAdjacentHTML('afterend','<small id="warmStatus">'+e(warmPhase||'启动计算线程')+'</small>')
+   }
    const url=new URL('.',location.href)
    url.search=new URLSearchParams({demo:publicDemo.name,mode:'play',seed:game.seed,seat:game.seat,hash:publicDemo.digest,sdk:build.version})
    const box=document.createElement('details')
@@ -402,18 +414,26 @@ function focusTurn(id){
 }
 // A host can resolve an exact, authorized SDK frame here instead of starting
 // the worker. The job contains local private inputs and must never be uploaded.
-let worker,warmPhase=''
+let worker,warmPhase='',finishWarm,waiting
 const engine=()=>worker??=new Worker('./worker.js?v='+build.files['worker.js'])
 // Only an explicit play intent starts speculative loading. A real job takes
 // ownership of this worker immediately and queues behind boot, never behind UI.
 function warm(){
  if(worker||typeof Worker!=='function'||typeof WebAssembly!=='object')return
  let w
- const discard=()=>{if(w&&worker===w&&w.onmessage===receive){w.terminate();worker=null}}
+ waiting=new Promise(resolve=>{finishWarm=resolve})
+ const discard=()=>{if(w&&worker===w&&w.onmessage===receive){w.terminate();worker=null;finishWarm()}}
  const receive=({data})=>{
    if(data.id!==0)return
-   if(data.stage){warmPhase=data.stage;return}
+   if(data.stage){
+     warmPhase=data.stage
+     const status=$('warmStatus')
+     if(status)status.textContent=data.stage
+     return
+   }
    if(!data.ready)return discard()
+   $('warmStatus')?.remove()
+   finishWarm()
    warmPhase=''
    w.onmessage=w.onerror=w.onmessageerror=null
  }
@@ -423,7 +443,7 @@ function warm(){
    w.onerror=w.onmessageerror=discard
    w.postMessage({id:0,warm:true,progress:true})
    setTimeout(discard,90000)
- }catch{discard()}
+ }catch{discard();finishWarm()}
 }
 function requestFrames(job,{signal,progress}){
  return new Promise(resolve=>{
@@ -522,7 +542,7 @@ async function withRecovery(job,loading){
   else{panel.close();panel.remove()}
  }
 }
-async function compute(next,after='play',docToCheck=doc,dialogue=null){
+async function compute(next,after='play',docToCheck=doc,dialogue=null,opening=null){
  if(busy)return
  const invalid=(error,field)=>after==='assign'?{error,field}:fail(error,field)
  if(!docToCheck.resource.trim())return invalid('请命名消耗资源。','resource')
@@ -537,7 +557,7 @@ async function compute(next,after='play',docToCheck=doc,dialogue=null){
  try{
    const job={d,flow:!!next.flow,twist:next.twist,personal:next.eye?null:next.personal,path:next.path,seed:next.seed,seat:next.seat,inspect:next.eye,reports:next.reports||[],authorized:!!next.authorized&&!next.eye,wait:after==='wait',until:after==='until'}
    const cached=next.instant&&next.package&&sampleDoc===docToCheck?playback(sample,job):null
-   result=cached||await withRecovery(job,loading)
+   result=opening||cached||await withRecovery(job,loading)
  }finally{busy=false}
  if(result.cancelled){
    if(loading)return home()
@@ -713,7 +733,7 @@ const commands={
  new:()=>{if(leave())start(blank())},
  sample:async()=>{if(leave())start(parseDoc(await (await fetch('sample.json')).json()),null,'actions')},
  resume:()=>{if(game?.package)playView();else edit()},
- edit:()=>{demoMode('edit');if(game.package){sampleDoc=null;game=null;notify('已复制作品设定。作者试玩将从新局开始，不继承玩家对局。')}edit();scrollTo(0,scroll)},
+ edit:()=>{if(game.package&&publicDemo?.compact){location.search=new URLSearchParams({demo:publicDemo.name,mode:'edit'});return}demoMode('edit');if(game.package){sampleDoc=null;game=null;notify('已复制作品设定。作者试玩将从新局开始，不继承玩家对局。')}edit();scrollTo(0,scroll)},
  test:()=>{scroll=scrollY;if(game){demoMode('play');playView()}else return compute(init())},
  check:()=>compute(init(),'check'),export:()=>download(false),package:()=>compute(init(),'package'),
  authorize:()=>compute({...game,authorized:true}),
@@ -1123,7 +1143,7 @@ async function loadDemo(){
    const timer=setTimeout(()=>controller.abort(),30000)
    app.innerHTML='<div class="lead"><p role="status">正在打开示例…</p><button id="cancelDemo">返回</button></div>'
    $('cancelDemo').onclick=()=>{cancelled=true;controller.abort();home()}
-   let d
+   let d,openingFrame
    try{
      const read=async path=>{
        const early=await takeEarly(path)
@@ -1133,23 +1153,32 @@ async function loadDemo(){
        return response.arrayBuffer()
      }
      const parse=bytes=>JSON.parse(new TextDecoder().decode(bytes))
-     const [catalog,bytes]=await Promise.all([read('index'),read(name)])
+     const compact=intent==='play'&&Object.hasOwn(JSON.parse(app.dataset.intro||'{}'),name)
+     if(compact&&!query.has('seed')&&!query.has('seat')&&!query.has('auto'))warm()
+     const [catalog,bytes]=await Promise.all([read('index'),read(compact?name+'.play':name)])
      if(cancelled)return
      const entry=parse(catalog).find(row=>row.id===name)
      if(!entry)throw Error(invalid)
      const opening=intent==='play'&&!entry.live&&hasSample(name)?read(sampleFile(name)).catch(()=>null):null
      if(!self.crypto?.subtle)throw Error('当前浏览器无法安全校验示例，请用 HTTPS 打开。')
-     const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
-     if(digest!==entry.sha256)throw Error('示例文件已更新，请刷新重试。')
+     const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
+     const digest=entry.sha256
+     if(actual!==(compact?entry.play:digest))throw Error('示例文件已更新，请刷新重试。')
      const source=parse(bytes)
      if(source.type!=='project'||source.runtime!==(entry.sourceVersion||build.version))throw Error('示例版本不匹配。')
      d=parseDoc(source.world)
      script={...source.dialogue,stage:source.stage}
+     if(compact){
+       if(Object.values(script.stage.images).some(url=>typeof url!=='string'||!/^\.\/demos\/media\/[a-f0-9]{64}\.webp$/.test(url)))throw Error('舞台图片路径不匹配')
+       published.add(script)
+       if(source.source!==digest)throw Error('作品版本不匹配')
+       if(!query.has('seed')&&!query.has('seat')&&!query.has('auto')&&source.opening?.adapter===build.files['world.py']&&source.opening.seat==='r'+d.seat)openingFrame=source.opening.frames
+     }
      if(source.runtime==='2.0.0rc9')d.completionLayout='dense'
      if(intent==='play'){
        sample=null;sampleDoc=d
        screening=null
-       publicDemo={name,digest}
+       publicDemo={name,digest,compact}
        const sdk=query.get('sdk'),hash=query.get('hash')
        const exact=hash===digest&&(sdk===build.version||!!entry.sourceVersion&&entry.sourceVersion===sdk)
        const migrated=!!hash&&entry.previous?.[sdk]===hash
@@ -1194,7 +1223,7 @@ async function loadDemo(){
    document.title=d.title+' · MEGUMI Lab'
    if(intent==='edit')return start(d,null,'world',true,null,script)
    preparing()
-   if(script.stage?.images?.[script.stage.cover]){
+   if(!published.has(script)&&script.stage?.images?.[script.stage.cover]){
      const cover=document.createElement('img')
      cover.src=script.stage.images[script.stage.cover]
      cover.alt=d.title
@@ -1209,7 +1238,47 @@ async function loadDemo(){
    }
    if(sample){next.instant=true;next.seed=sample.seeds[next.seed%sample.seeds.length]}
    if(query.has('seed'))next.seed=Number(query.get('seed'))
-   await compute(next,'load',d,script)
+   if(openingFrame?.length&&waiting&&worker){
+     const panel=app.querySelector('.lead')
+     const status=panel.querySelector('[role=status]')
+     status.id='warmStatus'
+     status.textContent=warmPhase||'正在打开随机新局…'
+     const peers=d.people.filter(p=>openingFrame.every(f=>f.present.includes(role(p)))&&role(p)!==next.seat)
+     const row=document.createElement('div')
+     row.className='row'
+     let focus
+     if(peers.length){
+       row.innerHTML='<span>开场先看谁？</span>'
+       for(const peer of peers){
+         const button=document.createElement('button')
+         button.textContent=peer.name
+         button.dataset.first=role(peer)
+         button.onclick=()=>{
+           focus=role(peer)
+           for(const b of row.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
+         }
+         row.append(button)
+       }
+     }
+     const quick=document.createElement('button')
+     quick.id='quickStart'
+     quick.textContent='先玩一局 · 预设开场'
+     panel.prepend(row)
+     panel.insertBefore(quick,$('back'))
+     const choice=await Promise.race([waiting,new Promise(resolve=>{
+       quick.onclick=()=>resolve('quick')
+       $('back').onclick=()=>resolve('exit')
+     })])
+     if(choice==='exit')return home()
+     if(!panel.isConnected)return
+     preparing()
+     if(choice==='quick'){
+       next.opening=JSON.parse(app.dataset.intro)[name]
+       next.seed%=openingFrame.length
+       await compute(next,'load',d,script,{frames:[openingFrame[next.seed]],verified:false})
+     }else await compute(next,'load',d,script)
+     if(focus)app.querySelector('.figure[data-focus="'+focus+'"]')?.click()
+   }else await compute(next,'load',d,script)
    if(query.has('seed')&&query.get('sdk')!==build.version)notify('旧挑战沿用原工程、席位和开局号，按 '+build.version+' 重新计算。')
    if(game&&query.get('auto')==='1'&&game.step===0&&!game.verified)await autoplay('tour')
  }catch(error){

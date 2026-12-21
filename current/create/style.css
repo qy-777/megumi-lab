@@ -328,3 +328,5 @@ body:has(.novel) .lab-shell{display:none}
 .novel header small{color:#fff8ed}
 .novel .conversation [data-kind=idle]{color:#566a67;text-align:center;background:transparent;border-color:transparent}
 .novel .spoken{z-index:1}
+#intro{margin:2rem auto 0;max-width:36rem;padding:0 1.2rem;line-height:1.8}#intro p:last-child{font-size:1.4em}#warmStatus{display:block;text-align:center}
+#app [data-first][aria-pressed=true]{background:#333;color:white}

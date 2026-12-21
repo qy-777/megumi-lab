@@ -1,11 +1,23 @@
 <!doctype html>
-<html data-live lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>世界工坊 · MEGUMI Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../../shell.css"><link rel="stylesheet" href="review.css"><script type="module" src="./instant.js"></script></head>
+<html data-live lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>世界工坊 · MEGUMI Lab</title><link rel="icon" href="data:,"><link rel="modulepreload" href="./studio.js?v=journey"><link rel="modulepreload" href="./scenes.js"><link rel="modulepreload" href="./atlas.js"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../../shell.css"><link rel="stylesheet" href="review.css"><script type="module" src="./instant.js"></script></head>
 <body class="workshop"><header class="lab-shell"><nav class="lab-nav"><a href="../../">世界</a>　<a href="./">工坊</a>　<a href="./?mine=1">我的作品</a></nav></header><span id="sdk" hidden></span>
 <main id="app"><div class="lead" id="boot"><p role="status">正在打开工坊…</p><a href="">重新加载</a></div></main><div role="status" id="toast" hidden></div>
 <input hidden type="file" id="open" accept=".json,.zip"><input hidden type="file" id="pic" accept="image/png,image/jpeg,image/webp">
 <input hidden type="file" id="card" accept=".png,.json">
 <script>
 (function(){
+ var app=document.getElementById('app'), q=new URLSearchParams(location.search)
+ var lines=JSON.parse(app.dataset.intro||'{}')[q.get('demo')]
+ if(Array.isArray(lines)&&lines.length&&q.get('mode')==='play'&&!q.has('seat')){
+   var intro=document.createElement('section')
+   intro.id='intro'
+   for(var line of lines){
+     var p=document.createElement('p')
+     p.textContent=line
+     intro.append(p)
+   }
+   app.before(intro)
+ }
  var boot=document.getElementById('boot')
  function failed(){
   if(boot.isConnected){

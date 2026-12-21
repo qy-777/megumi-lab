@@ -41,6 +41,7 @@ async function check(browser, root, edition) {
  }
  const initial = await place()
  assert.equal(await view.locator('.set img').count(),await view.locator('.figure').count()+1)
+ await page.waitForFunction(()=>[...document.querySelectorAll('.set img')].every(n=>n.src))
  await view.locator('.set img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())))
  const restart = async()=>{
    if(await view.count())await view.locator('.drawer>summary').click()
@@ -111,7 +112,7 @@ async function check(browser, root, edition) {
  assert.equal(await place().then(s=>s.split(' · ')[0]),initial.split(' · ')[0])
  const lights=new Set()
  while(await turn()<24){
-   const bg=view.locator('.set>img')
+   const bg=view.locator('.set>img[src]')
    await bg.evaluate(n=>n.decode())
    lights.add(await bg.getAttribute('src'))
    await act(view.locator('[data-pick=idle]:visible'))

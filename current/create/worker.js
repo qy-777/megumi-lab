@@ -6,7 +6,9 @@ async function read(url){
  return response
 }
 async function verified(url,sha){
- const b=await (await read(url)).arrayBuffer()
+ return verify(await (await read(url)).arrayBuffer(),url,sha)
+}
+async function verify(b,url,sha){
  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')
  if(digest!==sha)throw Error(url+' 校验失败')
  return b
@@ -16,22 +18,37 @@ async function boot(stage){
  if(typeof WebAssembly!=='object'||!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0])))
    throw Error('WebAssembly 不可用')
  if(!self.crypto?.subtle)throw Error('此页面无法安全校验文件，请使用 HTTPS')
- stage('加载 Python 启动脚本')
- importScripts('../py/pyodide.js')
- stage('并行加载运行环境与校验世界规则')
- const [py,{archive,mod,manifest}]=await Promise.all([
-   loadPyodide({indexURL:new URL('../py/',location.href).href,packages:['numpy','pyyaml','pydantic']}),
-   (async()=>{
- const build=await (await read('build.json')).json()
- authorFiles=build.files
- const manifest=JSON.parse(new TextDecoder().decode(await verified('../engine/manifest.json',build.manifest)))
- if(manifest.version!==build.version)throw Error('引擎版本不匹配')
- const [archive,mod]=await Promise.all([
-   verified('../engine/megumi_browser_runtime.zip',manifest.sha256['megumi_browser_runtime.zip']),
-   verified('world.py',build.files['world.py'])])
- return {archive,mod,manifest}
-   })()
- ])
+ const rules=Promise.all([
+   read('build.json').then(r=>r.json()),
+   read('../engine/manifest.json').then(r=>r.arrayBuffer()),
+   read('../engine/megumi_browser_runtime.zip').then(r=>r.arrayBuffer()),
+   read('world.py').then(r=>r.arrayBuffer())
+ ]).then(async ([build,raw,archive,mod])=>{
+   authorFiles=build.files
+   await verify(raw,'manifest.json',build.manifest)
+   const manifest=JSON.parse(new TextDecoder().decode(raw))
+   if(manifest.version!==build.version)throw Error('引擎版本不匹配')
+   await Promise.all([
+     verify(archive,'megumi_browser_runtime.zip',manifest.sha256['megumi_browser_runtime.zip']),
+     verify(mod,'world.py',build.files['world.py'])
+   ])
+   return {archive,mod,manifest}
+ })
+ let bytes=0
+ const observer=typeof PerformanceObserver==='function'?new PerformanceObserver(list=>{
+   for(const row of list.getEntries())bytes+=row.encodedBodySize||0
+   if(bytes)stage('运行环境已读取 '+(bytes/1e6).toFixed(2)+' MB（含缓存）')
+ }):null
+ observer?.observe({entryTypes:['resource']})
+ let py,archive,mod,manifest
+ try{
+   [py,{archive,mod,manifest}]=await Promise.all([(async()=>{
+     stage('加载 Python 启动脚本')
+     importScripts('../py/pyodide.js')
+     stage('并行加载运行环境与校验世界规则')
+     return loadPyodide({indexURL:new URL('../py/',location.href).href,packages:['numpy','pyyaml','pydantic']})
+   })(),rules])
+ }finally{observer?.disconnect()}
  stage('加载计算依赖')
  let failed=false
  await py.loadPackage(manifest.requires,{errorCallback:()=>{failed=true}})

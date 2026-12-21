@@ -36,7 +36,12 @@ function begin(path){
 }
 const params=new URLSearchParams(location.search)
 const demo=params.get('demo')
-if(hasSample(demo)&&['edit','play'].includes(params.get('mode'))){
+export const buildFetch=fetch('build.json',{cache:'no-cache',signal:AbortSignal.timeout?.(25000)})
+const compact=params.get('mode')==='play'&&Object.hasOwn(JSON.parse(document.getElementById('app').dataset.intro||'{}'),demo)
+if(compact){
+ begin('index')
+ begin(demo+'.play')
+}else if(hasSample(demo)&&['edit','play'].includes(params.get('mode'))){
  begin('index')
  begin(demo)
  if(params.get('mode')==='play'&&!document.documentElement.hasAttribute('data-live'))begin(sampleFile(demo))

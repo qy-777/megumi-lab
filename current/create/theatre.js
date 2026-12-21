@@ -10,7 +10,26 @@ function img(path){
  return typeof path==='string'&&/^assets\/[a-zA-Z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path)?art.images?.[path]||'':''
 }
 const initials=p=>e(p.name.split('·').at(-1).trim().slice(0,2))
-const image=(s,alt='')=>s?'<img src="'+e(s)+'" alt="'+e(alt)+'" decoding="async">':''
+const media=new Map()
+function hydrate(box){
+ for(const node of box.querySelectorAll('img[data-media]')){
+   const url=node.dataset.media
+   const hash=url.match(/^\.\/demos\/media\/([a-f0-9]{64})\.webp$/)?.[1]
+   if(!hash)continue
+   if(!media.has(url)){
+     const integrity='sha256-'+btoa(String.fromCharCode(...hash.match(/../g).map(x=>parseInt(x,16))))
+     media.set(url,fetch(url,{integrity,mode:'same-origin',redirect:'error'}).then(r=>{
+       if(!r.ok)throw Error('插画下载失败')
+       return r.blob()
+     }).then(blob=>URL.createObjectURL(blob)))
+   }
+   media.get(url).then(src=>{node.src=src},()=>{
+     media.delete(url)
+     node.alt='插画未能下载或校验'
+   })
+ }
+}
+const image=(s,alt='')=>s?.startsWith('./demos/media/')?'<img data-media="'+e(s)+'" alt="">':s?'<img src="'+e(s)+'" alt="'+e(alt)+'" decoding="async">':''
 const badge=(k,text,cls='')=>'<button class="'+cls+'" data-focus="'+e(k)+'" aria-pressed="false">'+text+'</button>'
 export function mount(app,d,g){
  const journey=app.querySelector('.journey')
@@ -232,6 +251,7 @@ export function mount(app,d,g){
  if(advance)acts.append(advance)
  const extra=right.querySelector('#coach')
  if(extra)acts.append(extra)
+ hydrate(box)
  journey.before(box)
  box.querySelector('.drawer').append(left)
  journey.classList.add('extraTools')

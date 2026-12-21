@@ -1,6 +1,8 @@
 """Stage one verified workshop for Pages and the optional downloadable kit."""
 from pathlib import Path
 from importlib.metadata import version
+import asyncio
+import runpy
 import base64
 import html
 import json
@@ -125,7 +127,34 @@ def stage_preview(night, demos, name, *, source, artwork):
     write(output, project)
     (night / source).mkdir()
     shutil.copyfile(folder / "index.html", night / source / "index.html")
-    return dict(id=name, live=True, unlisted=True, title=world["title"], sha256=digest(output.read_bytes()))
+    entry = dict(id=name, live=True, unlisted=True, title=world["title"], sha256=digest(output.read_bytes()))
+    # Keep the portable bundle and challenge identity intact. Only play uses
+    # the small projection and immutable, individually addressed WebPs.
+    media = demos / "media"
+    media.mkdir(exist_ok=True)
+    links = {}
+    for key, uri in images.items():
+        data = base64.b64decode(uri.split(",")[1])
+        filename = digest(data) + ".webp"
+        (media / filename).write_bytes(data)
+        links[key] = "./demos/media/" + filename
+    project["stage"]["images"] = links
+    project["source"] = entry["sha256"]
+    adapter = demos.parent / "world.py"
+    run = runpy.run_path(str(adapter))["run"]
+    seat = "r" + str(world["seat"])
+    async def openings():
+        for_seed = []
+        for seed in range(8):
+            result = await run(world, seed, seat, [])
+            check(len(result["frames"]) == 1 and not result["verified"], "opening frame")
+            for_seed.append(result["frames"][0])
+        return for_seed
+    project["opening"] = dict(adapter=digest(adapter.read_bytes()), seat=seat, frames=asyncio.run(openings()))
+    slim = demos / (name + ".play.json")
+    slim.write_text(json.dumps(project, ensure_ascii=False, separators=(",", ":")), "utf8")
+    entry["play"] = digest(slim.read_bytes())
+    return entry
 
 
 def site(manifest, spec):
@@ -162,6 +191,11 @@ def site(manifest, spec):
     catalog.append(stage_preview(night, demos, "harbor2", source="harbor", artwork="harbor"))
     catalog.append(stage_preview(night, demos, "tomorrow", source="tomorrow", artwork="harbor"))
     write(demos / "index.json", catalog)
+    intro = json.loads((HERE / "opening.json").read_bytes())
+    config = {row["id"]:intro.get(row["id"], []) for row in catalog if row.get("play")}
+    page_file = create / "index.html"
+    page_file.write_text(page_file.read_text("utf8").replace('id="app"', 'id="app" data-intro="' +
+                         html.escape(json.dumps(config, ensure_ascii=False)) + '"'), "utf8")
     check(page.count("<!--root-->")==1 and "<!--cast-" not in page, "landing page markers")
     (night / "index.html").write_text(page, encoding="utf8")
     home = DIST / "index.html"
