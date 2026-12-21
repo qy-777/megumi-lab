@@ -124,7 +124,7 @@
     },
     {
       "speaker": 1,
-      "action": 127,
+      "action": 427,
       "kind": "yes",
       "texts": [
         "行。吃完我刷碗。"
@@ -132,7 +132,7 @@
     },
     {
       "speaker": 1,
-      "action": 157,
+      "action": 457,
       "kind": "yes",
       "texts": [
         "行。吃完我刷碗。"
@@ -140,7 +140,7 @@
     },
     {
       "speaker": 1,
-      "action": 187,
+      "action": 487,
       "kind": "yes",
       "texts": [
         "行。吃完我刷碗。"
@@ -180,7 +180,7 @@
     },
     {
       "speaker": 1,
-      "action": 127,
+      "action": 427,
       "kind": "no",
       "texts": [
         "我想趁路上没车早点出门。"
@@ -188,7 +188,7 @@
     },
     {
       "speaker": 1,
-      "action": 157,
+      "action": 457,
       "kind": "no",
       "texts": [
         "我想趁路上没车早点出门。"
@@ -196,7 +196,7 @@
     },
     {
       "speaker": 1,
-      "action": 187,
+      "action": 487,
       "kind": "no",
       "texts": [
         "我想趁路上没车早点出门。"
@@ -244,7 +244,7 @@
     },
     {
       "speaker": 2,
-      "action": 217,
+      "action": 517,
       "kind": "yes",
       "texts": [
         "好。我喜欢吃边上脆的，你呢？"
@@ -252,7 +252,7 @@
     },
     {
       "speaker": 2,
-      "action": 247,
+      "action": 547,
       "kind": "yes",
       "texts": [
         "好。我喜欢吃边上脆的，你呢？"
@@ -300,7 +300,7 @@
     },
     {
       "speaker": 2,
-      "action": 217,
+      "action": 517,
       "kind": "no",
       "texts": [
         "我早上吃饭没个准点。"
@@ -308,7 +308,7 @@
     },
     {
       "speaker": 2,
-      "action": 247,
+      "action": 547,
       "kind": "no",
       "texts": [
         "我早上吃饭没个准点。"
@@ -364,7 +364,7 @@
     },
     {
       "speaker": 3,
-      "action": 277,
+      "action": 577,
       "kind": "yes",
       "texts": [
         "好啊。我要是没起，你就说最后一个了。"
@@ -420,7 +420,7 @@
     },
     {
       "speaker": 3,
-      "action": 277,
+      "action": 577,
       "kind": "no",
       "texts": [
         "起不来。你吃的时候想我一下。"
@@ -668,7 +668,7 @@
     },
     {
       "speaker": 0,
-      "action": 7,
+      "action": 307,
       "kind": "yes",
       "texts": [
         "六点半？等我拍完那条街就回来。"
@@ -676,7 +676,7 @@
     },
     {
       "speaker": 0,
-      "action": 7,
+      "action": 307,
       "kind": "no",
       "texts": [
         "早上别等我啦，我走着走着就忘了时间。"
@@ -684,7 +684,7 @@
     },
     {
       "speaker": 0,
-      "action": 37,
+      "action": 337,
       "kind": "yes",
       "texts": [
         "六点半？等我拍完那条街就回来。"
@@ -692,7 +692,7 @@
     },
     {
       "speaker": 0,
-      "action": 37,
+      "action": 337,
       "kind": "no",
       "texts": [
         "早上别等我啦，我走着走着就忘了时间。"
@@ -700,7 +700,7 @@
     },
     {
       "speaker": 0,
-      "action": 67,
+      "action": 367,
       "kind": "yes",
       "texts": [
         "六点半？等我拍完那条街就回来。"
@@ -708,7 +708,7 @@
     },
     {
       "speaker": 0,
-      "action": 67,
+      "action": 367,
       "kind": "no",
       "texts": [
         "早上别等我啦，我走着走着就忘了时间。"
@@ -716,7 +716,7 @@
     },
     {
       "speaker": 0,
-      "action": 97,
+      "action": 397,
       "kind": "yes",
       "texts": [
         "六点半？等我拍完那条街就回来。"
@@ -724,7 +724,7 @@
     },
     {
       "speaker": 0,
-      "action": 97,
+      "action": 397,
       "kind": "no",
       "texts": [
         "早上别等我啦，我走着走着就忘了时间。"
