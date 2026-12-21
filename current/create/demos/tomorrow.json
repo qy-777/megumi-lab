@@ -1,6 +1,6 @@
 {
   "type": "project",
-  "runtime": "2.0.0",
+  "runtime": "2.1.0rc1",
   "world": {
     "format": "megumi-lab-creator/2",
     "title": "明早见",
@@ -445,9 +445,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 0,
-                "value": 1
+                "kind": "agreement",
+                "ref": 7,
+                "value": 1,
+                "peer": 1
               }
             ]
           },
@@ -465,9 +466,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 0,
-                "value": 1
+                "kind": "agreement",
+                "ref": 7,
+                "value": 1,
+                "peer": 1
               },
               {
                 "kind": "at",
@@ -490,9 +492,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 1,
-                "value": 1
+                "kind": "agreement",
+                "ref": 37,
+                "value": 1,
+                "peer": 2
               }
             ]
           },
@@ -510,9 +513,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 1,
-                "value": 1
+                "kind": "agreement",
+                "ref": 37,
+                "value": 1,
+                "peer": 2
               },
               {
                 "kind": "at",
@@ -535,9 +539,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 2,
-                "value": 1
+                "kind": "agreement",
+                "ref": 67,
+                "value": 1,
+                "peer": 3
               }
             ]
           },
@@ -555,9 +560,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 2,
-                "value": 1
+                "kind": "agreement",
+                "ref": 67,
+                "value": 1,
+                "peer": 3
               },
               {
                 "kind": "at",
@@ -580,9 +586,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 3,
-                "value": 1
+                "kind": "agreement",
+                "ref": 97,
+                "value": 1,
+                "peer": 4
               }
             ]
           },
@@ -600,9 +607,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 3,
-                "value": 1
+                "kind": "agreement",
+                "ref": 97,
+                "value": 1,
+                "peer": 4
               },
               {
                 "kind": "at",
@@ -639,9 +647,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 0,
-                "value": 1
+                "kind": "agreement",
+                "ref": 7,
+                "value": 1,
+                "peer": 1
               }
             ]
           },
@@ -659,9 +668,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 0,
-                "value": 1
+                "kind": "agreement",
+                "ref": 7,
+                "value": 1,
+                "peer": 1
               },
               {
                 "kind": "at",
@@ -684,9 +694,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 1,
-                "value": 1
+                "kind": "agreement",
+                "ref": 37,
+                "value": 1,
+                "peer": 2
               }
             ]
           },
@@ -704,9 +715,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 1,
-                "value": 1
+                "kind": "agreement",
+                "ref": 37,
+                "value": 1,
+                "peer": 2
               },
               {
                 "kind": "at",
@@ -729,9 +741,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 2,
-                "value": 1
+                "kind": "agreement",
+                "ref": 67,
+                "value": 1,
+                "peer": 3
               }
             ]
           },
@@ -749,9 +762,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 2,
-                "value": 1
+                "kind": "agreement",
+                "ref": 67,
+                "value": 1,
+                "peer": 3
               },
               {
                 "kind": "at",
@@ -774,9 +788,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 3,
-                "value": 1
+                "kind": "agreement",
+                "ref": 97,
+                "value": 1,
+                "peer": 4
               }
             ]
           },
@@ -794,9 +809,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 3,
-                "value": 1
+                "kind": "agreement",
+                "ref": 97,
+                "value": 1,
+                "peer": 4
               },
               {
                 "kind": "at",
@@ -881,26 +897,6 @@
           {
             "kind": "energy",
             "weight": 4
-          },
-          {
-            "kind": "meter",
-            "ref": 0,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 1,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 2,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 3,
-            "weight": 34
           }
         ],
         "forecasts": [
@@ -940,9 +936,8 @@
             "action": 7,
             "changes": [
               {
-                "kind": "meter",
-                "ref": 0,
-                "delta": 1
+                "kind": "score",
+                "delta": 8
               }
             ],
             "attempts": 1,
@@ -1041,9 +1036,8 @@
             "action": 67,
             "changes": [
               {
-                "kind": "meter",
-                "ref": 2,
-                "delta": 1
+                "kind": "score",
+                "delta": 8
               }
             ],
             "attempts": 1,
@@ -1111,6 +1105,46 @@
             "history": [
               {
                 "kind": "ask",
+                "action": 1,
+                "source": 4,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 37,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 2,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 97,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "yes",
                 "action": 1,
                 "source": 4,
                 "within": 8
@@ -1253,9 +1287,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 0,
-                "value": 1
+                "kind": "agreement",
+                "ref": 7,
+                "value": 1,
+                "peer": 0
               }
             ]
           },
@@ -1273,9 +1308,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 0,
-                "value": 1
+                "kind": "agreement",
+                "ref": 7,
+                "value": 1,
+                "peer": 0
               },
               {
                 "kind": "at",
@@ -1298,9 +1334,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 4,
-                "value": 1
+                "kind": "agreement",
+                "ref": 127,
+                "value": 1,
+                "peer": 2
               }
             ]
           },
@@ -1318,9 +1355,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 4,
-                "value": 1
+                "kind": "agreement",
+                "ref": 127,
+                "value": 1,
+                "peer": 2
               },
               {
                 "kind": "at",
@@ -1343,9 +1381,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 5,
-                "value": 1
+                "kind": "agreement",
+                "ref": 157,
+                "value": 1,
+                "peer": 3
               }
             ]
           },
@@ -1363,9 +1402,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 5,
-                "value": 1
+                "kind": "agreement",
+                "ref": 157,
+                "value": 1,
+                "peer": 3
               },
               {
                 "kind": "at",
@@ -1388,9 +1428,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 6,
-                "value": 1
+                "kind": "agreement",
+                "ref": 187,
+                "value": 1,
+                "peer": 4
               }
             ]
           },
@@ -1408,9 +1449,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 6,
-                "value": 1
+                "kind": "agreement",
+                "ref": 187,
+                "value": 1,
+                "peer": 4
               },
               {
                 "kind": "at",
@@ -1447,9 +1489,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 0,
-                "value": 1
+                "kind": "agreement",
+                "ref": 7,
+                "value": 1,
+                "peer": 0
               }
             ]
           },
@@ -1467,9 +1510,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 0,
-                "value": 1
+                "kind": "agreement",
+                "ref": 7,
+                "value": 1,
+                "peer": 0
               },
               {
                 "kind": "at",
@@ -1492,9 +1536,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 4,
-                "value": 1
+                "kind": "agreement",
+                "ref": 127,
+                "value": 1,
+                "peer": 2
               }
             ]
           },
@@ -1512,9 +1557,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 4,
-                "value": 1
+                "kind": "agreement",
+                "ref": 127,
+                "value": 1,
+                "peer": 2
               },
               {
                 "kind": "at",
@@ -1537,9 +1583,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 5,
-                "value": 1
+                "kind": "agreement",
+                "ref": 157,
+                "value": 1,
+                "peer": 3
               }
             ]
           },
@@ -1557,9 +1604,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 5,
-                "value": 1
+                "kind": "agreement",
+                "ref": 157,
+                "value": 1,
+                "peer": 3
               },
               {
                 "kind": "at",
@@ -1582,9 +1630,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 6,
-                "value": 1
+                "kind": "agreement",
+                "ref": 187,
+                "value": 1,
+                "peer": 4
               }
             ]
           },
@@ -1602,9 +1651,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 6,
-                "value": 1
+                "kind": "agreement",
+                "ref": 187,
+                "value": 1,
+                "peer": 4
               },
               {
                 "kind": "at",
@@ -1738,6 +1788,54 @@
                 "within": 4
               }
             ]
+          },
+          {
+            "kind": "yes",
+            "action": 127,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "no",
+            "action": 127,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "yes",
+            "action": 187,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "no",
+            "action": 187,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
           }
         ],
         "horizon": 5,
@@ -1749,26 +1847,6 @@
           {
             "kind": "energy",
             "weight": 1
-          },
-          {
-            "kind": "meter",
-            "ref": 0,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 4,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 5,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 6,
-            "weight": 34
           }
         ],
         "forecasts": [
@@ -1848,9 +1926,8 @@
             "action": 127,
             "changes": [
               {
-                "kind": "meter",
-                "ref": 4,
-                "delta": 1
+                "kind": "score",
+                "delta": 8
               }
             ],
             "attempts": 1,
@@ -1949,9 +2026,8 @@
             "action": 187,
             "changes": [
               {
-                "kind": "meter",
-                "ref": 6,
-                "delta": 1
+                "kind": "score",
+                "delta": 8
               }
             ],
             "attempts": 1,
@@ -1981,6 +2057,46 @@
                 "kind": "ask",
                 "action": 6,
                 "source": 4,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 7,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 0,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 157,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 3,
                 "within": 8
               }
             ]
@@ -2145,9 +2261,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 1,
-                "value": 1
+                "kind": "agreement",
+                "ref": 37,
+                "value": 1,
+                "peer": 0
               }
             ]
           },
@@ -2165,9 +2282,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 1,
-                "value": 1
+                "kind": "agreement",
+                "ref": 37,
+                "value": 1,
+                "peer": 0
               },
               {
                 "kind": "at",
@@ -2190,9 +2308,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 4,
-                "value": 1
+                "kind": "agreement",
+                "ref": 127,
+                "value": 1,
+                "peer": 1
               }
             ]
           },
@@ -2210,9 +2329,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 4,
-                "value": 1
+                "kind": "agreement",
+                "ref": 127,
+                "value": 1,
+                "peer": 1
               },
               {
                 "kind": "at",
@@ -2235,9 +2355,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 7,
-                "value": 1
+                "kind": "agreement",
+                "ref": 217,
+                "value": 1,
+                "peer": 3
               }
             ]
           },
@@ -2255,9 +2376,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 7,
-                "value": 1
+                "kind": "agreement",
+                "ref": 217,
+                "value": 1,
+                "peer": 3
               },
               {
                 "kind": "at",
@@ -2280,9 +2402,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 8,
-                "value": 1
+                "kind": "agreement",
+                "ref": 247,
+                "value": 1,
+                "peer": 4
               }
             ]
           },
@@ -2300,9 +2423,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 8,
-                "value": 1
+                "kind": "agreement",
+                "ref": 247,
+                "value": 1,
+                "peer": 4
               },
               {
                 "kind": "at",
@@ -2339,9 +2463,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 1,
-                "value": 1
+                "kind": "agreement",
+                "ref": 37,
+                "value": 1,
+                "peer": 0
               }
             ]
           },
@@ -2359,9 +2484,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 1,
-                "value": 1
+                "kind": "agreement",
+                "ref": 37,
+                "value": 1,
+                "peer": 0
               },
               {
                 "kind": "at",
@@ -2384,9 +2510,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 4,
-                "value": 1
+                "kind": "agreement",
+                "ref": 127,
+                "value": 1,
+                "peer": 1
               }
             ]
           },
@@ -2404,9 +2531,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 4,
-                "value": 1
+                "kind": "agreement",
+                "ref": 127,
+                "value": 1,
+                "peer": 1
               },
               {
                 "kind": "at",
@@ -2429,9 +2557,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 7,
-                "value": 1
+                "kind": "agreement",
+                "ref": 217,
+                "value": 1,
+                "peer": 3
               }
             ]
           },
@@ -2449,9 +2578,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 7,
-                "value": 1
+                "kind": "agreement",
+                "ref": 217,
+                "value": 1,
+                "peer": 3
               },
               {
                 "kind": "at",
@@ -2474,9 +2604,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 8,
-                "value": 1
+                "kind": "agreement",
+                "ref": 247,
+                "value": 1,
+                "peer": 4
               }
             ]
           },
@@ -2494,9 +2625,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 8,
-                "value": 1
+                "kind": "agreement",
+                "ref": 247,
+                "value": 1,
+                "peer": 4
               },
               {
                 "kind": "at",
@@ -2604,6 +2736,30 @@
                 "within": 4
               }
             ]
+          },
+          {
+            "kind": "yes",
+            "action": 217,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 3
+          },
+          {
+            "kind": "no",
+            "action": 217,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
           }
         ],
         "horizon": 5,
@@ -2615,26 +2771,6 @@
           {
             "kind": "energy",
             "weight": 3
-          },
-          {
-            "kind": "meter",
-            "ref": 1,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 4,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 7,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 8,
-            "weight": 34
           }
         ],
         "forecasts": [
@@ -2674,9 +2810,8 @@
             "action": 37,
             "changes": [
               {
-                "kind": "meter",
-                "ref": 1,
-                "delta": 1
+                "kind": "score",
+                "delta": 8
               }
             ],
             "attempts": 1,
@@ -2775,9 +2910,8 @@
             "action": 217,
             "changes": [
               {
-                "kind": "meter",
-                "ref": 7,
-                "delta": 1
+                "kind": "score",
+                "delta": 8
               }
             ],
             "attempts": 1,
@@ -2845,6 +2979,46 @@
             "history": [
               {
                 "kind": "ask",
+                "action": 1,
+                "source": 4,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 127,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 1,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 247,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "yes",
                 "action": 1,
                 "source": 4,
                 "within": 8
@@ -2987,9 +3161,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 2,
-                "value": 1
+                "kind": "agreement",
+                "ref": 67,
+                "value": 1,
+                "peer": 0
               }
             ]
           },
@@ -3007,9 +3182,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 2,
-                "value": 1
+                "kind": "agreement",
+                "ref": 67,
+                "value": 1,
+                "peer": 0
               },
               {
                 "kind": "at",
@@ -3032,9 +3208,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 5,
-                "value": 1
+                "kind": "agreement",
+                "ref": 157,
+                "value": 1,
+                "peer": 1
               }
             ]
           },
@@ -3052,9 +3229,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 5,
-                "value": 1
+                "kind": "agreement",
+                "ref": 157,
+                "value": 1,
+                "peer": 1
               },
               {
                 "kind": "at",
@@ -3077,9 +3255,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 7,
-                "value": 1
+                "kind": "agreement",
+                "ref": 217,
+                "value": 1,
+                "peer": 2
               }
             ]
           },
@@ -3097,9 +3276,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 7,
-                "value": 1
+                "kind": "agreement",
+                "ref": 217,
+                "value": 1,
+                "peer": 2
               },
               {
                 "kind": "at",
@@ -3122,9 +3302,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 9,
-                "value": 1
+                "kind": "agreement",
+                "ref": 277,
+                "value": 1,
+                "peer": 4
               }
             ]
           },
@@ -3142,9 +3323,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 9,
-                "value": 1
+                "kind": "agreement",
+                "ref": 277,
+                "value": 1,
+                "peer": 4
               },
               {
                 "kind": "at",
@@ -3181,9 +3363,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 2,
-                "value": 1
+                "kind": "agreement",
+                "ref": 67,
+                "value": 1,
+                "peer": 0
               }
             ]
           },
@@ -3201,9 +3384,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 2,
-                "value": 1
+                "kind": "agreement",
+                "ref": 67,
+                "value": 1,
+                "peer": 0
               },
               {
                 "kind": "at",
@@ -3226,9 +3410,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 5,
-                "value": 1
+                "kind": "agreement",
+                "ref": 157,
+                "value": 1,
+                "peer": 1
               }
             ]
           },
@@ -3246,9 +3431,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 5,
-                "value": 1
+                "kind": "agreement",
+                "ref": 157,
+                "value": 1,
+                "peer": 1
               },
               {
                 "kind": "at",
@@ -3271,9 +3457,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 7,
-                "value": 1
+                "kind": "agreement",
+                "ref": 217,
+                "value": 1,
+                "peer": 2
               }
             ]
           },
@@ -3291,9 +3478,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 7,
-                "value": 1
+                "kind": "agreement",
+                "ref": 217,
+                "value": 1,
+                "peer": 2
               },
               {
                 "kind": "at",
@@ -3316,9 +3504,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 9,
-                "value": 1
+                "kind": "agreement",
+                "ref": 277,
+                "value": 1,
+                "peer": 4
               }
             ]
           },
@@ -3336,9 +3525,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 9,
-                "value": 1
+                "kind": "agreement",
+                "ref": 277,
+                "value": 1,
+                "peer": 4
               },
               {
                 "kind": "at",
@@ -3459,6 +3649,54 @@
                 "within": 4
               }
             ]
+          },
+          {
+            "kind": "yes",
+            "action": 157,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 3
+          },
+          {
+            "kind": "no",
+            "action": 157,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "yes",
+            "action": 277,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 3
+          },
+          {
+            "kind": "no",
+            "action": 277,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
           }
         ],
         "horizon": 5,
@@ -3470,26 +3708,6 @@
           {
             "kind": "energy",
             "weight": 1
-          },
-          {
-            "kind": "meter",
-            "ref": 2,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 5,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 7,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 9,
-            "weight": 34
           }
         ],
         "forecasts": [
@@ -3569,9 +3787,8 @@
             "action": 157,
             "changes": [
               {
-                "kind": "meter",
-                "ref": 5,
-                "delta": 1
+                "kind": "score",
+                "delta": 8
               }
             ],
             "attempts": 1,
@@ -3670,9 +3887,8 @@
             "action": 277,
             "changes": [
               {
-                "kind": "meter",
-                "ref": 9,
-                "delta": 1
+                "kind": "score",
+                "delta": 8
               }
             ],
             "attempts": 1,
@@ -3702,6 +3918,46 @@
                 "kind": "ask",
                 "action": 6,
                 "source": 4,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 67,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 0,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 217,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 2,
                 "within": 8
               }
             ]
@@ -3866,9 +4122,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 3,
-                "value": 1
+                "kind": "agreement",
+                "ref": 97,
+                "value": 1,
+                "peer": 0
               }
             ]
           },
@@ -3886,9 +4143,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 3,
-                "value": 1
+                "kind": "agreement",
+                "ref": 97,
+                "value": 1,
+                "peer": 0
               },
               {
                 "kind": "at",
@@ -3911,9 +4169,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 6,
-                "value": 1
+                "kind": "agreement",
+                "ref": 187,
+                "value": 1,
+                "peer": 1
               }
             ]
           },
@@ -3931,9 +4190,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 6,
-                "value": 1
+                "kind": "agreement",
+                "ref": 187,
+                "value": 1,
+                "peer": 1
               },
               {
                 "kind": "at",
@@ -3956,9 +4216,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 8,
-                "value": 1
+                "kind": "agreement",
+                "ref": 247,
+                "value": 1,
+                "peer": 2
               }
             ]
           },
@@ -3976,9 +4237,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 8,
-                "value": 1
+                "kind": "agreement",
+                "ref": 247,
+                "value": 1,
+                "peer": 2
               },
               {
                 "kind": "at",
@@ -4001,9 +4263,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 9,
-                "value": 1
+                "kind": "agreement",
+                "ref": 277,
+                "value": 1,
+                "peer": 3
               }
             ]
           },
@@ -4021,9 +4284,10 @@
             "phase": 16,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 9,
-                "value": 1
+                "kind": "agreement",
+                "ref": 277,
+                "value": 1,
+                "peer": 3
               },
               {
                 "kind": "at",
@@ -4060,9 +4324,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 3,
-                "value": 1
+                "kind": "agreement",
+                "ref": 97,
+                "value": 1,
+                "peer": 0
               }
             ]
           },
@@ -4080,9 +4345,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 3,
-                "value": 1
+                "kind": "agreement",
+                "ref": 97,
+                "value": 1,
+                "peer": 0
               },
               {
                 "kind": "at",
@@ -4105,9 +4371,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 6,
-                "value": 1
+                "kind": "agreement",
+                "ref": 187,
+                "value": 1,
+                "peer": 1
               }
             ]
           },
@@ -4125,9 +4392,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 6,
-                "value": 1
+                "kind": "agreement",
+                "ref": 187,
+                "value": 1,
+                "peer": 1
               },
               {
                 "kind": "at",
@@ -4150,9 +4418,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 8,
-                "value": 1
+                "kind": "agreement",
+                "ref": 247,
+                "value": 1,
+                "peer": 2
               }
             ]
           },
@@ -4170,9 +4439,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 8,
-                "value": 1
+                "kind": "agreement",
+                "ref": 247,
+                "value": 1,
+                "peer": 2
               },
               {
                 "kind": "at",
@@ -4195,9 +4465,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 9,
-                "value": 1
+                "kind": "agreement",
+                "ref": 277,
+                "value": 1,
+                "peer": 3
               }
             ]
           },
@@ -4215,9 +4486,10 @@
             "phase": 18,
             "checks": [
               {
-                "kind": "meter",
-                "ref": 9,
-                "value": 1
+                "kind": "agreement",
+                "ref": 277,
+                "value": 1,
+                "peer": 3
               },
               {
                 "kind": "at",
@@ -4338,6 +4610,30 @@
                 "within": 4
               }
             ]
+          },
+          {
+            "kind": "yes",
+            "action": 247,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "no",
+            "action": 247,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
           }
         ],
         "horizon": 5,
@@ -4349,26 +4645,6 @@
           {
             "kind": "energy",
             "weight": 2
-          },
-          {
-            "kind": "meter",
-            "ref": 3,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 6,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 8,
-            "weight": 34
-          },
-          {
-            "kind": "meter",
-            "ref": 9,
-            "weight": 34
           }
         ],
         "forecasts": [
@@ -4408,9 +4684,8 @@
             "action": 97,
             "changes": [
               {
-                "kind": "meter",
-                "ref": 3,
-                "delta": 1
+                "kind": "score",
+                "delta": 8
               }
             ],
             "attempts": 1,
@@ -4509,9 +4784,8 @@
             "action": 247,
             "changes": [
               {
-                "kind": "meter",
-                "ref": 8,
-                "delta": 1
+                "kind": "score",
+                "delta": 8
               }
             ],
             "attempts": 1,
@@ -4584,6 +4858,46 @@
                 "within": 8
               }
             ]
+          },
+          {
+            "kind": "ask",
+            "action": 187,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 1,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 277,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 3,
+                "within": 8
+              }
+            ]
           }
         ],
         "endings": [
@@ -4641,7 +4955,10 @@
         "say": "你明早打算干嘛？",
         "yes": "我想早点起来。",
         "no": "还没想好。",
-        "finish": ""
+        "finish": "",
+        "semantics": {
+          "topic": "问起明早的打算"
+        }
       },
       {
         "id": 2,
@@ -4667,7 +4984,10 @@
         "yes": "",
         "no": "",
         "finish": "",
-        "directed": true
+        "directed": true,
+        "semantics": {
+          "topic": "主动搭手"
+        }
       },
       {
         "id": 6,
@@ -4693,7 +5013,10 @@
         "yes": "你往旁边挪了挪。",
         "no": "抱歉，想自己待会儿。",
         "finish": "",
-        "trace": true
+        "trace": true,
+        "semantics": {
+          "topic": "请求同坐"
+        }
       },
       {
         "id": 8,
@@ -4719,7 +5042,10 @@
         "yes": "",
         "no": "",
         "finish": "",
-        "directed": true
+        "directed": true,
+        "semantics": {
+          "topic": "悄悄道谢"
+        }
       },
       {
         "id": 20,
@@ -4746,7 +5072,10 @@
         "say": "外胎上用粉笔圈了个小白圈。",
         "yes": "",
         "no": "",
-        "finish": ""
+        "finish": "",
+        "semantics": {
+          "topic": "补车胎"
+        }
       },
       {
         "id": 21,
@@ -4773,7 +5102,10 @@
         "say": "面团掀开了盖子，沿着盆边往下爬。",
         "yes": "",
         "no": "",
-        "finish": ""
+        "finish": "",
+        "semantics": {
+          "topic": "揉面"
+        }
       },
       {
         "id": 22,
@@ -4800,7 +5132,10 @@
         "say": "筷子敲过一排玻璃杯，刚好是下课铃。",
         "yes": "",
         "no": "",
-        "finish": ""
+        "finish": "",
+        "semantics": {
+          "topic": "敲杯子"
+        }
       },
       {
         "id": 23,
@@ -4827,7 +5162,10 @@
         "say": "耳机漏出一阵风声，录音笔套上了绒毛罩。",
         "yes": "",
         "no": "",
-        "finish": ""
+        "finish": "",
+        "semantics": {
+          "topic": "试录音"
+        }
       },
       {
         "id": 28,
@@ -4854,7 +5192,10 @@
         "say": "快门按早了。相纸上慢慢浮出半扇窗，窗帘鼓得像帆。",
         "yes": "",
         "no": "",
-        "finish": ""
+        "finish": "",
+        "semantics": {
+          "topic": "拍窗帘"
+        }
       },
       {
         "id": 7,
@@ -4886,37 +5227,18 @@
         "yes": "好，厨房见。",
         "no": "明早我就不跟你一块儿吃了。",
         "finish": "",
-        "changes": [
-          {
-            "on": "yes",
-            "who": "self",
-            "meter": 0,
-            "delta": 1
-          },
-          {
-            "on": "yes",
-            "who": "peer",
-            "meter": 0,
-            "delta": 1
-          }
-        ],
         "condition": {
-          "all": [
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 0,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "since",
-                "value": 16,
-                "ref": -1
-              }
-            }
-          ]
+          "not": {
+            "kind": "since",
+            "value": 16,
+            "ref": -1
+          }
+        },
+        "agreement": {
+          "cancelCost": 0
+        },
+        "semantics": {
+          "topic": "明早六点半，厨房见"
         }
       },
       {
@@ -4949,37 +5271,18 @@
         "yes": "好，厨房见。",
         "no": "明早我就不跟你一块儿吃了。",
         "finish": "",
-        "changes": [
-          {
-            "on": "yes",
-            "who": "self",
-            "meter": 1,
-            "delta": 1
-          },
-          {
-            "on": "yes",
-            "who": "peer",
-            "meter": 1,
-            "delta": 1
-          }
-        ],
         "condition": {
-          "all": [
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 1,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "since",
-                "value": 16,
-                "ref": -1
-              }
-            }
-          ]
+          "not": {
+            "kind": "since",
+            "value": 16,
+            "ref": -1
+          }
+        },
+        "agreement": {
+          "cancelCost": 0
+        },
+        "semantics": {
+          "topic": "明早六点半，厨房见"
         }
       },
       {
@@ -5012,37 +5315,18 @@
         "yes": "好，厨房见。",
         "no": "明早我就不跟你一块儿吃了。",
         "finish": "",
-        "changes": [
-          {
-            "on": "yes",
-            "who": "self",
-            "meter": 2,
-            "delta": 1
-          },
-          {
-            "on": "yes",
-            "who": "peer",
-            "meter": 2,
-            "delta": 1
-          }
-        ],
         "condition": {
-          "all": [
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 2,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "since",
-                "value": 16,
-                "ref": -1
-              }
-            }
-          ]
+          "not": {
+            "kind": "since",
+            "value": 16,
+            "ref": -1
+          }
+        },
+        "agreement": {
+          "cancelCost": 0
+        },
+        "semantics": {
+          "topic": "明早六点半，厨房见"
         }
       },
       {
@@ -5075,37 +5359,18 @@
         "yes": "好，厨房见。",
         "no": "明早我就不跟你一块儿吃了。",
         "finish": "",
-        "changes": [
-          {
-            "on": "yes",
-            "who": "self",
-            "meter": 3,
-            "delta": 1
-          },
-          {
-            "on": "yes",
-            "who": "peer",
-            "meter": 3,
-            "delta": 1
-          }
-        ],
         "condition": {
-          "all": [
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 3,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "since",
-                "value": 16,
-                "ref": -1
-              }
-            }
-          ]
+          "not": {
+            "kind": "since",
+            "value": 16,
+            "ref": -1
+          }
+        },
+        "agreement": {
+          "cancelCost": 0
+        },
+        "semantics": {
+          "topic": "明早六点半，厨房见"
         }
       },
       {
@@ -5113,9 +5378,11 @@
         "name": "约六点半在厨房吃早饭",
         "kind": "ask",
         "owners": [
-          1
+          1,
+          2
         ],
         "targets": [
+          1,
           2
         ],
         "place": -1,
@@ -5136,37 +5403,18 @@
         "yes": "好，厨房见。",
         "no": "明早我就不跟你一块儿吃了。",
         "finish": "",
-        "changes": [
-          {
-            "on": "yes",
-            "who": "self",
-            "meter": 4,
-            "delta": 1
-          },
-          {
-            "on": "yes",
-            "who": "peer",
-            "meter": 4,
-            "delta": 1
-          }
-        ],
         "condition": {
-          "all": [
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 4,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "since",
-                "value": 16,
-                "ref": -1
-              }
-            }
-          ]
+          "not": {
+            "kind": "since",
+            "value": 16,
+            "ref": -1
+          }
+        },
+        "agreement": {
+          "cancelCost": 0
+        },
+        "semantics": {
+          "topic": "明早六点半，厨房见"
         }
       },
       {
@@ -5174,9 +5422,11 @@
         "name": "约六点半在厨房吃早饭",
         "kind": "ask",
         "owners": [
-          3
+          3,
+          1
         ],
         "targets": [
+          3,
           1
         ],
         "place": -1,
@@ -5197,37 +5447,18 @@
         "yes": "好，厨房见。",
         "no": "明早我就不跟你一块儿吃了。",
         "finish": "",
-        "changes": [
-          {
-            "on": "yes",
-            "who": "self",
-            "meter": 5,
-            "delta": 1
-          },
-          {
-            "on": "yes",
-            "who": "peer",
-            "meter": 5,
-            "delta": 1
-          }
-        ],
         "condition": {
-          "all": [
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 5,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "since",
-                "value": 16,
-                "ref": -1
-              }
-            }
-          ]
+          "not": {
+            "kind": "since",
+            "value": 16,
+            "ref": -1
+          }
+        },
+        "agreement": {
+          "cancelCost": 0
+        },
+        "semantics": {
+          "topic": "明早六点半，厨房见"
         }
       },
       {
@@ -5235,9 +5466,11 @@
         "name": "约六点半在厨房吃早饭",
         "kind": "ask",
         "owners": [
-          1
+          1,
+          4
         ],
         "targets": [
+          1,
           4
         ],
         "place": -1,
@@ -5258,37 +5491,18 @@
         "yes": "好，厨房见。",
         "no": "明早我就不跟你一块儿吃了。",
         "finish": "",
-        "changes": [
-          {
-            "on": "yes",
-            "who": "self",
-            "meter": 6,
-            "delta": 1
-          },
-          {
-            "on": "yes",
-            "who": "peer",
-            "meter": 6,
-            "delta": 1
-          }
-        ],
         "condition": {
-          "all": [
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 6,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "since",
-                "value": 16,
-                "ref": -1
-              }
-            }
-          ]
+          "not": {
+            "kind": "since",
+            "value": 16,
+            "ref": -1
+          }
+        },
+        "agreement": {
+          "cancelCost": 0
+        },
+        "semantics": {
+          "topic": "明早六点半，厨房见"
         }
       },
       {
@@ -5296,9 +5510,11 @@
         "name": "约六点半在厨房吃早饭",
         "kind": "ask",
         "owners": [
-          2
+          2,
+          3
         ],
         "targets": [
+          2,
           3
         ],
         "place": -1,
@@ -5319,37 +5535,18 @@
         "yes": "好，厨房见。",
         "no": "明早我就不跟你一块儿吃了。",
         "finish": "",
-        "changes": [
-          {
-            "on": "yes",
-            "who": "self",
-            "meter": 7,
-            "delta": 1
-          },
-          {
-            "on": "yes",
-            "who": "peer",
-            "meter": 7,
-            "delta": 1
-          }
-        ],
         "condition": {
-          "all": [
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 7,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "since",
-                "value": 16,
-                "ref": -1
-              }
-            }
-          ]
+          "not": {
+            "kind": "since",
+            "value": 16,
+            "ref": -1
+          }
+        },
+        "agreement": {
+          "cancelCost": 0
+        },
+        "semantics": {
+          "topic": "明早六点半，厨房见"
         }
       },
       {
@@ -5357,9 +5554,11 @@
         "name": "约六点半在厨房吃早饭",
         "kind": "ask",
         "owners": [
-          4
+          4,
+          2
         ],
         "targets": [
+          4,
           2
         ],
         "place": -1,
@@ -5380,37 +5579,18 @@
         "yes": "好，厨房见。",
         "no": "明早我就不跟你一块儿吃了。",
         "finish": "",
-        "changes": [
-          {
-            "on": "yes",
-            "who": "self",
-            "meter": 8,
-            "delta": 1
-          },
-          {
-            "on": "yes",
-            "who": "peer",
-            "meter": 8,
-            "delta": 1
-          }
-        ],
         "condition": {
-          "all": [
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 8,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "since",
-                "value": 16,
-                "ref": -1
-              }
-            }
-          ]
+          "not": {
+            "kind": "since",
+            "value": 16,
+            "ref": -1
+          }
+        },
+        "agreement": {
+          "cancelCost": 0
+        },
+        "semantics": {
+          "topic": "明早六点半，厨房见"
         }
       },
       {
@@ -5418,9 +5598,11 @@
         "name": "约六点半在厨房吃早饭",
         "kind": "ask",
         "owners": [
-          3
+          3,
+          4
         ],
         "targets": [
+          3,
           4
         ],
         "place": -1,
@@ -5441,37 +5623,18 @@
         "yes": "好，厨房见。",
         "no": "明早我就不跟你一块儿吃了。",
         "finish": "",
-        "changes": [
-          {
-            "on": "yes",
-            "who": "self",
-            "meter": 9,
-            "delta": 1
-          },
-          {
-            "on": "yes",
-            "who": "peer",
-            "meter": 9,
-            "delta": 1
-          }
-        ],
         "condition": {
-          "all": [
-            {
-              "not": {
-                "kind": "meter",
-                "ref": 9,
-                "value": 1
-              }
-            },
-            {
-              "not": {
-                "kind": "since",
-                "value": 16,
-                "ref": -1
-              }
-            }
-          ]
+          "not": {
+            "kind": "since",
+            "value": 16,
+            "ref": -1
+          }
+        },
+        "agreement": {
+          "cancelCost": 0
+        },
+        "semantics": {
+          "topic": "明早六点半，厨房见"
         }
       },
       {
@@ -5505,7 +5668,10 @@
         "yes": "",
         "no": "",
         "finish": "",
-        "directed": true
+        "directed": true,
+        "semantics": {
+          "topic": "分享第一张照片"
+        }
       }
     ],
     "meters": [
@@ -5559,6 +5725,7 @@
         "name": "夏至、陈禾的早饭",
         "start": 0
       }
-    ]
+    ],
+    "bindingMode": "bounded"
   }
 }
