@@ -261,3 +261,9 @@ dialog.director{width:min(94vw,620px);max-height:88dvh;overflow:auto;border:none
 #atlas .verdict strong{font-size:20px}
 
 .turn{padding:14px 0;border-top:1px solid #dbcdb7;margin:12px 0;overflow-wrap:anywhere}.turn p{margin:6px 0}.turn button{margin:8px 6px 0 0}.turn [data-try]{background:#175a50;color:white}#atlas .contrast{overflow-wrap:anywhere}
+
+.theatre .gauges{display:flex;justify-content:space-around;flex-wrap:wrap;gap:4px 10px;padding:9px 8px;background:var(--night);color:var(--glow);font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+ .theatre .company:has(>.figure:nth-child(4):last-child) .figure{min-width:0}
+ .theatre .company:has(>.figure:nth-child(4):last-child) .figure span{padding-inline:3px;overflow-wrap:anywhere}
+}

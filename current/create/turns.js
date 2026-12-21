@@ -87,7 +87,7 @@ export function moments(d,g){
    if(!score)continue
    const alt=!f.space&&f.choices.find(c=>c.id!==x.id&&c.kind===x.kind&&c.index!==x.index)||(!f.space&&f.choices.find(c=>c.kind==='idle'))
    rows.push({i,score,html:'<article class="turn"><b>'+e(title(d,x))+'</b>'+(line?'<p>'+e(line)+'</p>':'')+
-   (unrelated?'':'<small>这段时间 · '+e(changes.slice(0,spent?changes.length:3).join('，')||'可见收支未变')+'</small>')+'<br>'+
+   (unrelated?'':'<br><small>第 '+(i+1)+' 步起的同期变化（含他人行动与先前回音） · '+e(changes.slice(0,spent?changes.length:3).join('，')||'可见收支未变')+'</small>')+'<br>'+
    (alt?'<button data-try="'+e(alt.id)+'" data-at="'+i+'">改成「'+e(title(d,alt))+'」</button>':'')+
    '<button data-branch="'+i+'">自己选</button></article>'})
  }

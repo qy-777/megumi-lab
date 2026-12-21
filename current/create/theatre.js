@@ -42,10 +42,17 @@ export function mount(app,d,g){
  const moves=nodes.filter(x=>x.kind==='move').map(x=>badge('to'+x.index,'↗ '+e(d.places.find(q=>q.id===x.index)?.name))).join('')
  const remote=d.people.filter(p=>!near.includes(p)&&nodes.some(x=>x.peer===role(p))).map(p=>badge(role(p),'联系 '+e(p.name))).join('')
  const bg=place?.image||img(art.places?.[f.location])
+ const previous=g.frames[g.step-1]
+ const gauges=(d.meters||[]).slice(0,3).map(({name,id})=>{
+   const value=f.meters[id],delta=previous?value-previous.meters[id]:0
+   return '<span>'+e(name)+' <b>'+value+'</b>'+(delta?' ('+(delta>0?'+':'')+delta+')':'')+'</span>'
+ }).join('')
+ const goal=f.goal>0?'<span>'+e(d.unit)+' <b>'+(f.score>=f.goal?'✓ 已达成':f.score+'/'+f.goal)+'</b></span>':''
  const phases=d.cycle?.phases||[]
  const clock=phases.length===d.rounds?e(phases[g.step].name):phases.length?'第 '+(Math.floor(g.step/phases.length)+1)+e(d.cycle.name)+' · '+e(phases[g.step%phases.length].name):'第 '+(g.step+1)+' / '+d.rounds+' 步'
  box.innerHTML='<header><div><small>'+e(d.title)+'</small><b>我是'+e(me.name)+'</b></div><div>'+clock+'<br>'+e(d.resource)+' '+f.energy+'</div></header>'+
  '<div class="set">'+image(bg)+'<span class="here">'+e(place?.name||'在途中')+' · '+(near.length?near.length+' 人在场':'独处')+'</span><div class="company">'+(cast||'<div class="alone">'+(f.location<0?'正在赶路':'此刻，只有你')+'</div>')+'</div></div>'+
+ (gauges?'<div class="gauges">'+gauges+goal+'</div>':'')+
  '<div class="spoken"></div><div class="rack">'+badge('all','全部')+things+remote+moves+'</div><div class="pickTitle" aria-live="polite"></div><div class="acts"></div>'+
  '<details class="drawer"><summary>我的目标、资源与往来记录</summary></details>'
  const spoken=box.querySelector('.spoken')
@@ -68,6 +75,15 @@ export function mount(app,d,g){
    let start=g.step-1
    while(start>0&&(phases[start%phases.length]?.replyOnly||g.frames[start].active===false||g.autos?.[start]==='被动'))start--
    const turns=g.frames.slice(start,g.step)
+   if(start>0){
+     const prev=g.frames[start-1]
+     const sent=[g.path[start-1]].flat().map(id=>prev.choices.find(x=>x.id===id))
+       .filter(x=>x?.kind==='task'&&x.peer).map(x=>d.actions[x.index].name)
+     if(sent.length){
+       when=start*2-1
+       say('此前已发',sent.join('、'))
+     }
+   }
    const pending=[]
    for(const [offset,prev] of turns.entries()){
      const t=start+offset;when=t*2
@@ -95,7 +111,26 @@ export function mount(app,d,g){
    for(const {x,t,peer} of pending)if(!current.some(([n,j,k,a,to])=>n>t&&a===x.index&&role(d.people[j])===x.peer&&to===g.seat&&['yes','no','hold'].includes(k)))say('我',peer.name+' · '+d.actions[x.index].name+'，'+(g.step===t+1||d.actions[x.index].holdSteps>1?'还在等回音。':'这次没等到回音。'))
    const unlocked=nodes.filter(x=>x.kind!=='idle'&&!turns[0].choices.some(y=>y.id===x.id))
    const names=[...new Set(unlocked.filter(x=>x.kind==='task'||x.kind==='ask').map(x=>d.actions[x.index].name))]
-   if(!phases[g.step%phases.length]?.replyOnly&&names.length)say('现在可以',names.join('、'))
+   if(!phases[g.step%phases.length]?.replyOnly&&names.length){
+     const row=document.createElement('p')
+     row.dataset.at=g.step*2
+     row.textContent='现在可以 '
+     for(const name of names){
+       const option=unlocked.find(x=>['task','ask'].includes(x.kind)&&d.actions[x.index].name===name)
+       const button=pick(option)
+       const jump=document.createElement('button')
+       jump.textContent=name+' ↓'
+       jump.onclick=()=>{
+         focus('all')
+         const group=button.closest('details')
+         if(group)group.open=true
+         button.focus({preventScroll:true})
+         button.scrollIntoView({block:'center'})
+       }
+       row.append(jump)
+     }
+     spoken.append(row)
+   }
    if(current.some(x=>x[2]==='contact')){
      const quiet=document.createElement('details')
      quiet.innerHTML='<summary>旁边还有人说话</summary>'+e([...new Set(current.filter(x=>x[2]==='contact').map(x=>d.people[x[1]].name))].join('、'))+' · 没听清内容'
@@ -152,7 +187,7 @@ export function mount(app,d,g){
    }
    box.querySelectorAll('.family').forEach(node=>{node.hidden=!node.querySelector('[data-pick]:not([hidden])');node.open=k!=='all'&&!node.hidden})
    const target=d.people.find(p=>role(p)===k)
-   const desc=target?'与'+target.name+'有关的行动':k.startsWith('item')?'与此物品有关的行动':k.startsWith('to')?'确认前往':'接下来'
+   const desc=target?'与'+target.name+'有关的行动':k.startsWith('item')?'与此物品有关的行动':k.startsWith('to')?'确认前往':k==='all'&&count>=7&&near.some(p=>nodes.some(x=>x.peer===role(p)))?'点人物筛选行动，点「全部」还原':'接下来'
    box.querySelector('.pickTitle').textContent=(count?desc+(f.space?' · 选好一起提交':''):'暂时没有相关行动，点「全部」返回')
  }
  box.addEventListener('click',ev=>{

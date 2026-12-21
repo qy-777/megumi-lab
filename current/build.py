@@ -83,6 +83,10 @@ def site(manifest, spec):
     night = DIST / "night"
     create = workshop(night, manifest, spec)
     index(create, spec)
+    court = night / "court"
+    court.mkdir()
+    for file in ("index.html", "court-snow.webp", "court-1.webp", "court-2.webp", "court-3.webp", "court-4.webp"):
+        shutil.copyfile(HERE / "court" / file, court / file)
     page = (HERE / "worlds.html").read_text("utf8")
     for file in ("cover-a.webp","cover-b.webp"):
         shutil.copyfile(HERE / file, night / file)
