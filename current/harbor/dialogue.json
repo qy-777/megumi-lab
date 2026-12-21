@@ -1,0 +1,604 @@
+{
+  "lines": [
+    {
+      "speaker": 0,
+      "action": 1,
+      "kind": "ask",
+      "texts": [
+        "明早你干吗去？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 2,
+      "kind": "ask",
+      "texts": [
+        "我搭把手？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 3,
+      "kind": "ask",
+      "texts": [
+        "去厨房看看？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 4,
+      "kind": "ask",
+      "texts": [
+        "去码头走走？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 5,
+      "kind": "task",
+      "texts": [
+        "明早我不去了。咱们改天吧。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 35,
+      "kind": "task",
+      "texts": [
+        "明早我不去了。咱们改天吧。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 65,
+      "kind": "task",
+      "texts": [
+        "明早我不去了。咱们改天吧。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 95,
+      "kind": "task",
+      "texts": [
+        "明早我不去了。咱们改天吧。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 6,
+      "kind": "ask",
+      "texts": [
+        "我能坐这儿吗？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 7,
+      "kind": "ask",
+      "texts": [
+        "明早一块儿吃饭？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 37,
+      "kind": "ask",
+      "texts": [
+        "明早一块儿吃饭？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 67,
+      "kind": "ask",
+      "texts": [
+        "明早一块儿吃饭？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 97,
+      "kind": "ask",
+      "texts": [
+        "明早一块儿吃饭？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 8,
+      "kind": "ask",
+      "texts": [
+        "还叫别人吗？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 9,
+      "kind": "task",
+      "texts": [
+        "来厨房一下！"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 1,
+      "kind": "yes",
+      "texts": [
+        "想骑到公路尽头看看。车倒好，先泄气了。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 2,
+      "kind": "yes",
+      "texts": [
+        "行，帮我听听哪儿漏气。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 3,
+      "kind": "yes",
+      "texts": [
+        "走。正好洗个手。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 4,
+      "kind": "yes",
+      "texts": [
+        "走过去啊。谁提骑车我跟谁急。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 6,
+      "kind": "yes",
+      "texts": [
+        "周野拿胳膊肘把旁边的东西推远了点。\n周野「坐。我手上有油。」\n你「你脸上也有。」\n他把脸凑过来。\n周野「哪边？」"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 7,
+      "kind": "yes",
+      "texts": [
+        "行。吃完我刷碗。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 8,
+      "kind": "yes",
+      "texts": [
+        "叫啊。你喊一声，我嗓子劈了。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 1,
+      "kind": "no",
+      "texts": [
+        "明早的事我还真说不好。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 2,
+      "kind": "no",
+      "texts": [
+        "别沾手，洗不掉。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 3,
+      "kind": "no",
+      "texts": [
+        "我一手油，等会儿吧。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 4,
+      "kind": "no",
+      "texts": [
+        "不去。今天走够了。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 6,
+      "kind": "no",
+      "texts": [
+        "先别坐，这儿蹭上油了。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 7,
+      "kind": "no",
+      "texts": [
+        "我想趁路上没车早点出门。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 8,
+      "kind": "no",
+      "texts": [
+        "别了。我还没跟你说上两句话呢。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 1,
+      "kind": "yes",
+      "texts": [
+        "我打算摊点饼。照这个发法，够卖一早上的。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 2,
+      "kind": "yes",
+      "texts": [
+        "快，找个大盆来。再大点。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 3,
+      "kind": "yes",
+      "texts": [
+        "走。趁它还没爬到地上。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 4,
+      "kind": "yes",
+      "texts": [
+        "好啊，我想看看他们卸鱼。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 6,
+      "kind": "yes",
+      "texts": [
+        "梁青「坐呀。」\n她捏起你袖口的一粒白点。\n梁青「我说怎么少了一块。」\n你「这么点你也看得出来？」\n梁青「嗯。够喂一只蚂蚁了。」"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 37,
+      "kind": "yes",
+      "texts": [
+        "好。我喜欢吃边上脆的，你呢？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 8,
+      "kind": "yes",
+      "texts": [
+        "也好。省得做多了。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 1,
+      "kind": "no",
+      "texts": [
+        "明早啊。等我把这一盆安顿好再说。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 2,
+      "kind": "no",
+      "texts": [
+        "别，越揉越黏。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 3,
+      "kind": "no",
+      "texts": [
+        "让我躲会儿，一进厨房我就想干活。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 4,
+      "kind": "no",
+      "texts": [
+        "不去了，今天站得脚疼。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 6,
+      "kind": "no",
+      "texts": [
+        "我想一个人歇一会儿。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 37,
+      "kind": "no",
+      "texts": [
+        "我早上吃饭没个准点。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 8,
+      "kind": "no",
+      "texts": [
+        "不用了。两个人吃正好。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 1,
+      "kind": "yes",
+      "texts": [
+        "本来想练鼓。你住哪间？我挑离你远点的。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 2,
+      "kind": "yes",
+      "texts": [
+        "行啊，你帮我想想咱们去烦谁。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 3,
+      "kind": "yes",
+      "texts": [
+        "走哇，我都闻着了。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 4,
+      "kind": "yes",
+      "texts": [
+        "去！谁先看见螃蟹谁赢。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 6,
+      "kind": "yes",
+      "texts": [
+        "夏至往旁边拍了两下。\n你刚坐下，她又拍了两下。\n你「还给谁留着呢？」\n夏至「该你了呀。」\n你照着拍了两下。\n夏至「哎，这下齐了。」"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 67,
+      "kind": "yes",
+      "texts": [
+        "好啊。我要是没起，你就说最后一个了。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 8,
+      "kind": "yes",
+      "texts": [
+        "叫！我去敲门！"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 1,
+      "kind": "no",
+      "texts": [
+        "我明早要睡到……反正别叫我。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 2,
+      "kind": "no",
+      "texts": [
+        "我今天连忙都没有，拿什么给你帮。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 3,
+      "kind": "no",
+      "texts": [
+        "刚从那儿出来。别叫我，又该洗碗了。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 4,
+      "kind": "no",
+      "texts": [
+        "我不去，风一吹头发全粘嘴上。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 6,
+      "kind": "no",
+      "texts": [
+        "等会儿，我给人占着呢。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 67,
+      "kind": "no",
+      "texts": [
+        "起不来。你吃的时候想我一下。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 8,
+      "kind": "no",
+      "texts": [
+        "别呀。我还想问你点事儿呢。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 1,
+      "kind": "yes",
+      "texts": [
+        "想去录头班船的汽笛。今天录了一兜风。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 2,
+      "kind": "yes",
+      "texts": [
+        "行。你替我挡会儿风。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 3,
+      "kind": "yes",
+      "texts": [
+        "去。冰箱那声儿我一直想听听。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 4,
+      "kind": "yes",
+      "texts": [
+        "好。我带上耳机。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 6,
+      "kind": "yes",
+      "texts": [
+        "陈禾分给你一边耳机。\n风呼呼地往耳朵里灌。\n陈禾「听见了吗？」\n你「什么？」\n陈禾「我骂人的声音。」\n你把耳机往里按了按。\n你「再放一遍。」"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 97,
+      "kind": "yes",
+      "texts": [
+        "好。你几点起？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 8,
+      "kind": "yes",
+      "texts": [
+        "行。你叫吧，我认人还差点。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 1,
+      "kind": "no",
+      "texts": [
+        "看风吧。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 2,
+      "kind": "no",
+      "texts": [
+        "不用，两个人就有两份脚步声了。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 3,
+      "kind": "no",
+      "texts": [
+        "我怕那台抽油烟机。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 4,
+      "kind": "no",
+      "texts": [
+        "今天的风太大了。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 6,
+      "kind": "no",
+      "texts": [
+        "等我听完这段，好吗？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 97,
+      "kind": "no",
+      "texts": [
+        "我赶头班船的点，来不及。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 8,
+      "kind": "no",
+      "texts": [
+        "先别叫。你听。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 9,
+      "kind": "task",
+      "texts": [
+        "来厨房！帮我拧一下。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 9,
+      "kind": "task",
+      "texts": [
+        "快来厨房，找个盆！"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 9,
+      "kind": "task",
+      "texts": [
+        "厨房厨房！都来！"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 9,
+      "kind": "task",
+      "texts": [
+        "来一下厨房。"
+      ]
+    }
+  ]
+}
