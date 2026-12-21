@@ -83,13 +83,13 @@ def stage_route(demos,name="route"):
                 previous={"2.0.0rc23": digest(previous)})
 
 
-def stage_preview(night, demos, name):
-    folder = HERE / name
-    project = json.loads((HERE / "create/demos" / (name + ".json")).read_bytes())
+def stage_preview(night, demos, name, *, source, artwork):
+    folder = HERE / source
+    project = json.loads((HERE / "create/demos" / (source + ".json")).read_bytes())
     check(project["runtime"] == VERSION, "preview SDK")
     stage = json.loads((folder / "stage.json").read_bytes())
     images = {}
-    for file in sorted((folder / "assets").glob("*.webp")):
+    for file in sorted((HERE / artwork / "assets").glob("*.webp")):
         raw = file.read_bytes()
         check(raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", file.name)
         images["assets/" + file.name] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
@@ -123,8 +123,8 @@ def stage_preview(night, demos, name):
     project["dialogue"] = json.loads((folder / "dialogue.json").read_bytes())
     output = demos / (name + ".json")
     write(output, project)
-    (night / name).mkdir()
-    shutil.copyfile(folder / "index.html", night / name / "index.html")
+    (night / source).mkdir()
+    shutil.copyfile(folder / "index.html", night / source / "index.html")
     return dict(id=name, live=True, unlisted=True, title=world["title"], sha256=digest(output.read_bytes()))
 
 
@@ -158,7 +158,8 @@ def site(manifest, spec):
         page = page.replace("<!--cast-"+item["id"]+"-->", cast)
     if "horizon" in spec["fields"]["people"]["optional"]:
         catalog.extend(stage_route(demos,k) for k in ("route","tide"))
-    catalog.append(stage_preview(night, demos, "harbor"))
+    catalog.append(stage_preview(night, demos, "harbor", source="harbor1", artwork="harbor"))
+    catalog.append(stage_preview(night, demos, "harbor2", source="harbor", artwork="harbor"))
     write(demos / "index.json", catalog)
     check(page.count("<!--root-->")==1 and "<!--cast-" not in page, "landing page markers")
     (night / "index.html").write_text(page, encoding="utf8")

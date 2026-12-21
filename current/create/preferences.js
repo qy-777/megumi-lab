@@ -119,7 +119,8 @@ export function editPreferences(d,p,profile,apply,personal=false){
      if(u.length)data.utility=u
      if(f.length)data.forecasts=f
      if(strategy)data.strategy=strategy
-     if(!personal&&strategy==='plan'){
+     if(strategy==='plan'){
+       if(!f.length)return error('多步规划需要至少一条预测。')
        if(!u.length)return error('请先添加一项在乎的结果。')
        if((d.slots??1)!==1)return error('多步规划目前只支持每步一项。请保留原世界的行动额度，选用其他策略。')
        data.horizon=horizon

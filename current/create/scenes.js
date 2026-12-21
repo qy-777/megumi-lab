@@ -33,10 +33,10 @@ export function sceneCues(d,g,rules=[],onceTogether=[]){
  // A presentation filter for one continuous encounter. The SDK menu stays intact.
  const result=[]
  for(const x of now.choices){
-   if(x.kind!=='ask'||!x.peer)continue
+   if(!['task','ask'].includes(x.kind)||!x.peer)continue
    const action=d.actions[x.index].id
    if(!onceTogether.includes(action))continue
-   const prior=inputs.findLast(ev=>ev.peer===x.peer&&ev.action===action&&ev.event==='ask')
+   const prior=inputs.findLast(ev=>ev.peer===x.peer&&ev.action===action&&ev.event===x.kind)
    if(prior&&frames.slice(prior.t,step+1).every(frame=>frame.present.includes(x.peer)&&frame.location===now.location))
      result.push({peer:x.peer,hidden:[x],suggestions:[],replies:[]})
  }
@@ -87,7 +87,7 @@ export function stageChoices(box,d,g,nodes,cues){
  if(pilot&&!g.tour)drawer.append(pilot)
  const coach=acts.querySelector('#coach')
  if(coach)drawer.append(coach)
- drawer.querySelector('summary').textContent='重来、托管与记录'
+ drawer.querySelector('summary').textContent='换人、重来、托管与记录'
  const history=box.parentElement.querySelector('.extraTools')
  if(history)drawer.append(history)
  const rack=box.querySelector('.rack')

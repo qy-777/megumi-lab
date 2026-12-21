@@ -378,6 +378,17 @@ function playView(){
    return focusTurn('atlas')
  }
  mount(app,doc,game)
+ if(game.package&&!game.eye&&!game.screening&&doc.people.length>1){
+   const panel=document.createElement('details')
+   panel.className='challenge'
+   panel.innerHTML='<summary>同一开局换人体验 · 观演与接管</summary><p>从第一步重新开始。换人会清空当前选择，只显示新角色自己的经历。</p>'+
+     doc.people.map(p=>'<button data-recast="'+role(p)+'">'+e(p.name)+'</button>').join('')+
+     '<p>也可从当前步交还给原策略。观演中可随时接管。</p>'+
+     (game.step<doc.rounds&&!game.tour?'<button data-do="tourFromHere">让原策略接手并逐步观看</button>':'')
+   const drawer=app.querySelector('.drawer')
+   if(drawer)drawer.querySelector('summary').after(panel)
+   else $('options').append(panel)
+ }
  if(game.fork&&app.querySelector('.pickTitle'))app.querySelector('.pickTitle').insertAdjacentHTML('beforebegin','<div class="hint">只改第 '+(game.step+1)+' 步。其他人这一步不变，此后包括你在内的全员按原角色策略重选。</div>')
  if(app.querySelector('.theatre'))return scrollTo(0,0)
  if(game.step&&!game.eye&&matchMedia('(max-width:700px)').matches)focusTurn('latest')
@@ -579,7 +590,7 @@ async function autoplay(mode){
  if(result.path.length===start)return notify(result.stop+'，请手动选择或委托本步。')
  const autos=result.path.map((_,i)=>i<start?game.autos?.[i]:'原策略')
  const reports=result.path.map((_,i)=>i<start?game.reports?.[i]||{}:{})
- await compute({...game,path:result.path,autos,reports,captions:game.captions?.slice(0,start),step:mode==='tour'?0:result.path.length,tour:mode==='tour',instant:false,skipNote:result.stop||''})
+ await compute({...game,path:result.path,autos,reports,captions:game.captions?.slice(0,start),step:mode==='tour'?start:result.path.length,tour:mode==='tour',instant:false,skipNote:result.stop||''})
 }
 async function submit(pick,values,delegated=false,line=''){
  const captions=(game.captions||[]).slice(0,game.step)
@@ -644,7 +655,7 @@ const commands={
  rehearse:()=>{if(mode==='edit')rehearse(doc,job=>withRecovery(job,false),(owner,key,value)=>{owner[key]=value;touch();edit();notify('已按你的选择调整草稿，尚未保存。')})},
  nextChoice:()=>focusTurn('options'),
  sampleMore:()=>sampleMore(false),routes:()=>sampleMore(true),portrait:()=>poster(doc,game),
- notice:()=>autoplay('notice'),watchAll:()=>autoplay('all'),
+ tourFromHere:()=>autoplay('tour'),notice:()=>autoplay('notice'),watchAll:()=>autoplay('all'),
  policyStep:async()=>{
    if(game.eye||picks.length||!$('coach')?.open)return
    const values=report()
@@ -880,10 +891,14 @@ app.onclick=async ev=>{
  const b=ev.target.closest('button')
  if(!b||busy)return
  const k=b.dataset
+ if(k.recast&&game?.package&&doc.people.some(p=>role(p)===k.recast)){
+   if(game.path.length&&!confirm('清空当前选择，从同一开局换人体验？'))return
+   return compute({...init(true),seed:game.seed,seat:k.recast})
+ }
  if(k.tour!=null&&game?.tour){
     if(k.tour==='take'){
        const path=game.path.slice(0,game.step)
-       return compute({...game,path,tour:false,autos:game.autos.slice(0,path.length),reports:game.reports.slice(0,path.length)})
+       return compute({...game,path,tour:false,autos:game.autos.slice(0,path.length),reports:(game.reports||[]).slice(0,path.length)})
     }
     game.step=Number(k.tour);return playView()
  }
@@ -901,7 +916,7 @@ app.onclick=async ev=>{
   if(k.personal&&!game.eye){
     const p=doc.people.find(q=>role(q)===game.seat)
     return editPreferences(doc,p,game.personal||p,personal=>{
-      personal={utility:personal.utility||[],forecasts:personal.forecasts||[],strategy:'rules'}
+      personal={utility:personal.utility||[],forecasts:personal.forecasts||[],strategy:p.strategy==='plan'?'plan':'rules'}
       compute({...game,personal,guidance:'utility',instant:false})
     },true)
   }
@@ -1113,7 +1128,11 @@ async function loadDemo(){
        sample=null;sampleDoc=d
        screening=null
        publicDemo={name,digest}
-       if(entry.track&&(!query.has('seed')||Number(query.get('seed'))===entry.seed)){
+       const sdk=query.get('sdk'),hash=query.get('hash')
+       const exact=hash===digest&&(sdk===build.version||!!entry.sourceVersion&&entry.sourceVersion===sdk)
+       const migrated=!!hash&&entry.previous?.[sdk]===hash
+       if(query.has('seed')&&(!/^\d{1,10}$/.test(query.get('seed'))||Number(query.get('seed'))>=2**32||!(exact||migrated)))throw Error('挑战版本或开局号不匹配，请向发起人索取新链接。')
+       if(entry.track&&!query.has('seat')&&!query.has('auto')&&(!query.has('seed')||Number(query.get('seed'))===entry.seed)){
          try{
            const watch=query.get('watch')==='1'
            const rawRecord=await read(name+(watch?'.auto':'.open'))
@@ -1139,10 +1158,6 @@ async function loadDemo(){
            screening=null
          }
        }
-       const sdk=query.get('sdk'),hash=query.get('hash')
-       const exact=hash===digest&&(sdk===build.version||!!entry.sourceVersion&&entry.sourceVersion===sdk)
-       const migrated=!!hash&&entry.previous?.[sdk]===hash
-       if(query.has('seed')&&(!/^\d{1,10}$/.test(query.get('seed'))||Number(query.get('seed'))>=2**32||!(exact||migrated)))throw Error('挑战版本或开局号不匹配，请向发起人索取新链接。')
        const timer=setTimeout(()=>controller.abort(),9000)
        try{if(!entry.live)sample=await openSample(name,digest,build.files['world.py'],()=>opening)}
        catch{sample=null}

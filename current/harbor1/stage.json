@@ -1,0 +1,27 @@
+{
+  "layout": "portraits",
+  "activeMeters": true,
+  "onceTogether": [1, 2, 6],
+  "cover": "assets/cover.webp",
+  "people": {
+    "0": {"base": "assets/p0.webp"},
+    "1": {"base": "assets/p1.webp"},
+    "2": {"base": "assets/p2.webp"},
+    "3": {"base": "assets/p3.webp"},
+    "4": {"base": "assets/p4.webp"}
+  },
+  "places": {
+    "0": "assets/bg0.webp",
+    "1": "assets/bg1.webp",
+    "2": "assets/bg2.webp",
+    "3": "assets/bg3.webp",
+    "4": "assets/bg4.webp"
+  },
+  "lighting": {
+    "0": {"0":"assets/cover.webp"},
+    "1": {"0":"assets/bg0.webp"},
+    "8": {"0":"assets/n0.webp","1":"assets/n1.webp","2":"assets/n2.webp","3":"assets/n3.webp","4":"assets/n4.webp"},
+    "16": {"0":"assets/m0.webp","1":"assets/m1.webp","2":"assets/m2.webp","3":"assets/m3.webp","4":"assets/m4.webp"}
+  },
+  "credits": "本作人物与故事均属虚构。场景与肖像使用 OpenAI ImageGen 生成。"
+}

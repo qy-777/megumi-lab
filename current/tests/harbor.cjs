@@ -19,7 +19,7 @@ async function check(browser, root) {
      }
    }
  })
- await page.goto(root+'night/harbor/')
+ await page.goto(root+'night/harbor1/')
  await page.waitForSelector('.theatre.portraits')
  const url=new URL(page.url())
  const catalog=await (await page.request.get(new URL('./demos/index.json',url).href)).json()
