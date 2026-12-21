@@ -11,25 +11,9 @@
     {
       "speaker": 0,
       "action": 2,
-      "kind": "ask",
+      "kind": "task",
       "texts": [
         "我搭把手？"
-      ]
-    },
-    {
-      "speaker": 0,
-      "action": 3,
-      "kind": "ask",
-      "texts": [
-        "去厨房看看？"
-      ]
-    },
-    {
-      "speaker": 0,
-      "action": 4,
-      "kind": "ask",
-      "texts": [
-        "去码头走走？"
       ]
     },
     {
@@ -69,7 +53,9 @@
       "action": 6,
       "kind": "ask",
       "texts": [
-        "我能坐这儿吗？"
+        "我能坐这儿吗？",
+        "我把相机收起来。能跟你坐一会儿吗？",
+        "这儿光好。借我个座儿？"
       ]
     },
     {
@@ -113,43 +99,11 @@
       ]
     },
     {
-      "speaker": 0,
-      "action": 9,
-      "kind": "task",
-      "texts": [
-        "来厨房一下！"
-      ]
-    },
-    {
       "speaker": 1,
       "action": 1,
       "kind": "yes",
       "texts": [
         "想骑到公路尽头看看。车倒好，先泄气了。"
-      ]
-    },
-    {
-      "speaker": 1,
-      "action": 2,
-      "kind": "yes",
-      "texts": [
-        "行，帮我听听哪儿漏气。"
-      ]
-    },
-    {
-      "speaker": 1,
-      "action": 3,
-      "kind": "yes",
-      "texts": [
-        "走。正好洗个手。"
-      ]
-    },
-    {
-      "speaker": 1,
-      "action": 4,
-      "kind": "yes",
-      "texts": [
-        "走过去啊。谁提骑车我跟谁急。"
       ]
     },
     {
@@ -163,6 +117,30 @@
     {
       "speaker": 1,
       "action": 7,
+      "kind": "yes",
+      "texts": [
+        "行。吃完我刷碗。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 127,
+      "kind": "yes",
+      "texts": [
+        "行。吃完我刷碗。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 157,
+      "kind": "yes",
+      "texts": [
+        "行。吃完我刷碗。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 187,
       "kind": "yes",
       "texts": [
         "行。吃完我刷碗。"
@@ -186,30 +164,6 @@
     },
     {
       "speaker": 1,
-      "action": 2,
-      "kind": "no",
-      "texts": [
-        "别沾手，洗不掉。"
-      ]
-    },
-    {
-      "speaker": 1,
-      "action": 3,
-      "kind": "no",
-      "texts": [
-        "我一手油，等会儿吧。"
-      ]
-    },
-    {
-      "speaker": 1,
-      "action": 4,
-      "kind": "no",
-      "texts": [
-        "不去。今天走够了。"
-      ]
-    },
-    {
-      "speaker": 1,
       "action": 6,
       "kind": "no",
       "texts": [
@@ -219,6 +173,30 @@
     {
       "speaker": 1,
       "action": 7,
+      "kind": "no",
+      "texts": [
+        "我想趁路上没车早点出门。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 127,
+      "kind": "no",
+      "texts": [
+        "我想趁路上没车早点出门。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 157,
+      "kind": "no",
+      "texts": [
+        "我想趁路上没车早点出门。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 187,
       "kind": "no",
       "texts": [
         "我想趁路上没车早点出门。"
@@ -242,30 +220,6 @@
     },
     {
       "speaker": 2,
-      "action": 2,
-      "kind": "yes",
-      "texts": [
-        "快，找个大盆来。再大点。"
-      ]
-    },
-    {
-      "speaker": 2,
-      "action": 3,
-      "kind": "yes",
-      "texts": [
-        "走。趁它还没爬到地上。"
-      ]
-    },
-    {
-      "speaker": 2,
-      "action": 4,
-      "kind": "yes",
-      "texts": [
-        "好啊，我想看看他们卸鱼。"
-      ]
-    },
-    {
-      "speaker": 2,
       "action": 6,
       "kind": "yes",
       "texts": [
@@ -275,6 +229,30 @@
     {
       "speaker": 2,
       "action": 37,
+      "kind": "yes",
+      "texts": [
+        "好。我喜欢吃边上脆的，你呢？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 127,
+      "kind": "yes",
+      "texts": [
+        "好。我喜欢吃边上脆的，你呢？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 217,
+      "kind": "yes",
+      "texts": [
+        "好。我喜欢吃边上脆的，你呢？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 247,
       "kind": "yes",
       "texts": [
         "好。我喜欢吃边上脆的，你呢？"
@@ -298,30 +276,6 @@
     },
     {
       "speaker": 2,
-      "action": 2,
-      "kind": "no",
-      "texts": [
-        "别，越揉越黏。"
-      ]
-    },
-    {
-      "speaker": 2,
-      "action": 3,
-      "kind": "no",
-      "texts": [
-        "让我躲会儿，一进厨房我就想干活。"
-      ]
-    },
-    {
-      "speaker": 2,
-      "action": 4,
-      "kind": "no",
-      "texts": [
-        "不去了，今天站得脚疼。"
-      ]
-    },
-    {
-      "speaker": 2,
       "action": 6,
       "kind": "no",
       "texts": [
@@ -331,6 +285,30 @@
     {
       "speaker": 2,
       "action": 37,
+      "kind": "no",
+      "texts": [
+        "我早上吃饭没个准点。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 127,
+      "kind": "no",
+      "texts": [
+        "我早上吃饭没个准点。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 217,
+      "kind": "no",
+      "texts": [
+        "我早上吃饭没个准点。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 247,
       "kind": "no",
       "texts": [
         "我早上吃饭没个准点。"
@@ -354,30 +332,6 @@
     },
     {
       "speaker": 3,
-      "action": 2,
-      "kind": "yes",
-      "texts": [
-        "行啊，你帮我想想咱们去烦谁。"
-      ]
-    },
-    {
-      "speaker": 3,
-      "action": 3,
-      "kind": "yes",
-      "texts": [
-        "走哇，我都闻着了。"
-      ]
-    },
-    {
-      "speaker": 3,
-      "action": 4,
-      "kind": "yes",
-      "texts": [
-        "去！谁先看见螃蟹谁赢。"
-      ]
-    },
-    {
-      "speaker": 3,
       "action": 6,
       "kind": "yes",
       "texts": [
@@ -387,6 +341,30 @@
     {
       "speaker": 3,
       "action": 67,
+      "kind": "yes",
+      "texts": [
+        "好啊。我要是没起，你就说最后一个了。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 157,
+      "kind": "yes",
+      "texts": [
+        "好啊。我要是没起，你就说最后一个了。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 217,
+      "kind": "yes",
+      "texts": [
+        "好啊。我要是没起，你就说最后一个了。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 277,
       "kind": "yes",
       "texts": [
         "好啊。我要是没起，你就说最后一个了。"
@@ -410,30 +388,6 @@
     },
     {
       "speaker": 3,
-      "action": 2,
-      "kind": "no",
-      "texts": [
-        "我今天连忙都没有，拿什么给你帮。"
-      ]
-    },
-    {
-      "speaker": 3,
-      "action": 3,
-      "kind": "no",
-      "texts": [
-        "刚从那儿出来。别叫我，又该洗碗了。"
-      ]
-    },
-    {
-      "speaker": 3,
-      "action": 4,
-      "kind": "no",
-      "texts": [
-        "我不去，风一吹头发全粘嘴上。"
-      ]
-    },
-    {
-      "speaker": 3,
       "action": 6,
       "kind": "no",
       "texts": [
@@ -443,6 +397,30 @@
     {
       "speaker": 3,
       "action": 67,
+      "kind": "no",
+      "texts": [
+        "起不来。你吃的时候想我一下。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 157,
+      "kind": "no",
+      "texts": [
+        "起不来。你吃的时候想我一下。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 217,
+      "kind": "no",
+      "texts": [
+        "起不来。你吃的时候想我一下。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 277,
       "kind": "no",
       "texts": [
         "起不来。你吃的时候想我一下。"
@@ -466,30 +444,6 @@
     },
     {
       "speaker": 4,
-      "action": 2,
-      "kind": "yes",
-      "texts": [
-        "行。你替我挡会儿风。"
-      ]
-    },
-    {
-      "speaker": 4,
-      "action": 3,
-      "kind": "yes",
-      "texts": [
-        "去。冰箱那声儿我一直想听听。"
-      ]
-    },
-    {
-      "speaker": 4,
-      "action": 4,
-      "kind": "yes",
-      "texts": [
-        "好。我带上耳机。"
-      ]
-    },
-    {
-      "speaker": 4,
       "action": 6,
       "kind": "yes",
       "texts": [
@@ -499,6 +453,30 @@
     {
       "speaker": 4,
       "action": 97,
+      "kind": "yes",
+      "texts": [
+        "好。你几点起？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 187,
+      "kind": "yes",
+      "texts": [
+        "好。你几点起？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 247,
+      "kind": "yes",
+      "texts": [
+        "好。你几点起？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 277,
       "kind": "yes",
       "texts": [
         "好。你几点起？"
@@ -522,30 +500,6 @@
     },
     {
       "speaker": 4,
-      "action": 2,
-      "kind": "no",
-      "texts": [
-        "不用，两个人就有两份脚步声了。"
-      ]
-    },
-    {
-      "speaker": 4,
-      "action": 3,
-      "kind": "no",
-      "texts": [
-        "我怕那台抽油烟机。"
-      ]
-    },
-    {
-      "speaker": 4,
-      "action": 4,
-      "kind": "no",
-      "texts": [
-        "今天的风太大了。"
-      ]
-    },
-    {
-      "speaker": 4,
       "action": 6,
       "kind": "no",
       "texts": [
@@ -562,42 +516,34 @@
     },
     {
       "speaker": 4,
-      "action": 8,
+      "action": 187,
       "kind": "no",
       "texts": [
-        "抱歉，刚刚没听清。"
-      ]
-    },
-    {
-      "speaker": 1,
-      "action": 9,
-      "kind": "task",
-      "texts": [
-        "来厨房！帮我拧一下。"
-      ]
-    },
-    {
-      "speaker": 2,
-      "action": 9,
-      "kind": "task",
-      "texts": [
-        "快来厨房，找个盆！"
-      ]
-    },
-    {
-      "speaker": 3,
-      "action": 9,
-      "kind": "task",
-      "texts": [
-        "厨房厨房！都来！"
+        "我赶头班船的点，来不及。"
       ]
     },
     {
       "speaker": 4,
-      "action": 9,
-      "kind": "task",
+      "action": 247,
+      "kind": "no",
       "texts": [
-        "来一下厨房。"
+        "我赶头班船的点，来不及。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 277,
+      "kind": "no",
+      "texts": [
+        "我赶头班船的点，来不及。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 8,
+      "kind": "no",
+      "texts": [
+        "抱歉，刚刚没听清。"
       ]
     },
     {
@@ -617,33 +563,19 @@
       ]
     },
     {
-      "speaker": 0,
-      "action": 2,
-      "kind": "yes",
-      "texts": [
-        "正好，你来一下。"
-      ]
-    },
-    {
-      "speaker": 0,
-      "action": 2,
-      "kind": "no",
-      "texts": [
-        "我自己来就行。"
-      ]
-    },
-    {
       "speaker": 1,
       "action": 6,
       "kind": "ask",
       "texts": [
-        "给我留半个屁股的地儿呗。"
+        "给我留半个屁股的地儿呗。",
+        "往那头匀两寸？我也歇会儿。",
+        "我站得腿麻了，能坐你边上吗？"
       ]
     },
     {
       "speaker": 1,
       "action": 2,
-      "kind": "ask",
+      "kind": "task",
       "texts": [
         "手空着呢。哪个归我？"
       ]
@@ -653,13 +585,15 @@
       "action": 6,
       "kind": "ask",
       "texts": [
-        "旁边这点儿，我挤得下吧？"
+        "旁边这点儿，我挤得下吧？",
+        "这点儿空，坐我一个成吗？",
+        "我手上没面粉了。挨你坐会儿？"
       ]
     },
     {
       "speaker": 2,
       "action": 2,
-      "kind": "ask",
+      "kind": "task",
       "texts": [
         "我把手洗干净了，搭把手？"
       ]
@@ -669,13 +603,15 @@
       "action": 6,
       "kind": "ask",
       "texts": [
-        "哎，往边上挪点儿，行吗？"
+        "哎，往边上挪点儿，行吗？",
+        "给我腾个鼓凳呗。保证不敲。",
+        "我能坐这儿吗？脚也不打拍子。"
       ]
     },
     {
       "speaker": 3,
       "action": 2,
-      "kind": "ask",
+      "kind": "task",
       "texts": [
         "这活儿一个人干多没劲。加我一个？"
       ]
@@ -685,15 +621,113 @@
       "action": 6,
       "kind": "ask",
       "texts": [
-        "我坐这儿，你介意吗？"
+        "我坐这儿，你介意吗？",
+        "边上还有人吗？我想坐会儿。",
+        "我挨着你坐，行吗？"
       ]
     },
     {
       "speaker": 4,
       "action": 2,
-      "kind": "ask",
+      "kind": "task",
       "texts": [
         "需要我吗？我可以先把这个关了。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 1,
+      "kind": "yes",
+      "texts": [
+        "天一亮就出门。想拍一张还没摆摊的街。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 1,
+      "kind": "no",
+      "texts": [
+        "明早？得看光。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 8,
+      "kind": "yes",
+      "texts": [
+        "林舟把镜头盖扣上了。「嗯，你说。」"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 8,
+      "kind": "no",
+      "texts": [
+        "等我一下，这片光马上就过去了。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 7,
+      "kind": "yes",
+      "texts": [
+        "六点半？等我拍完那条街就回来。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 7,
+      "kind": "no",
+      "texts": [
+        "早上别等我啦，我走着走着就忘了时间。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 37,
+      "kind": "yes",
+      "texts": [
+        "六点半？等我拍完那条街就回来。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 37,
+      "kind": "no",
+      "texts": [
+        "早上别等我啦，我走着走着就忘了时间。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 67,
+      "kind": "yes",
+      "texts": [
+        "六点半？等我拍完那条街就回来。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 67,
+      "kind": "no",
+      "texts": [
+        "早上别等我啦，我走着走着就忘了时间。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 97,
+      "kind": "yes",
+      "texts": [
+        "六点半？等我拍完那条街就回来。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 97,
+      "kind": "no",
+      "texts": [
+        "早上别等我啦，我走着走着就忘了时间。"
       ]
     }
   ]
