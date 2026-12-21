@@ -160,6 +160,7 @@ def site(manifest, spec):
         catalog.extend(stage_route(demos,k) for k in ("route","tide"))
     catalog.append(stage_preview(night, demos, "harbor", source="harbor1", artwork="harbor"))
     catalog.append(stage_preview(night, demos, "harbor2", source="harbor", artwork="harbor"))
+    catalog.append(stage_preview(night, demos, "tomorrow", source="tomorrow", artwork="harbor"))
     write(demos / "index.json", catalog)
     check(page.count("<!--root-->")==1 and "<!--cast-" not in page, "landing page markers")
     (night / "index.html").write_text(page, encoding="utf8")

@@ -71,3 +71,8 @@
 }
 
 .workshop .journey .options h2>small{font-size:13px;font-weight:400;color:#546863}
+.theatre:has(>.wake)>:not(header,.wake){display:none!important}
+.theatre .wake{display:grid;gap:14px;text-align:center;padding:clamp(30px,9vh,100px) 7%;background:linear-gradient(#132137,#39475e);color:#fff6df;border-radius:14px}
+.theatre .wake b{font-size:24px}
+.theatre .wake small{color:#dde6f3}
+.theatre .wake button{min-height:52px;font-size:20px;font-variant-numeric:tabular-nums;background:#fff6df;color:#14263d}

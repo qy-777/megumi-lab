@@ -93,6 +93,9 @@ export function mount(app,d,g){
    if(portraits&&tag)row.classList.add('exchange')
    row.dataset.at=when;spoken.append(row)
  }
+ if(!g.step&&me.id===d.seat&&Array.isArray(art.opening)){
+   for(const line of art.opening)say(d.people.find(p=>p.id===line.speaker)?.name||'',line.text)
+ }
  if(g.step){
    let start=g.step-1
    while(start>0&&(phases[start%phases.length]?.replyOnly||g.frames[start].active===false||g.autos?.[start]==='被动'))start--
@@ -238,7 +241,8 @@ export function mount(app,d,g){
    if(x.kind==='offer'){b.querySelector('b').textContent=a.name;continue}
    if(!a||x.kind==='move'||!['task','yes','no','ask'].includes(x.kind)||a.process||a.pledge||x.quantity)continue
    const peer=d.people.find(p=>role(p)===x.peer)
-   const line=a[['ask','task'].includes(x.kind)?'say':x.kind]
+   const custom=['ask','task'].includes(x.kind)&&Array.isArray(art.labels)&&art.labels.find(l=>l.action===a.id&&(l.target===undefined||l.target===peer?.id))
+   const line=custom?.label||a[['ask','task'].includes(x.kind)?'say':x.kind]
    const title=({yes:book().labels?.yes||'答复',no:book().labels?.no||'答复'})[x.kind]||a.name
    b.innerHTML='<small>'+e((peer?peer.name+' · ':'')+title)+'</small><b>'+e(line||a.name)+'</b>'
  }
@@ -273,4 +277,54 @@ export function mount(app,d,g){
    }
  })
  focus('all')
+ const alarm=art.alarm
+ if(alarm&&g.step===alarm.at&&!g.fork&&!g.tour&&!f.space&&g.step===g.path.length&&Array.isArray(alarm.choices)){
+   const panel=document.createElement('section')
+   panel.className='wake'
+   panel.innerHTML='<b>闹钟定在几点？</b><small>睡着时会等待，遇到需要答复的事会停下来。</small>'
+   for(const c of alarm.choices){
+     if(!Number.isInteger(c.wake)||c.wake<g.step||c.wake>=d.rounds)continue
+     const button=document.createElement('button')
+     button.textContent=c.label
+     button.dataset.wake=c.wake
+     panel.append(button)
+   }
+   if(panel.querySelector('button')){
+     box.append(panel)
+   }
+ }
+}
+
+export function reunion(d,g){
+ const rule=art.reunion
+ if(!Array.isArray(rule?.actions)||!Array.isArray(rule.meters)||g.eye||g.screening)return ''
+ const place=d.places.find(p=>p.id===rule.place)
+ if(!place)return ''
+ const accepted=new Map(),met=new Map()
+ const record=(index,peer)=>{
+   const i=rule.actions.indexOf(d.actions[index]?.id)
+   if(i>=0&&peer!==g.seat)accepted.set(peer,rule.meters[i])
+ }
+ for(let t=0;t<g.step;t++){
+   const before=g.frames[t],after=g.frames[t+1]
+   for(const id of [g.path[t]].flat()){
+     const choice=before.choices.find(x=>x.id===id)
+     if(choice?.kind==='yes')record(choice.index,choice.peer)
+   }
+   for(const [time,sender,kind,index,to] of after.events){
+     if(time===t&&kind==='yes'&&to===g.seat)record(index,role(d.people[sender]))
+   }
+   if(t+1<rule.from||after.location!==rule.place||g.autos?.[t+1]==='熟睡')continue
+   for(const [peer,meter] of accepted){
+     if(after.meters[meter]>0&&after.present.includes(peer)&&!met.has(peer))met.set(peer,t+1)
+   }
+ }
+ const lines=[]
+ for(const person of d.people){
+   const peer=role(person),time=met.get(peer)
+   if(!accepted.has(peer))continue
+   if(time!==undefined)lines.push(person.name+' · '+(d.cycle?.phases[time]?.name||'结束时')+' 在'+place.name+'碰面')
+   else if(g.frames[g.step].meters[accepted.get(peer)]>0)lines.push(person.name+' · 约好了，没在'+place.name+'碰面')
+ }
+ return '<p><b>赴约记录</b><br>'+(lines.map(e).join('<br>')||'没有仍然有效的约定。')+'</p>'
 }

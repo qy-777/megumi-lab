@@ -1,6 +1,6 @@
 import {auditor} from './auditor.js'
 import {moments,trace,diff} from './turns.js'
-import {mount,backdrop} from './theatre.js'
+import {mount,backdrop,reunion} from './theatre.js'
 import {dialoguePanel,setBook,book} from './dialogue.js'
 import {tools as moduleTools,openModules} from './modules.js'
 let layout=null
@@ -374,6 +374,7 @@ function playView(){
      contrast.insertAdjacentHTML('afterbegin',diff(doc,game))
      graph.prepend(contrast)
    }
+   graph.querySelector('.verdict').insertAdjacentHTML('beforeend',reunion(doc,game))
    graph.querySelector('.verdict').insertAdjacentHTML('afterend',moments(doc,game))
    return focusTurn('atlas')
  }
@@ -1019,6 +1020,22 @@ app.onclick=async ev=>{
     return
   }
   if(k.frame!==undefined){if(game.screening)return screeningFrame(+k.frame);game.step=+k.frame;return playView()}
+  if(k.wake!==undefined&&!game.eye&&!busy){
+    const wake=Number(k.wake)
+    const panel=app.querySelector('.wake')
+    if(!panel||!Number.isInteger(wake)||wake>doc.rounds)return
+    panel.remove()
+    while(game.step<wake){
+      const frame=game.frames[game.step]
+      if(!frame.choices.some(x=>x.kind==='idle')||frame.choices.some(x=>!['idle','task','ask','move'].includes(x.kind)))break
+      const values=report(),before=game
+      if(!values)break
+      await submit('idle',values,'熟睡')
+      if(game===before||game.step<=before.step)break
+      for(let i=before.step;i<Math.min(game.step,wake);i++)game.autos[i]='熟睡'
+    }
+    return
+  }
   if((k.pick||k.reply)&&!game.eye){
     if($('basket')){picks.push(k.pick);basket();return}
     const values=report()
