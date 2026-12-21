@@ -2133,6 +2133,62 @@
       "hide": [
         277
       ]
+    },
+    {
+      "event": "task",
+      "action": 9,
+      "speaker": 0,
+      "target": 1,
+      "together": true,
+      "delay": 0,
+      "hide": [
+        9
+      ],
+      "texts": [
+        "周野拿两根手指把照片往边上一扒。\n「你这箱子也够沉的。带什么了？」\n你「相机。」\n「我还当你把洗衣机带来了。」"
+      ]
+    },
+    {
+      "event": "task",
+      "action": 9,
+      "speaker": 0,
+      "target": 2,
+      "together": true,
+      "delay": 0,
+      "hide": [
+        9
+      ],
+      "texts": [
+        "梁青「往右挪点儿。再往右。」\n你「那是厨房的门。」\n「对呀。那条缝里头，白白的，瞧见没有？」\n「瞧见了。」\n「我的大拇指。」"
+      ]
+    },
+    {
+      "event": "task",
+      "action": 9,
+      "speaker": 0,
+      "target": 3,
+      "together": true,
+      "delay": 0,
+      "hide": [
+        9
+      ],
+      "texts": [
+        "夏至把手机贴在脸边，严丝合缝地补齐了另外一半。\n「再拿个手机拍呀！」"
+      ]
+    },
+    {
+      "event": "task",
+      "action": 9,
+      "speaker": 0,
+      "target": 4,
+      "together": true,
+      "delay": 0,
+      "hide": [
+        9
+      ],
+      "texts": [
+        "陈禾往玻璃门上指了指。\n「我说那会儿怎么突然那么静。」\n你「你不是戴着耳机吗？」\n「没插上。」"
+      ]
     }
   ]
 }

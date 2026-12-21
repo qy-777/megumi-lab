@@ -1717,6 +1717,27 @@
             "value": 1,
             "weight": 4,
             "phase": 0
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 0,
+            "priority": 80,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 10,
+            "history": [
+              {
+                "kind": "task",
+                "action": 9,
+                "source": 0,
+                "within": 4
+              }
+            ]
           }
         ],
         "horizon": 5,
@@ -2562,6 +2583,27 @@
             "value": 1,
             "weight": 2,
             "phase": 10
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "peer": 0,
+            "priority": 80,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 8,
+            "history": [
+              {
+                "kind": "task",
+                "action": 9,
+                "source": 0,
+                "within": 4
+              }
+            ]
           }
         ],
         "horizon": 5,
@@ -3396,6 +3438,27 @@
             "value": 1,
             "weight": 2,
             "phase": 12
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "peer": 0,
+            "priority": 80,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 6,
+            "history": [
+              {
+                "kind": "task",
+                "action": 9,
+                "source": 0,
+                "within": 4
+              }
+            ]
           }
         ],
         "horizon": 5,
@@ -4254,6 +4317,27 @@
             "value": 1,
             "weight": 2,
             "phase": 12
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "peer": 0,
+            "priority": 80,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1,
+            "phase": 12,
+            "history": [
+              {
+                "kind": "task",
+                "action": 9,
+                "source": 0,
+                "within": 4
+              }
+            ]
           }
         ],
         "horizon": 5,
@@ -4613,7 +4697,7 @@
       },
       {
         "id": 8,
-        "name": "凑近一点说",
+        "name": "小声道谢",
         "kind": "task",
         "owners": [],
         "targets": [],
@@ -4631,7 +4715,7 @@
         "price": 0,
         "reward": 0,
         "follow": false,
-        "say": "「刚才那张照片，我还挺喜欢的。」",
+        "say": "「刚才……谢谢啊。」",
         "yes": "",
         "no": "",
         "finish": "",
@@ -5389,6 +5473,39 @@
             }
           ]
         }
+      },
+      {
+        "id": 9,
+        "name": "翻到进门那张照片",
+        "kind": "task",
+        "owners": [
+          0
+        ],
+        "targets": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "「你看，就这张。」",
+        "yes": "",
+        "no": "",
+        "finish": "",
+        "directed": true
       }
     ],
     "meters": [
