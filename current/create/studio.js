@@ -599,7 +599,7 @@ async function compute(next,after='play',docToCheck=doc,dialogue=null,opening=nu
    next.step=next.path.length;next.flow=false
  }
  if(next.twist){next.captions=[];next.step=doc.rounds;next.twist=null;next.fork=null;next.reports=[];next.autos=(next.autos||[]).slice(0,next.path.length-1)}
- if(next.morning&&(next.path.length<=next.morning.turn||next.seat!==game?.seat||next.seed!==game?.seed||
+ if(next.morning&&(next.reviewMorning||next.path.length<=next.morning.turn||next.seat!==game?.seat||next.seed!==game?.seed||
    JSON.stringify(next.path.slice(0,next.morning.turn))!==JSON.stringify(game?.path.slice(0,next.morning.turn))))delete next.morning
  game={...next,screening:false,history:null,revealed:null,disclosed:null,...result,step:next.step??next.path.length}
  playView()
@@ -1060,7 +1060,7 @@ app.onclick=async ev=>{
     $('inspectSteps').scrollIntoView({block:'start'})
     return
   }
-  if(k.frame!==undefined){if(game.screening)return screeningFrame(+k.frame);game.step=+k.frame;return playView()}
+  if(k.frame!==undefined){if(game.screening)return screeningFrame(+k.frame);game.step=+k.frame;game.reviewMorning=game.morning?.turn===game.step;return playView()}
   if(k.wake!==undefined&&!game.eye&&!busy){
     const wake=Number(k.wake)
     const panel=app.querySelector('.wake')
@@ -1176,9 +1176,17 @@ async function loadDemo(){
      const parse=bytes=>JSON.parse(new TextDecoder().decode(bytes))
      const compact=intent==='play'&&Object.hasOwn(JSON.parse(app.dataset.intro||'{}'),name)
      if(compact&&!query.has('seed')&&!query.has('seat')&&!query.has('auto'))warm()
-     const [catalog,bytes]=await Promise.all([read('index'),read(compact?name+'.play':name)])
+     const catalog=parse(await read('index'))
+     const prior=query.has('seed')&&catalog.find(row=>row.previousId===name&&row.sha256===query.get('hash')&&row.sourceVersion===query.get('sdk'))
+     const entry=prior||catalog.find(row=>row.id===name)
+     if(prior){
+       const url=new URL(location.href)
+       url.searchParams.set('demo',prior.id)
+       location.replace(url)
+       return
+     }
+     const bytes=await read(compact?name+'.play':name)
      if(cancelled)return
-     const entry=parse(catalog).find(row=>row.id===name)
      if(!entry)throw Error(invalid)
      const opening=intent==='play'&&!entry.live&&hasSample(name)?read(sampleFile(name)).catch(()=>null):null
      if(!self.crypto?.subtle)throw Error('当前浏览器无法安全校验示例，请用 HTTPS 打开。')

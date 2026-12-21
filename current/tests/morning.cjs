@@ -22,13 +22,15 @@ const root=process.argv[2]||'http://127.0.0.1:19438/'
   const entry=catalog.find(x=>x.id==='tomorrow')
   await p.goto(root+'night/tomorrow/')
   await p.waitForURL(/demo=tomorrow/)
-  const act=async button=>{
-   const turn=await p.getAttribute('.journey','data-turn')
-   await button.click()
-   await p.waitForFunction(t=>Number(document.querySelector('.journey')?.dataset.turn)>Number(t),turn)
-  }
-  for(const [seed,wake,invite] of [[1944426896,16,true],[1944426896,18,true],[29,16,false]]){
-   url.search=new URLSearchParams({demo:entry.id,mode:'play',seed,hash:entry.sha256,sdk:entry.sourceVersion||'2.1.0rc1'})
+  const old=catalog.find(row=>row.previousId===entry.id)
+  assert.equal(old.sha256,'8a59db42d6ee66046d0f291e5418ff0c3cb9a28962e6bcdab317d3d8ad92f773')
+  url.search=new URLSearchParams({demo:entry.id,mode:'play',seed:1944426896,hash:old.sha256,sdk:'2.0.0'})
+  await p.goto(url.href)
+  await p.waitForURL(u=>u.searchParams.get('demo')===old.id)
+  await p.waitForSelector('.novel')
+  assert.equal(await p.evaluate(()=>window.seen[0].agreements),undefined)
+  for(const [seed,wake,invite] of [[1944426896,16,true],[1944426896,18,true],[1944426896,20,true],[1944426896,18,'stay'],[29,16,false],[1944426896,16,'cancel']]){
+   url.search=new URLSearchParams({demo:entry.id,mode:'play',seed,hash:entry.sha256,sdk:entry.sourceVersion||'2.1.0'})
    await p.goto(url.href)
    await p.waitForSelector('.novel')
    let alarm=false,dawn=false
@@ -45,12 +47,20 @@ const root=process.argv[2]||'http://127.0.0.1:19438/'
      assert(observed.length>=wake-15)
      continue
     }
+    if(t===2&&invite==='cancel'){
+     assert(await p.evaluate(()=>window.seen.at(-1).agreements.some(x=>x.active&&x.peer==='r3')))
+     await p.locator('.figure[data-focus=r3]:visible,[data-focus=r3]:visible').first().click()
+     await p.locator('[data-kind="dissolve"]:visible').first().click()
+     await p.waitForFunction(()=>window.seen.at(-1).turn>2)
+     assert(!await p.evaluate(()=>window.seen.at(-1).agreements.some(x=>x.active&&x.peer==='r3')))
+     continue
+    }
     if(t===20&&!dawn){
      dawn=true
      const panel=p.locator('.dawn')
      console.log(await panel.innerText())
-     if(invite&&wake===16)assert.match(await panel.innerText(),/真的有人记着/)
-     await panel.locator('[data-photo="'+String(invite)+'"]').click()
+     if(invite===true&&wake===16)assert.match(await panel.innerText(),/真的有人记着/)
+     await panel.locator('[data-photo="'+String(!!invite)+'"]').click()
      assert.match(await panel.innerText(),invite?/咔嚓/:/不交作业/)
     }
     if(invite&&t===0){
@@ -59,7 +69,7 @@ const root=process.argv[2]||'http://127.0.0.1:19438/'
      const inviteButton=p.locator('[data-pick="'+id+'"]:visible,[data-reply="'+id+'"]:visible').first()
      if(!await inviteButton.count())await p.locator('.otherActions summary').click()
      await inviteButton.click()
-    }else if(invite&&wake!==18&&t===wake){
+    }else if(invite&&invite!=='stay'&&t===wake){
      await p.locator('[data-focus=to1]').click()
      await p.locator('[data-pick=a1]:visible,[data-reply=a1]:visible').first().click()
     }else await p.locator('.theatre [data-pick=idle]:visible').first().click()
@@ -70,7 +80,15 @@ const root=process.argv[2]||'http://127.0.0.1:19438/'
    assert.equal(await p.locator('.verdict').isVisible(),false)
    await p.locator('#atlas>details>summary').click()
    const verdict=await p.locator('.verdict').innerText()
-   if(invite)assert.match(verdict,wake===16?/夏至 · 在厨房碰面/:/夏至 · 约好了，没在厨房碰面/)
+   if(invite==='cancel')assert.match(verdict,/夏至 · 约定已取消/)
+   if(invite==='stay')assert.match(verdict,/夏至 · 约好了，没在厨房碰面/)
+   if(invite===true){
+     const expected=wake===20?'07:00 在厨房碰面，比约好的时间晚':'06:30 在厨房碰面'
+     assert(verdict.includes('夏至 · '+expected),verdict)
+     const visits=await p.evaluate(()=>window.seen.filter(f=>f.turn>=18&&f.location===1&&f.present.includes('r3')).map(f=>f.turn))
+     assert.equal(visits[0],Math.max(18,wake+1))
+     console.log('wake',wake,'first meeting',visits[0])
+   }
    assert.deepEqual(errors,[])
    console.log(seed,'complete')
   }

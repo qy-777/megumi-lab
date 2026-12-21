@@ -25,7 +25,7 @@ def load(path, writing=False):
             return unpack(path.read_bytes())
         try:doc=json.loads(path.read_bytes())
         except json.JSONDecodeError as err:raise ValueError(f'{path.name} · JSON 第 {err.lineno} 行第 {err.colno} 列 · {err.msg}') from err
-        if isinstance(doc,dict) and doc.get("type")=="project" and doc.get("runtime") in {"2.0.0rc22","2.0.0rc23"} and RUNTIME!=doc["runtime"]:
+        if isinstance(doc,dict) and doc.get("type")=="project" and doc.get("runtime") in {"2.0.0rc22","2.0.0rc23","2.0.0"} and RUNTIME!=doc["runtime"]:
             doc["runtime"]=RUNTIME
             print("旧工程按 "+RUNTIME+" 重新校验，保留原件。",file=sys.stderr)
         if writing and doc.get("presentation"):

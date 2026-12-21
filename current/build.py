@@ -80,15 +80,16 @@ def stage_route(demos,name="route"):
     subprocess.run([sys.executable,"-B","kit.py","join","examples/"+name,str(file)],cwd=KIT,check=True)
     raw = file.read_bytes()
     # Older challenge links are accepted only if changing the version alone restores their digest.
-    previous = raw.replace(b'"runtime": "2.0.0"', b'"runtime": "2.0.0rc23"', 1)
+    previous = {v:digest(raw.replace(json.dumps(VERSION).encode(),json.dumps(v).encode(),1))
+                for v in ("2.0.0","2.0.0rc23")}
     return dict(live=True,title=json.loads(raw)["world"]["title"],id=name,sha256=digest(raw),
-                previous={"2.0.0rc23": digest(previous)})
+                previous=previous)
 
 
 def stage_preview(night, demos, name, *, source, artwork):
     folder = HERE / source
     project = json.loads((HERE / "create/demos" / (source + ".json")).read_bytes())
-    check(project["runtime"] == VERSION, "preview SDK")
+    check(project["runtime"] in (VERSION,"2.0.0"), "preview SDK")
     stage = json.loads((folder / "stage.json").read_bytes())
     images = {}
     for file in sorted((HERE / artwork / "assets").glob("*.webp")):
@@ -128,6 +129,7 @@ def stage_preview(night, demos, name, *, source, artwork):
     (night / source).mkdir()
     shutil.copyfile(folder / "index.html", night / source / "index.html")
     entry = dict(id=name, live=True, unlisted=True, title=world["title"], sha256=digest(output.read_bytes()))
+    entry["sourceVersion"] = project["runtime"]
     # Keep the portable bundle and challenge identity intact. Only play uses
     # the small projection and immutable, individually addressed WebPs.
     media = demos / "media"
@@ -189,6 +191,9 @@ def site(manifest, spec):
         catalog.extend(stage_route(demos,k) for k in ("route","tide"))
     catalog.append(stage_preview(night, demos, "harbor", source="harbor1", artwork="harbor"))
     catalog.append(stage_preview(night, demos, "harbor2", source="harbor", artwork="harbor"))
+    original = stage_preview(night, demos, "tomorrow1", source="tomorrow1", artwork="harbor")
+    original["previousId"] = "tomorrow"
+    catalog.append(original)
     catalog.append(stage_preview(night, demos, "tomorrow", source="tomorrow", artwork="harbor"))
     write(demos / "index.json", catalog)
     intro = json.loads((HERE / "opening.json").read_bytes())
@@ -225,7 +230,7 @@ def author(manifest, spec):
     declared=json.loads((CACHE / "capabilities.json").read_bytes())
     write(KIT / "capabilities.json", dict(sdk=VERSION, format=declared["format"],
         instructions="START_HERE.md", contract="worldkit.spec.json",
-        **{k:spec[k] for k in ("capabilities","counts","extended","channels","routeWindows","exchangeLottery","planning")}))
+        **{k:spec[k] for k in ("capabilities","counts","extended","channels","routeWindows","exchangeLottery","planning","agreement","semantics")}))
     with zipfile.ZipFile(CACHE / LOCK["audit"].split("/")[-1]) as z:
         for name in ("README.md","worldkit_audit.py","checks.json","world.json","summary.example.json"):
             z.extract(name, KIT / "audit")

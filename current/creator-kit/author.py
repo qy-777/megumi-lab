@@ -8,7 +8,7 @@ from megumi.worldkit import (evidence_for, relation_events_for, assemble_project
                              compile_world, policies_for, streams_for)
 from megumi import history_fingerprint
 
-RUNTIME = '2.0.0'
+RUNTIME = '2.1.0'
 MANIFEST = 'manifest.json'
 GROUPS = ('people','places','actions','meters','stock','relations','routes','environment')
 

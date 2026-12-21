@@ -322,10 +322,11 @@ export function mount(app,d,g){
    panel.className='dawn'
    const voice=key=>present&&morning[key]?.[present.id]?'<p>'+e(present.name)+'　'+e(morning[key][present.id])+'</p>':''
    const answer=photo=>{
+     g.reviewMorning=false
      g.morning={photo,turn:g.step,peer:present?.id}
      panel.innerHTML='<p>'+e(photo?morning.taken:morning.skipped)+'</p>'+voice(photo?'afterPhoto':'afterSkip')
    }
-   if(g.morning)answer(g.morning.photo)
+   if(g.morning&&!g.reviewMorning)answer(g.morning.photo)
    else{
      panel.innerHTML='<p>'+e(line)+'</p>'+voice('voices')
      for(const photo of [true,false]){
@@ -339,7 +340,7 @@ export function mount(app,d,g){
    spoken.after(panel)
  }
  const alarm=art.alarm
- if(alarm&&g.step===alarm.at&&!g.fork&&!g.tour&&!f.space&&g.step===g.path.length&&Array.isArray(alarm.choices)){
+ if(alarm&&g.step===alarm.at&&!g.fork&&!g.tour&&!f.space&&Array.isArray(alarm.choices)){
    const panel=document.createElement('section')
    panel.className='wake'
    panel.innerHTML='<b>闹钟定在几点？</b><small>闹钟响前自动等待，有人等你答复时会提前醒来。</small>'
@@ -374,8 +375,12 @@ export function reunion(d,g){
    for(const pact of g.frames[g.step].agreements){
      if(!rule.actions.includes(pact.action))continue
      const peer=d.people.find(p=>role(p)===pact.peer)
-     const met=g.frames.some((f,t)=>t>=rule.from&&g.autos?.[t]!=='熟睡'&&f.location===rule.place&&f.present.includes(pact.peer)&&f.agreements?.some(x=>x.active&&x.peer===pact.peer&&x.action===pact.action))
-     lines.push(peer.name+' · '+(met?'在'+place.name+'碰面':pact.active?'约好了，没在'+place.name+'碰面':'约定已取消'))
+     const met=g.frames.findIndex((f,t)=>t>=rule.from&&g.autos?.[t]!=='熟睡'&&f.location===rule.place&&f.present.includes(pact.peer)&&f.agreements?.some(x=>x.active&&x.peer===pact.peer&&x.action===pact.action))
+     const phases=d.cycle?.phases
+     const step=phases?.[met]?.replyOnly?met-1:met
+     const when=phases?.[step]?.name||('第 '+(step+1)+' 步')
+     const outcome=met>=0?when+' 在'+place.name+'碰面'+(step>rule.from?'，比约好的时间晚':''):pact.active?'约好了，没在'+place.name+'碰面':'约定已取消'
+     lines.push(peer.name+' · '+outcome)
    }
    return lines.length?'<p>'+lines.map(e).join('<br>')+'</p>':''
  }

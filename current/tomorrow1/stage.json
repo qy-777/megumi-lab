@@ -1,0 +1,286 @@
+{
+  "layout": "portraits",
+  "activeMeters": true,
+  "onceTogether": [
+    1,
+    2,
+    6
+  ],
+  "cover": "assets/cover.webp",
+  "people": {
+    "0": {
+      "base": "assets/p0.webp"
+    },
+    "1": {
+      "base": "assets/p1.webp"
+    },
+    "2": {
+      "base": "assets/p2.webp"
+    },
+    "3": {
+      "base": "assets/p3.webp"
+    },
+    "4": {
+      "base": "assets/p4.webp"
+    }
+  },
+  "places": {
+    "0": "assets/bg0.webp",
+    "1": "assets/bg1.webp",
+    "2": "assets/bg2.webp",
+    "3": "assets/bg3.webp",
+    "4": "assets/bg4.webp"
+  },
+  "lighting": {
+    "0": {
+      "0": "assets/cover.webp"
+    },
+    "1": {
+      "0": "assets/bg0.webp"
+    },
+    "8": {
+      "0": "assets/n0.webp",
+      "1": "assets/n1.webp",
+      "2": "assets/n2.webp",
+      "3": "assets/n3.webp",
+      "4": "assets/n4.webp"
+    },
+    "16": {
+      "0": "assets/m0.webp",
+      "1": "assets/m1.webp",
+      "2": "assets/m2.webp",
+      "3": "assets/m3.webp",
+      "4": "assets/m4.webp"
+    }
+  },
+  "credits": "本作人物与故事均属虚构。场景与肖像使用 OpenAI ImageGen 生成。",
+  "opening": [
+    {
+      "text": "门还没关严，一只手伸过来，替你扶住了箱子。"
+    },
+    {
+      "speaker": 3,
+      "text": "「快快快，还差三秒！」"
+    },
+    {
+      "text": "客厅里，周野正拿一摞书垫手机。夏至一把把你拽进画面。"
+    },
+    {
+      "text": "咔嚓。"
+    },
+    {
+      "speaker": 1,
+      "text": "「好。第一张全家福。五个人，来了两个半。」"
+    },
+    {
+      "speaker": 3,
+      "text": "「半个是我。你把手机横过来呀。」"
+    },
+    {
+      "text": "厨房里有人喊：「手上全是面，等一下啊！」"
+    },
+    {
+      "text": "露台的玻璃门外，还有一个戴着耳机的人。背对着你们，半点也没听见。"
+    },
+    {
+      "text": "周野把倒计时拨到了十秒。\n「这回等人齐了再按。」"
+    }
+  ],
+  "alarm": {
+    "at": 16,
+    "choices": [
+      {
+        "label": "06:00",
+        "wake": 16
+      },
+      {
+        "label": "06:30",
+        "wake": 18
+      },
+      {
+        "label": "07:00",
+        "wake": 20
+      }
+    ]
+  },
+  "reunion": {
+    "place": 1,
+    "action": 7,
+    "actions": [
+      7,
+      37,
+      67,
+      97,
+      127,
+      157,
+      187,
+      217,
+      247,
+      277
+    ],
+    "meters": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "from": 18
+  },
+  "labels": [
+    {
+      "action": 2,
+      "target": 0,
+      "label": "帮忙挡一挡反光"
+    },
+    {
+      "action": 2,
+      "target": 1,
+      "label": "递张纸巾擦油"
+    },
+    {
+      "action": 2,
+      "target": 2,
+      "label": "替她挽起袖口"
+    },
+    {
+      "action": 2,
+      "target": 3,
+      "label": "给她打个拍子"
+    },
+    {
+      "action": 2,
+      "target": 4,
+      "label": "替她挡一挡风"
+    },
+    {
+      "action": 7,
+      "target": 1,
+      "label": "约周野六点半吃早饭"
+    },
+    {
+      "action": 7,
+      "target": 0,
+      "label": "约林舟六点半吃早饭"
+    },
+    {
+      "action": 37,
+      "target": 2,
+      "label": "约梁青六点半吃早饭"
+    },
+    {
+      "action": 37,
+      "target": 0,
+      "label": "约林舟六点半吃早饭"
+    },
+    {
+      "action": 67,
+      "target": 3,
+      "label": "约夏至六点半吃早饭"
+    },
+    {
+      "action": 67,
+      "target": 0,
+      "label": "约林舟六点半吃早饭"
+    },
+    {
+      "action": 97,
+      "target": 4,
+      "label": "约陈禾六点半吃早饭"
+    },
+    {
+      "action": 97,
+      "target": 0,
+      "label": "约林舟六点半吃早饭"
+    },
+    {
+      "action": 127,
+      "target": 2,
+      "label": "约梁青六点半吃早饭"
+    },
+    {
+      "action": 127,
+      "target": 1,
+      "label": "约周野六点半吃早饭"
+    },
+    {
+      "action": 157,
+      "target": 3,
+      "label": "约夏至六点半吃早饭"
+    },
+    {
+      "action": 157,
+      "target": 1,
+      "label": "约周野六点半吃早饭"
+    },
+    {
+      "action": 187,
+      "target": 4,
+      "label": "约陈禾六点半吃早饭"
+    },
+    {
+      "action": 187,
+      "target": 1,
+      "label": "约周野六点半吃早饭"
+    },
+    {
+      "action": 217,
+      "target": 3,
+      "label": "约夏至六点半吃早饭"
+    },
+    {
+      "action": 217,
+      "target": 2,
+      "label": "约梁青六点半吃早饭"
+    },
+    {
+      "action": 247,
+      "target": 4,
+      "label": "约陈禾六点半吃早饭"
+    },
+    {
+      "action": 247,
+      "target": 2,
+      "label": "约梁青六点半吃早饭"
+    },
+    {
+      "action": 277,
+      "target": 4,
+      "label": "约陈禾六点半吃早饭"
+    },
+    {
+      "action": 277,
+      "target": 3,
+      "label": "约夏至六点半吃早饭"
+    },
+    {
+      "action": 300,
+      "label": "定时十秒。这回跑快点。"
+    },
+    {
+      "action": 301,
+      "label": "趁热，给人留一半。"
+    },
+    {
+      "action": 302,
+      "label": "去晒晒太阳。"
+    },
+    {
+      "action": 303,
+      "label": "跟门框上的旧刻痕比一比。"
+    },
+    {
+      "action": 304,
+      "label": "在岸上等一声汽笛。"
+    },
+    {
+      "action": 28,
+      "label": "抢拍风把窗帘吹起来的那一刻"
+    }
+  ]
+}

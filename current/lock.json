@@ -1,15 +1,15 @@
 {
-  "version": "2.0.0",
-  "source": "https://github.com/qy-777/megumi/releases/download/engine-v2.0.0/",
+  "version": "2.1.0",
+  "source": "https://github.com/qy-777/megumi/releases/download/engine-v2.1.0/",
   "files": {
-    "manifest.json": "f6985380a64ebfa92b867803a0964667fefde7fa994f60968befc59d981594b1",
-    "browser-sdk.zip": "dbbd8e7edecf0417503e18357bf4491c4c66493c957a220d753b1fcfe4a1a842",
-    "authoring_spec.json": "86dd6f2a519c3c533adde0c34259a962cee13280c89ef63e3250b0f89197aea6",
-    "capabilities.json": "71cd3fb44b3072926fdde6c9b36096f6aeaf5de9cbeffca929a9533f3c8de44a",
-    "megumi_engine-2.0.0-py3-none-any.whl": "954d87e242117da0a50fca1fbe7d36768406fbfaa5e96bdf4c2ba9b186b6a304"
+    "manifest.json": "4c57a96a766e67622f18e80e605dfde54247456f09f0a9804943c50e896e9cb9",
+    "browser-sdk.zip": "7eb10620e8995103dbfee98e6b5d31be220f5fb19ab34eae68c49b940a1bce7b",
+    "authoring_spec.json": "4500364fc1b335051e9e87e1f8b7f3991ea27c6e6777134e69545347b4773f79",
+    "capabilities.json": "5e6fa338b729102629d45550ee865a26c537b17554757a4825277090a654c39d",
+    "megumi_engine-2.1.0-py3-none-any.whl": "1ad391273c28f49f3afe32a27508a0507d7a5e79426d30bedad3eb0bbf12a59d"
   },
-  "audit": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.0.3/worldkit-audit-1.0.3.zip",
-  "auditSha256": "563b11e256d9773a55968536fde61dada955ce17f515d1b19d4138a946515fa7",
+  "audit": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.1.0/worldkit-audit-1.1.0.zip",
+  "auditSha256": "52e175f4e46307ae5540d6f49fe7c10270e3e8653cda6e7acc854c791633b334",
   "py": {
     "annotated_types-0.7.0-py3-none-any.whl": "107c6d0a31af3ce347cad1990976cca76373de2ef51dfbffff84fe10cb7b2c19",
     "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl": "6eaab6a7bb658d71ebe702911a3deab715323642462eb41b65565ca6a7cc23f1",
@@ -28,7 +28,7 @@
   "python": "https://www.python.org/ftp/python/3.13.14/python-3.13.14-embed-amd64.zip",
   "pythonSha256": "90b4e5b9898b72d744650524bff92377c367f44bd5fbd09e3148656c080ad907",
   "sources": {
-    "authoring_spec.json": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.0.3/",
-    "capabilities.json": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.0.3/"
+    "authoring_spec.json": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.1.0/",
+    "capabilities.json": "https://github.com/qy-777/megumi/releases/download/worldkit-audit-v1.1.0/"
   }
 }

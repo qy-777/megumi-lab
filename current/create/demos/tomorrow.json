@@ -1,6 +1,6 @@
 {
   "type": "project",
-  "runtime": "2.1.0rc1",
+  "runtime": "2.1.0",
   "world": {
     "format": "megumi-lab-creator/2",
     "title": "明早见",

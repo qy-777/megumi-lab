@@ -34,7 +34,7 @@ jobs:
           source build/current-env/bin/activate
           python -I current/fetch.py
           python -m pip install --only-binary=:all: --require-hashes -r current/requirements.txt
-          python -m pip install --no-deps vendor/current/2.0.0/*.whl
+          python -m pip install --no-deps vendor/current/2.1.0/*.whl
           python -m pip check
           python -B current/build.py --offline --zip
           python -B current/tests/protocol.py build/Creator-Kit
