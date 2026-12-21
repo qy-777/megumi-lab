@@ -1,0 +1,5617 @@
+{
+  "type": "project",
+  "runtime": "2.0.0",
+  "world": {
+    "format": "megumi-lab-creator/2",
+    "title": "明早见",
+    "intro": "海边，入住第一晚。节目组只留了一张字条。\n「明早六点半，厨房有早饭。想跟谁吃，今晚自己约。」",
+    "seat": 0,
+    "rounds": 24,
+    "travel": 1,
+    "detection": 100,
+    "resource": "精力",
+    "unit": "点",
+    "curtain": [],
+    "cycle": {
+      "name": "从傍晚到清晨",
+      "phases": [
+        {
+          "name": "18:00",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "18:00 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "18:20",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "18:20 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "18:40",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "18:40 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "19:00",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "19:00 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "19:30",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "19:30 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "20:30",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "20:30 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "21:30",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "21:30 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "22:30",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "22:30 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "06:00",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "06:00 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "06:30",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "06:30 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "07:00",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "07:00 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        },
+        {
+          "name": "07:30",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "07:30 · 回话",
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "replyOnly": true
+        }
+      ]
+    },
+    "people": [
+      {
+        "id": 0,
+        "key": "p0",
+        "name": "林舟",
+        "opening": "26岁，给老房子拍照。出门前一天就把路线画好了，偶尔也会跟着一只猫拐弯。",
+        "normal": "想早起拍空街",
+        "other": "想找人一起吃早饭",
+        "chance": 50,
+        "mode": "wait",
+        "start": 0,
+        "energy": 24,
+        "goal": 0,
+        "mission": -1,
+        "team": "",
+        "strategy": "plan",
+        "reception": "faithful",
+        "rules": [
+          {
+            "kind": "yes",
+            "action": 1,
+            "peer": -1,
+            "priority": 92,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "no",
+            "action": 1,
+            "peer": -1,
+            "priority": 92,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "yes",
+            "action": 6,
+            "peer": -1,
+            "priority": 90,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "no",
+            "action": 6,
+            "peer": -1,
+            "priority": 90,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "yes",
+            "action": 7,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "no",
+            "action": 7,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "yes",
+            "action": 37,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "no",
+            "action": 37,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "yes",
+            "action": 67,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "no",
+            "action": 67,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "yes",
+            "action": 97,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "no",
+            "action": 97,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 0,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 0,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 1,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 2,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 2,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 3,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 3,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 60,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 4,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": []
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 0,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 0,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 1,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 2,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 2,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 3,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 3,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 60,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 4,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": []
+          }
+        ],
+        "horizon": 5,
+        "utility": [
+          {
+            "kind": "score",
+            "weight": 4
+          },
+          {
+            "kind": "energy",
+            "weight": 4
+          },
+          {
+            "kind": "meter",
+            "ref": 0,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 1,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 2,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 3,
+            "weight": 34
+          }
+        ],
+        "forecasts": [
+          {
+            "kind": "task",
+            "action": 28,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 12
+              }
+            ],
+            "attempts": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 3
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 2
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 1,
+                "within": 8
+              }
+            ],
+            "meetAt": 0
+          },
+          {
+            "kind": "ask",
+            "action": 7,
+            "changes": [
+              {
+                "kind": "meter",
+                "ref": 0,
+                "delta": 1
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 1,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 1,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 3
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 2
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 2,
+                "within": 8
+              }
+            ],
+            "meetAt": 0
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 2,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 3
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 2
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 3,
+                "within": 8
+              }
+            ],
+            "meetAt": 0
+          },
+          {
+            "kind": "ask",
+            "action": 67,
+            "changes": [
+              {
+                "kind": "meter",
+                "ref": 2,
+                "delta": 1
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 3,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 3,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 3
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 2
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 4,
+                "within": 8
+              }
+            ],
+            "meetAt": 0
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 4,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 27,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "history": [
+              {
+                "kind": "no",
+                "action": 1,
+                "source": -1,
+                "within": 8
+              }
+            ]
+          }
+        ],
+        "endings": [
+          {
+            "title": "早上好",
+            "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
+            "goal": "any"
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "key": "p1",
+        "name": "周野",
+        "opening": "28岁，在巷口开自行车店。隔一条街也听得出哪辆车掉了链子。",
+        "normal": "趁凉骑车",
+        "other": "想睡个懒觉",
+        "chance": 50,
+        "mode": "wait",
+        "start": 0,
+        "energy": 24,
+        "goal": 0,
+        "mission": -1,
+        "team": "",
+        "strategy": "plan",
+        "reception": "faithful",
+        "rules": [
+          {
+            "kind": "yes",
+            "action": 1,
+            "peer": -1,
+            "priority": 92,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "no",
+            "action": 1,
+            "peer": -1,
+            "priority": 92,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "yes",
+            "action": 6,
+            "peer": -1,
+            "priority": 90,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "no",
+            "action": 6,
+            "peer": -1,
+            "priority": 90,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "yes",
+            "action": 7,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "no",
+            "action": 7,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "yes",
+            "action": 157,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "no",
+            "action": 157,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 0,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 0,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 4,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 4,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 5,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 5,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 6,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 6,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 60,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 3,
+            "value": 1,
+            "weight": 4,
+            "phase": 16,
+            "checks": []
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 0,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 0,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 4,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 4,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 5,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 5,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 6,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 6,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 60,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 3,
+            "value": 1,
+            "weight": 4,
+            "phase": 18,
+            "checks": []
+          }
+        ],
+        "horizon": 5,
+        "utility": [
+          {
+            "kind": "score",
+            "weight": 5
+          },
+          {
+            "kind": "energy",
+            "weight": 1
+          },
+          {
+            "kind": "meter",
+            "ref": 0,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 4,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 5,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 6,
+            "weight": 34
+          }
+        ],
+        "forecasts": [
+          {
+            "kind": "task",
+            "action": 20,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 12
+              }
+            ],
+            "attempts": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 6
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 0,
+                "within": 8
+              }
+            ],
+            "meetAt": 3
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 9
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 6,
+                "source": 0,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 6
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 2,
+                "within": 8
+              }
+            ],
+            "meetAt": 3
+          },
+          {
+            "kind": "ask",
+            "action": 127,
+            "changes": [
+              {
+                "kind": "meter",
+                "ref": 4,
+                "delta": 1
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 2,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 9
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 6,
+                "source": 2,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 6
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 3,
+                "within": 8
+              }
+            ],
+            "meetAt": 3
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 9
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 6,
+                "source": 3,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 6
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 4,
+                "within": 8
+              }
+            ],
+            "meetAt": 3
+          },
+          {
+            "kind": "ask",
+            "action": 187,
+            "changes": [
+              {
+                "kind": "meter",
+                "ref": 6,
+                "delta": 1
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 4,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 9
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 6,
+                "source": 4,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 25,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "history": [
+              {
+                "kind": "no",
+                "action": 6,
+                "source": -1,
+                "within": 8
+              }
+            ]
+          }
+        ],
+        "endings": [
+          {
+            "title": "早上好",
+            "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
+            "goal": "any"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "key": "p2",
+        "name": "梁青",
+        "opening": "30岁，烘焙师。切蛋糕从来不用秤，每一块都一样重。",
+        "normal": "早点烤面包",
+        "other": "想出去吃",
+        "chance": 50,
+        "mode": "wait",
+        "start": 1,
+        "energy": 24,
+        "goal": 0,
+        "mission": -1,
+        "team": "",
+        "strategy": "plan",
+        "reception": "faithful",
+        "rules": [
+          {
+            "kind": "yes",
+            "action": 1,
+            "peer": -1,
+            "priority": 92,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "no",
+            "action": 1,
+            "peer": -1,
+            "priority": 92,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "yes",
+            "action": 6,
+            "peer": -1,
+            "priority": 90,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "no",
+            "action": 6,
+            "peer": -1,
+            "priority": 90,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "yes",
+            "action": 37,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 3
+          },
+          {
+            "kind": "no",
+            "action": 37,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "yes",
+            "action": 127,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 3
+          },
+          {
+            "kind": "no",
+            "action": 127,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "yes",
+            "action": 247,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 3
+          },
+          {
+            "kind": "no",
+            "action": 247,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 1,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 4,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 4,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 7,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 7,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 8,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 8,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 60,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": []
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 1,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 4,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 4,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 7,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 7,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 8,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 8,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 60,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": []
+          }
+        ],
+        "horizon": 5,
+        "utility": [
+          {
+            "kind": "score",
+            "weight": 6
+          },
+          {
+            "kind": "energy",
+            "weight": 3
+          },
+          {
+            "kind": "meter",
+            "ref": 1,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 4,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 7,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 8,
+            "weight": 34
+          }
+        ],
+        "forecasts": [
+          {
+            "kind": "task",
+            "action": 21,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 12
+              }
+            ],
+            "attempts": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 2
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 0,
+                "within": 8
+              }
+            ],
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 37,
+            "changes": [
+              {
+                "kind": "meter",
+                "ref": 1,
+                "delta": 1
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 0,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 0,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 2
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 1,
+                "within": 8
+              }
+            ],
+            "meetAt": 1
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 1,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 2
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 3,
+                "within": 8
+              }
+            ],
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 217,
+            "changes": [
+              {
+                "kind": "meter",
+                "ref": 7,
+                "delta": 1
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 3,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 3,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 2
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 4,
+                "within": 8
+              }
+            ],
+            "meetAt": 1
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 4,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 29,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "history": [
+              {
+                "kind": "no",
+                "action": 1,
+                "source": -1,
+                "within": 8
+              }
+            ]
+          }
+        ],
+        "endings": [
+          {
+            "title": "早上好",
+            "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
+            "goal": "any"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "key": "p3",
+        "name": "夏至",
+        "opening": "25岁，鼓手。用筷子能敲出整段下课铃。",
+        "normal": "想串门",
+        "other": "想听唱片",
+        "chance": 50,
+        "mode": "wait",
+        "start": 0,
+        "energy": 24,
+        "goal": 0,
+        "mission": -1,
+        "team": "",
+        "strategy": "plan",
+        "reception": "faithful",
+        "rules": [
+          {
+            "kind": "yes",
+            "action": 1,
+            "peer": -1,
+            "priority": 92,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "no",
+            "action": 1,
+            "peer": -1,
+            "priority": 92,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "yes",
+            "action": 6,
+            "peer": -1,
+            "priority": 90,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "no",
+            "action": 6,
+            "peer": -1,
+            "priority": 90,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "yes",
+            "action": 67,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 3
+          },
+          {
+            "kind": "no",
+            "action": 67,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "yes",
+            "action": 217,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 3
+          },
+          {
+            "kind": "no",
+            "action": 217,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 2,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 2,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 5,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 5,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 7,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 7,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 9,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 9,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 60,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 2,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": []
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 2,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 2,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 5,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 5,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 7,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 7,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 9,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 9,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 60,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 2,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": []
+          }
+        ],
+        "horizon": 5,
+        "utility": [
+          {
+            "kind": "score",
+            "weight": 3
+          },
+          {
+            "kind": "energy",
+            "weight": 1
+          },
+          {
+            "kind": "meter",
+            "ref": 2,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 5,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 7,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 9,
+            "weight": 34
+          }
+        ],
+        "forecasts": [
+          {
+            "kind": "task",
+            "action": 22,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 12
+              }
+            ],
+            "attempts": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 13
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 5
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 0,
+                "within": 8
+              }
+            ],
+            "meetAt": 2
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 6,
+                "source": 0,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 13
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 5
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 1,
+                "within": 8
+              }
+            ],
+            "meetAt": 2
+          },
+          {
+            "kind": "ask",
+            "action": 157,
+            "changes": [
+              {
+                "kind": "meter",
+                "ref": 5,
+                "delta": 1
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 1,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 6,
+                "source": 1,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 13
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 5
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 2,
+                "within": 8
+              }
+            ],
+            "meetAt": 2
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 6,
+                "source": 2,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 13
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 5
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 4,
+                "within": 8
+              }
+            ],
+            "meetAt": 2
+          },
+          {
+            "kind": "ask",
+            "action": 277,
+            "changes": [
+              {
+                "kind": "meter",
+                "ref": 9,
+                "delta": 1
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 6,
+                "source": 4,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 4,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 6,
+                "source": 4,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 24,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "history": [
+              {
+                "kind": "no",
+                "action": 6,
+                "source": -1,
+                "within": 8
+              }
+            ]
+          }
+        ],
+        "endings": [
+          {
+            "title": "早上好",
+            "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
+            "goal": "any"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "key": "p4",
+        "name": "陈禾",
+        "opening": "27岁，录音师。听水声就知道杯子还差几厘米才满。",
+        "normal": "录第一班船",
+        "other": "想先吃饭",
+        "chance": 50,
+        "mode": "wait",
+        "start": 2,
+        "energy": 24,
+        "goal": 0,
+        "mission": -1,
+        "team": "",
+        "strategy": "plan",
+        "reception": "faithful",
+        "rules": [
+          {
+            "kind": "yes",
+            "action": 1,
+            "peer": -1,
+            "priority": 92,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "no",
+            "action": 1,
+            "peer": -1,
+            "priority": 92,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "yes",
+            "action": 6,
+            "peer": -1,
+            "priority": 90,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 4
+          },
+          {
+            "kind": "no",
+            "action": 6,
+            "peer": -1,
+            "priority": 90,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "yes",
+            "action": 97,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "no",
+            "action": 97,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "yes",
+            "action": 187,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "no",
+            "action": 187,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "yes",
+            "action": 277,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 1
+          },
+          {
+            "kind": "no",
+            "action": 277,
+            "peer": -1,
+            "priority": 91,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 3,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 3,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 6,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 6,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 8,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 8,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 9,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 9,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 60,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 4,
+            "value": 1,
+            "weight": 2,
+            "phase": 16,
+            "checks": []
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 3,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 3,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 6,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 6,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 8,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 8,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 86,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 9,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "idle",
+            "action": -1,
+            "peer": -1,
+            "priority": 87,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": -1,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": [
+              {
+                "kind": "meter",
+                "ref": 9,
+                "value": 1
+              },
+              {
+                "kind": "at",
+                "ref": 1,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "kind": "move",
+            "action": -1,
+            "peer": -1,
+            "priority": 60,
+            "when": "always",
+            "event": -1,
+            "source": -1,
+            "place": 4,
+            "value": 1,
+            "weight": 2,
+            "phase": 18,
+            "checks": []
+          }
+        ],
+        "horizon": 5,
+        "utility": [
+          {
+            "kind": "score",
+            "weight": 5
+          },
+          {
+            "kind": "energy",
+            "weight": 2
+          },
+          {
+            "kind": "meter",
+            "ref": 3,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 6,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 8,
+            "weight": 34
+          },
+          {
+            "kind": "meter",
+            "ref": 9,
+            "weight": 34
+          }
+        ],
+        "forecasts": [
+          {
+            "kind": "task",
+            "action": 23,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 12
+              }
+            ],
+            "attempts": 1
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 5
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 0,
+                "within": 8
+              }
+            ],
+            "meetAt": 4
+          },
+          {
+            "kind": "ask",
+            "action": 97,
+            "changes": [
+              {
+                "kind": "meter",
+                "ref": 3,
+                "delta": 1
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 0,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 0,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 0,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 5
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 1,
+                "within": 8
+              }
+            ],
+            "meetAt": 4
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 1,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 1,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 5
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 2,
+                "within": 8
+              }
+            ],
+            "meetAt": 4
+          },
+          {
+            "kind": "ask",
+            "action": 247,
+            "changes": [
+              {
+                "kind": "meter",
+                "ref": 8,
+                "delta": 1
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 2,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 2,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 2,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "ask",
+            "action": 1,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 5
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "meetAt": 1
+          },
+          {
+            "kind": "ask",
+            "action": 6,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "yes",
+                "action": 1,
+                "source": 3,
+                "within": 8
+              }
+            ],
+            "meetAt": 4
+          },
+          {
+            "kind": "task",
+            "action": 2,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 4
+              }
+            ],
+            "attempts": 1,
+            "peer": 3,
+            "history": [
+              {
+                "kind": "ask",
+                "action": 1,
+                "source": 3,
+                "within": 8
+              }
+            ]
+          },
+          {
+            "kind": "task",
+            "action": 26,
+            "changes": [
+              {
+                "kind": "score",
+                "delta": 8
+              }
+            ],
+            "attempts": 1,
+            "history": [
+              {
+                "kind": "no",
+                "action": 1,
+                "source": -1,
+                "within": 8
+              }
+            ]
+          }
+        ],
+        "endings": [
+          {
+            "title": "早上好",
+            "text": "昨晚门口那一排崭新的拖鞋，今天已经各走各的了。远处响了一声船笛。",
+            "goal": "any"
+          }
+        ]
+      }
+    ],
+    "places": [
+      {
+        "id": 0,
+        "name": "客厅"
+      },
+      {
+        "id": 1,
+        "name": "厨房"
+      },
+      {
+        "id": 2,
+        "name": "露台"
+      },
+      {
+        "id": 3,
+        "name": "车棚"
+      },
+      {
+        "id": 4,
+        "name": "码头"
+      }
+    ],
+    "actions": [
+      {
+        "id": 1,
+        "name": "问明早去哪儿",
+        "kind": "ask",
+        "owners": [],
+        "targets": [],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "你明早打算干嘛？",
+        "yes": "我想早点起来。",
+        "no": "还没想好。",
+        "finish": ""
+      },
+      {
+        "id": 2,
+        "name": "腾出一只手",
+        "kind": "task",
+        "owners": [],
+        "targets": [],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "来，给我。",
+        "yes": "",
+        "no": "",
+        "finish": "",
+        "directed": true
+      },
+      {
+        "id": 6,
+        "name": "问能不能坐一块儿",
+        "kind": "ask",
+        "owners": [],
+        "targets": [],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "一起坐会儿？",
+        "yes": "你往旁边挪了挪。",
+        "no": "抱歉，想自己待会儿。",
+        "finish": ""
+      },
+      {
+        "id": 8,
+        "name": "说句悄悄话",
+        "kind": "task",
+        "owners": [],
+        "targets": [],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "我也有句话想说。",
+        "yes": "",
+        "no": "",
+        "finish": "",
+        "directed": true
+      },
+      {
+        "id": 20,
+        "name": "补胎",
+        "kind": "task",
+        "owners": [
+          1
+        ],
+        "targets": [],
+        "place": 3,
+        "near": false,
+        "public": true,
+        "once": true,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "外胎上用粉笔圈了个小白圈。",
+        "yes": "",
+        "no": "",
+        "finish": ""
+      },
+      {
+        "id": 21,
+        "name": "揉面",
+        "kind": "task",
+        "owners": [
+          2
+        ],
+        "targets": [],
+        "place": 1,
+        "near": false,
+        "public": true,
+        "once": true,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "面团掀开了盖子，沿着盆边往下爬。",
+        "yes": "",
+        "no": "",
+        "finish": ""
+      },
+      {
+        "id": 22,
+        "name": "敲杯子",
+        "kind": "task",
+        "owners": [
+          3
+        ],
+        "targets": [],
+        "place": 2,
+        "near": false,
+        "public": true,
+        "once": true,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "筷子敲过一排玻璃杯，刚好是下课铃。",
+        "yes": "",
+        "no": "",
+        "finish": ""
+      },
+      {
+        "id": 23,
+        "name": "试录音",
+        "kind": "task",
+        "owners": [
+          4
+        ],
+        "targets": [],
+        "place": 4,
+        "near": false,
+        "public": true,
+        "once": true,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "耳机漏出一阵风声，录音笔套上了绒毛罩。",
+        "yes": "",
+        "no": "",
+        "finish": ""
+      },
+      {
+        "id": 24,
+        "name": "摸摸补好的车胎",
+        "kind": "task",
+        "owners": [
+          3
+        ],
+        "targets": [],
+        "place": 3,
+        "near": false,
+        "public": true,
+        "once": true,
+        "requires": -1,
+        "needs": [
+          {
+            "person": 1,
+            "action": 20
+          }
+        ],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "拇指按下去，车胎已经硬邦邦了。",
+        "yes": "",
+        "no": "",
+        "finish": ""
+      },
+      {
+        "id": 25,
+        "name": "刮下盆沿的面团",
+        "kind": "task",
+        "owners": [
+          1
+        ],
+        "targets": [],
+        "place": 1,
+        "near": false,
+        "public": true,
+        "once": true,
+        "requires": -1,
+        "needs": [
+          {
+            "person": 2,
+            "action": 21
+          }
+        ],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "发过头的面团黏在指尖，牵出长长的一丝。",
+        "yes": "",
+        "no": "",
+        "finish": ""
+      },
+      {
+        "id": 26,
+        "name": "试试排成一列的杯子",
+        "kind": "task",
+        "owners": [
+          4
+        ],
+        "targets": [],
+        "place": 2,
+        "near": false,
+        "public": true,
+        "once": true,
+        "requires": -1,
+        "needs": [
+          {
+            "person": 3,
+            "action": 22
+          }
+        ],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "从左往右敲，居然是一段下课铃。",
+        "yes": "",
+        "no": "",
+        "finish": ""
+      },
+      {
+        "id": 27,
+        "name": "听录音笔里的回放",
+        "kind": "task",
+        "owners": [
+          0
+        ],
+        "targets": [],
+        "place": 4,
+        "near": false,
+        "public": true,
+        "once": true,
+        "requires": -1,
+        "needs": [
+          {
+            "person": 4,
+            "action": 23
+          }
+        ],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "一阵风吞掉了半句人声。听了两次才听出来，像是有人在骂街。",
+        "yes": "",
+        "no": "",
+        "finish": ""
+      },
+      {
+        "id": 28,
+        "name": "把镜头转向窗户",
+        "kind": "task",
+        "owners": [
+          0
+        ],
+        "targets": [],
+        "place": 0,
+        "near": false,
+        "public": true,
+        "once": true,
+        "requires": -1,
+        "needs": [],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "咔嚓。相纸上慢慢浮出半扇窗，窗帘鼓得像帆。",
+        "yes": "",
+        "no": "",
+        "finish": ""
+      },
+      {
+        "id": 29,
+        "name": "翻看窗边的相纸",
+        "kind": "task",
+        "owners": [
+          2
+        ],
+        "targets": [],
+        "place": 0,
+        "near": false,
+        "public": true,
+        "once": true,
+        "requires": -1,
+        "needs": [
+          {
+            "person": 0,
+            "action": 28
+          }
+        ],
+        "deadline": 0,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "窗玻璃上还有个小小的人影，端着相机。",
+        "yes": "",
+        "no": "",
+        "finish": ""
+      },
+      {
+        "id": 7,
+        "name": "约六点半在厨房吃早饭",
+        "kind": "ask",
+        "owners": [
+          0,
+          1
+        ],
+        "targets": [
+          0,
+          1
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "明早六点半，一起在厨房吃点东西？",
+        "yes": "好，厨房见。",
+        "no": "我不一定起得来。",
+        "finish": "",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "self",
+            "meter": 0,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 0,
+            "delta": 1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 0,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "since",
+                "value": 16,
+                "ref": -1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": 37,
+        "name": "约六点半在厨房吃早饭",
+        "kind": "ask",
+        "owners": [
+          0,
+          2
+        ],
+        "targets": [
+          0,
+          2
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "明早六点半，一起在厨房吃点东西？",
+        "yes": "好，厨房见。",
+        "no": "我不一定起得来。",
+        "finish": "",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "self",
+            "meter": 1,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 1,
+            "delta": 1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 1,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "since",
+                "value": 16,
+                "ref": -1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": 67,
+        "name": "约六点半在厨房吃早饭",
+        "kind": "ask",
+        "owners": [
+          0,
+          3
+        ],
+        "targets": [
+          0,
+          3
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "明早六点半，一起在厨房吃点东西？",
+        "yes": "好，厨房见。",
+        "no": "我不一定起得来。",
+        "finish": "",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "self",
+            "meter": 2,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 2,
+            "delta": 1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 2,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "since",
+                "value": 16,
+                "ref": -1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": 97,
+        "name": "约六点半在厨房吃早饭",
+        "kind": "ask",
+        "owners": [
+          0,
+          4
+        ],
+        "targets": [
+          0,
+          4
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "明早六点半，一起在厨房吃点东西？",
+        "yes": "好，厨房见。",
+        "no": "我不一定起得来。",
+        "finish": "",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "self",
+            "meter": 3,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 3,
+            "delta": 1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 3,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "since",
+                "value": 16,
+                "ref": -1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": 127,
+        "name": "约六点半在厨房吃早饭",
+        "kind": "ask",
+        "owners": [
+          1
+        ],
+        "targets": [
+          2
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "明早六点半，一起在厨房吃点东西？",
+        "yes": "好，厨房见。",
+        "no": "我不一定起得来。",
+        "finish": "",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "self",
+            "meter": 4,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 4,
+            "delta": 1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 4,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "since",
+                "value": 16,
+                "ref": -1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": 157,
+        "name": "约六点半在厨房吃早饭",
+        "kind": "ask",
+        "owners": [
+          3
+        ],
+        "targets": [
+          1
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "明早六点半，一起在厨房吃点东西？",
+        "yes": "好，厨房见。",
+        "no": "我不一定起得来。",
+        "finish": "",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "self",
+            "meter": 5,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 5,
+            "delta": 1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 5,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "since",
+                "value": 16,
+                "ref": -1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": 187,
+        "name": "约六点半在厨房吃早饭",
+        "kind": "ask",
+        "owners": [
+          1
+        ],
+        "targets": [
+          4
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "明早六点半，一起在厨房吃点东西？",
+        "yes": "好，厨房见。",
+        "no": "我不一定起得来。",
+        "finish": "",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "self",
+            "meter": 6,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 6,
+            "delta": 1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 6,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "since",
+                "value": 16,
+                "ref": -1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": 217,
+        "name": "约六点半在厨房吃早饭",
+        "kind": "ask",
+        "owners": [
+          2
+        ],
+        "targets": [
+          3
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "明早六点半，一起在厨房吃点东西？",
+        "yes": "好，厨房见。",
+        "no": "我不一定起得来。",
+        "finish": "",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "self",
+            "meter": 7,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 7,
+            "delta": 1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 7,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "since",
+                "value": 16,
+                "ref": -1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": 247,
+        "name": "约六点半在厨房吃早饭",
+        "kind": "ask",
+        "owners": [
+          4
+        ],
+        "targets": [
+          2
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "明早六点半，一起在厨房吃点东西？",
+        "yes": "好，厨房见。",
+        "no": "我不一定起得来。",
+        "finish": "",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "self",
+            "meter": 8,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 8,
+            "delta": 1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 8,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "since",
+                "value": 16,
+                "ref": -1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": 277,
+        "name": "约六点半在厨房吃早饭",
+        "kind": "ask",
+        "owners": [
+          3
+        ],
+        "targets": [
+          4
+        ],
+        "place": -1,
+        "near": true,
+        "public": false,
+        "once": false,
+        "requires": -1,
+        "needs": [],
+        "deadline": 16,
+        "ownersTeam": "",
+        "targetsTeam": "",
+        "cost": 0,
+        "gain": 0,
+        "price": 0,
+        "reward": 0,
+        "follow": false,
+        "say": "明早六点半，一起在厨房吃点东西？",
+        "yes": "好，厨房见。",
+        "no": "我不一定起得来。",
+        "finish": "",
+        "changes": [
+          {
+            "on": "yes",
+            "who": "self",
+            "meter": 9,
+            "delta": 1
+          },
+          {
+            "on": "yes",
+            "who": "peer",
+            "meter": 9,
+            "delta": 1
+          }
+        ],
+        "condition": {
+          "all": [
+            {
+              "not": {
+                "kind": "meter",
+                "ref": 9,
+                "value": 1
+              }
+            },
+            {
+              "not": {
+                "kind": "since",
+                "value": 16,
+                "ref": -1
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "meters": [
+      {
+        "id": 0,
+        "name": "林舟、周野的早饭",
+        "start": 0
+      },
+      {
+        "id": 1,
+        "name": "林舟、梁青的早饭",
+        "start": 0
+      },
+      {
+        "id": 2,
+        "name": "林舟、夏至的早饭",
+        "start": 0
+      },
+      {
+        "id": 3,
+        "name": "林舟、陈禾的早饭",
+        "start": 0
+      },
+      {
+        "id": 4,
+        "name": "周野、梁青的早饭",
+        "start": 0
+      },
+      {
+        "id": 5,
+        "name": "周野、夏至的早饭",
+        "start": 0
+      },
+      {
+        "id": 6,
+        "name": "周野、陈禾的早饭",
+        "start": 0
+      },
+      {
+        "id": 7,
+        "name": "梁青、夏至的早饭",
+        "start": 0
+      },
+      {
+        "id": 8,
+        "name": "梁青、陈禾的早饭",
+        "start": 0
+      },
+      {
+        "id": 9,
+        "name": "夏至、陈禾的早饭",
+        "start": 0
+      }
+    ]
+  }
+}
