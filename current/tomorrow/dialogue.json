@@ -1,0 +1,742 @@
+{
+  "lines": [
+    {
+      "speaker": 0,
+      "action": 1,
+      "kind": "ask",
+      "texts": [
+        "明早你干吗去？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 2,
+      "kind": "task",
+      "texts": [
+        "「等一下，我来。」"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 6,
+      "kind": "ask",
+      "texts": [
+        "我能坐这儿吗？",
+        "我把相机收起来。能跟你坐一会儿吗？",
+        "这儿光好。借我个座儿？"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 1,
+      "kind": "yes",
+      "texts": [
+        "想骑到公路尽头看看。车倒好，先泄气了。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 6,
+      "kind": "yes",
+      "texts": [
+        "周野拿胳膊肘把旁边的东西推远了点。\n周野「坐。我手上有油。」\n你「你脸上也有。」\n他把脸凑过来。\n周野「哪边？」"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 1,
+      "kind": "no",
+      "texts": [
+        "明早的事我还真说不好。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 6,
+      "kind": "no",
+      "texts": [
+        "先别坐，这儿蹭上油了。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 1,
+      "kind": "yes",
+      "texts": [
+        "我打算摊点饼。照这个发法，够卖一早上的。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 6,
+      "kind": "yes",
+      "texts": [
+        "梁青「坐呀。」\n她捏起你袖口的一粒白点。\n梁青「我说怎么少了一块。」\n你「这么点你也看得出来？」\n梁青「嗯。够喂一只蚂蚁了。」"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 1,
+      "kind": "no",
+      "texts": [
+        "明早啊。等我把这一盆安顿好再说。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 6,
+      "kind": "no",
+      "texts": [
+        "我想一个人歇一会儿。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 1,
+      "kind": "yes",
+      "texts": [
+        "本来想练鼓。你住哪间？我挑离你远点的。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 6,
+      "kind": "yes",
+      "texts": [
+        "夏至往旁边拍了两下。\n你刚坐下，她又拍了两下。\n你「还给谁留着呢？」\n夏至「该你了呀。」\n你照着拍了两下。\n夏至「哎，这下齐了。」"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 1,
+      "kind": "no",
+      "texts": [
+        "我明早要睡到……反正别叫我。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 6,
+      "kind": "no",
+      "texts": [
+        "等会儿，我给人占着呢。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 1,
+      "kind": "yes",
+      "texts": [
+        "想去录头班船的汽笛。今天录了一兜风。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 6,
+      "kind": "yes",
+      "texts": [
+        "陈禾分给你一边耳机。\n风呼呼地往耳朵里灌。\n陈禾「听见了吗？」\n你「什么？」\n陈禾「我骂人的声音。」\n你把耳机往里按了按。\n你「再放一遍。」"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 1,
+      "kind": "no",
+      "texts": [
+        "看风吧。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 6,
+      "kind": "no",
+      "texts": [
+        "等我听完这段，好吗？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 6,
+      "kind": "yes",
+      "texts": [
+        "好啊，往这边坐。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 6,
+      "kind": "no",
+      "texts": [
+        "我想自己坐一会儿。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 6,
+      "kind": "ask",
+      "texts": [
+        "给我留半个屁股的地儿呗。",
+        "往那头匀两寸？我也歇会儿。",
+        "我站得腿麻了，能坐你边上吗？"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 2,
+      "kind": "task",
+      "texts": [
+        "手空着呢。哪个归我？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 6,
+      "kind": "ask",
+      "texts": [
+        "旁边这点儿，我挤得下吧？",
+        "这点儿空，坐我一个成吗？",
+        "我手上没面粉了。挨你坐会儿？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 2,
+      "kind": "task",
+      "texts": [
+        "我把手洗干净了，搭把手？"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 6,
+      "kind": "ask",
+      "texts": [
+        "哎，往边上挪点儿，行吗？",
+        "给我腾个鼓凳呗。保证不敲。",
+        "我能坐这儿吗？脚也不打拍子。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 2,
+      "kind": "task",
+      "texts": [
+        "这活儿一个人干多没劲。加我一个？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 6,
+      "kind": "ask",
+      "texts": [
+        "我坐这儿，你介意吗？",
+        "边上还有人吗？我想坐会儿。",
+        "我挨着你坐，行吗？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 2,
+      "kind": "task",
+      "texts": [
+        "需要我吗？我可以先把这个关了。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 1,
+      "kind": "yes",
+      "texts": [
+        "天一亮就出门。想拍一张还没摆摊的街。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 1,
+      "kind": "no",
+      "texts": [
+        "明早？得看光。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 7,
+      "kind": "yes",
+      "texts": [
+        "六点半？等我拍完那条街就回来。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 7,
+      "kind": "no",
+      "texts": [
+        "早上别等我啦，我走着走着就忘了时间。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 7,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 7,
+      "kind": "yes",
+      "texts": [
+        "行。吃完我刷碗。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 7,
+      "kind": "no",
+      "texts": [
+        "我想趁路上没车早点出门。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 7,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 37,
+      "kind": "yes",
+      "texts": [
+        "六点半？等我拍完那条街就回来。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 37,
+      "kind": "no",
+      "texts": [
+        "早上别等我啦，我走着走着就忘了时间。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 37,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 37,
+      "kind": "yes",
+      "texts": [
+        "好。我喜欢吃边上脆的，你呢？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 37,
+      "kind": "no",
+      "texts": [
+        "我早上吃饭没个准点。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 37,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 67,
+      "kind": "yes",
+      "texts": [
+        "六点半？等我拍完那条街就回来。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 67,
+      "kind": "no",
+      "texts": [
+        "早上别等我啦，我走着走着就忘了时间。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 67,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 67,
+      "kind": "yes",
+      "texts": [
+        "好啊。我要是没起，你就说最后一个了。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 67,
+      "kind": "no",
+      "texts": [
+        "起不来。你吃的时候想我一下。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 67,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 97,
+      "kind": "yes",
+      "texts": [
+        "六点半？等我拍完那条街就回来。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 97,
+      "kind": "no",
+      "texts": [
+        "早上别等我啦，我走着走着就忘了时间。"
+      ]
+    },
+    {
+      "speaker": 0,
+      "action": 97,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 97,
+      "kind": "yes",
+      "texts": [
+        "好。你几点起？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 97,
+      "kind": "no",
+      "texts": [
+        "我赶头班船的点，来不及。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 97,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 127,
+      "kind": "yes",
+      "texts": [
+        "行。吃完我刷碗。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 127,
+      "kind": "no",
+      "texts": [
+        "我想趁路上没车早点出门。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 127,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 127,
+      "kind": "yes",
+      "texts": [
+        "好。我喜欢吃边上脆的，你呢？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 127,
+      "kind": "no",
+      "texts": [
+        "我早上吃饭没个准点。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 127,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 157,
+      "kind": "yes",
+      "texts": [
+        "行。吃完我刷碗。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 157,
+      "kind": "no",
+      "texts": [
+        "我想趁路上没车早点出门。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 157,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 157,
+      "kind": "yes",
+      "texts": [
+        "好啊。我要是没起，你就说最后一个了。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 157,
+      "kind": "no",
+      "texts": [
+        "起不来。你吃的时候想我一下。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 157,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 187,
+      "kind": "yes",
+      "texts": [
+        "行。吃完我刷碗。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 187,
+      "kind": "no",
+      "texts": [
+        "我想趁路上没车早点出门。"
+      ]
+    },
+    {
+      "speaker": 1,
+      "action": 187,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 187,
+      "kind": "yes",
+      "texts": [
+        "好。你几点起？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 187,
+      "kind": "no",
+      "texts": [
+        "我赶头班船的点，来不及。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 187,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 217,
+      "kind": "yes",
+      "texts": [
+        "好。我喜欢吃边上脆的，你呢？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 217,
+      "kind": "no",
+      "texts": [
+        "我早上吃饭没个准点。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 217,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 217,
+      "kind": "yes",
+      "texts": [
+        "好啊。我要是没起，你就说最后一个了。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 217,
+      "kind": "no",
+      "texts": [
+        "起不来。你吃的时候想我一下。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 217,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 247,
+      "kind": "yes",
+      "texts": [
+        "好。我喜欢吃边上脆的，你呢？"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 247,
+      "kind": "no",
+      "texts": [
+        "我早上吃饭没个准点。"
+      ]
+    },
+    {
+      "speaker": 2,
+      "action": 247,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 247,
+      "kind": "yes",
+      "texts": [
+        "好。你几点起？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 247,
+      "kind": "no",
+      "texts": [
+        "我赶头班船的点，来不及。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 247,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 277,
+      "kind": "yes",
+      "texts": [
+        "好啊。我要是没起，你就说最后一个了。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 277,
+      "kind": "no",
+      "texts": [
+        "起不来。你吃的时候想我一下。"
+      ]
+    },
+    {
+      "speaker": 3,
+      "action": 277,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 277,
+      "kind": "yes",
+      "texts": [
+        "好。你几点起？"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 277,
+      "kind": "no",
+      "texts": [
+        "我赶头班船的点，来不及。"
+      ]
+    },
+    {
+      "speaker": 4,
+      "action": 277,
+      "kind": "ask",
+      "texts": [
+        "明早六点半，厨房一起吃？"
+      ]
+    }
+  ]
+}
