@@ -18,6 +18,8 @@ export function mount(app,d,g){
  const left=journey.firstElementChild,right=journey.querySelector('#options')
  const box=document.createElement('section')
  box.className='theatre '+(art.theme==='ink'?'ink':'sun')
+ const portraits=art.layout==='portraits'
+ if(portraits)box.classList.add('portraits')
  box.tabIndex=-1
  const speakers=f.events.filter(([t,,k])=>t===f.turn-1&&k!=='contact')
  const near=d.people.filter(p=>f.present.includes(role(p))&&role(p)!==g.seat)
@@ -35,22 +37,28 @@ export function mount(app,d,g){
    const artset=art.people?.[p.id]||{}
    const key=cue?.pose|| (speakers.some(x=>x[1]===i)?pose:'present')
    const src=p.art?.[key]||img(artset[key])||p.art?.present||p.art?.base||p.image||img(artset.present)||img(artset.base)
-   const count=nodes.filter(x=>x.peer===who).length
+   const count=!portraits&&nodes.filter(x=>x.peer===who).length
    return badge(who,(src?image(src):'<i>'+initials(p)+'</i>')+'<span>'+e(p.name)+(count?'<strong>'+count+'</strong>':'')+'</span>','figure')
  }).join('')
  const things=(d.stock||[]).map(x=>badge('item'+x.id,image(img(art.items?.[x.id]))+e(x.name)+' <b>'+e(f.inventory['s'+x.id])+'</b>')).join('')
  const moves=nodes.filter(x=>x.kind==='move').map(x=>badge('to'+x.index,'↗ '+e(d.places.find(q=>q.id===x.index)?.name))).join('')
  const remote=d.people.filter(p=>!near.includes(p)&&nodes.some(x=>x.peer===role(p))).map(p=>badge(role(p),'联系 '+e(p.name))).join('')
- const bg=place?.image||img(art.places?.[f.location])
+ const light=Object.entries(art.lighting||{}).findLast(([start,places])=>Number(start)<=g.step&&places?.[f.location])?.[1]
+ const bg=place?.image||img(light?.[f.location])||img(art.places?.[f.location])
  const previous=g.frames[g.step-1]
- const gauges=(d.meters||[]).slice(0,3).map(({name,id})=>{
+ const meters=d.meters||[]
+ const shown=art.activeMeters?meters.filter(x=>f.meters[x.id]||previous?.meters[x.id]):meters.slice(0,3)
+ const gauges=shown.map(({name,id})=>{
    const value=f.meters[id],delta=previous?value-previous.meters[id]:0
+   if(art.activeMeters&&[0,1].includes(value))return '<span>'+e(name)+(value?' ✓':' · 已取消')+'</span>'
    return '<span>'+e(name)+' <b>'+value+'</b>'+(delta?' ('+(delta>0?'+':'')+delta+')':'')+'</span>'
  }).join('')
  const goal=f.goal>0?'<span>'+e(d.unit)+' <b>'+(f.score>=f.goal?'✓ 已达成':f.score+'/'+f.goal)+'</b></span>':''
  const phases=d.cycle?.phases||[]
  const clock=phases.length===d.rounds?e(phases[g.step].name):phases.length?'第 '+(Math.floor(g.step/phases.length)+1)+e(d.cycle.name)+' · '+e(phases[g.step%phases.length].name):'第 '+(g.step+1)+' / '+d.rounds+' 步'
- box.innerHTML='<header><div><small>'+e(d.title)+'</small><b>我是'+e(me.name)+'</b></div><div>'+clock+'<br>'+e(d.resource)+' '+f.energy+'</div></header>'+
+ const heading=portraits&&me.id===d.seat?'<b>'+e(d.title)+'</b>':
+   '<small>'+e(d.title)+'</small><b>'+(portraits?'':'我是')+e(me.name)+'</b>'
+ box.innerHTML='<header><div>'+heading+'</div><div>'+clock+'<br>'+e(d.resource)+' '+f.energy+'</div></header>'+
  '<div class="set">'+image(bg)+'<span class="here">'+e(place?.name||'在途中')+' · '+(near.length?near.length+' 人在场':'独处')+'</span><div class="company">'+(cast||'<div class="alone">'+(f.location<0?'正在赶路':'此刻，只有你')+'</div>')+'</div></div>'+
  (gauges?'<div class="gauges">'+gauges+goal+'</div>':'')+
  '<div class="spoken"></div><div class="rack">'+badge('all','全部')+things+remote+moves+'</div><div class="pickTitle" aria-live="polite"></div><div class="acts"></div>'+
@@ -69,6 +77,7 @@ export function mount(app,d,g){
  const say=(who,line,tag='')=>{
    const row=document.createElement('p')
    row.innerHTML='<b>'+e(who)+'</b> '+(tag?'<em>'+e(tag)+'</em> ':'')+e(line)
+   if(portraits&&tag)row.classList.add('exchange')
    row.dataset.at=when;spoken.append(row)
  }
  if(g.step){
@@ -82,6 +91,23 @@ export function mount(app,d,g){
      if(sent.length){
        when=start*2-1
        say('此前已发',sent.join('、'))
+     }
+   }
+   if(portraits&&turns.every(frame=>frame.location===f.location)){
+     const before=turns[0].present
+     for(const p of d.people){
+       const id=role(p),here=f.present.includes(id)
+       if(id!==g.seat&&here!==before.includes(id))say(p.name,here?'走了进来。':'离开了。')
+     }
+   }
+   if(portraits&&place&&turns[0].location!==f.location){
+     const trace=f.events.findLast(([t,,kind,index])=>{
+       const action=d.actions[index]
+       return t<start&&kind==='task'&&action?.public&&action.place===f.location
+     })
+     if(trace){
+       const [t,i,,index]=trace
+       say(phases[t%phases.length]?.name||'此前',d.people[i].name+' · '+d.actions[index].name)
      }
    }
    const pending=[]
@@ -105,13 +131,21 @@ export function mount(app,d,g){
      if(!action)continue
      const line=heard(d,f.events,t,i,k,a)||(typeof action[['task','ask'].includes(k)?'say':k]==='string'&&action[['task','ask'].includes(k)?'say':k])||action.name
      const tag=({yes:book().labels?.yes||'答复',no:book().labels?.no||'答复',hold:'待确认',ask:'邀请'})[k]||''
+     if(portraits&&line.includes('\n')){
+       const scene=document.createElement('p')
+       scene.className='exchange'
+       scene.dataset.at=when
+       scene.textContent=line
+       spoken.append(scene)
+       continue
+     }
      say(sender.name+(to&&to!==g.seat?' → '+d.people.find(p=>role(p)===to)?.name:''),line,tag)
    }
    for(const row of [...spoken.children].sort((a,b)=>a.dataset.at-b.dataset.at))spoken.append(row)
    for(const {x,t,peer} of pending)if(!current.some(([n,j,k,a,to])=>n>t&&a===x.index&&role(d.people[j])===x.peer&&to===g.seat&&['yes','no','hold'].includes(k)))say('我',peer.name+' · '+d.actions[x.index].name+'，'+(g.step===t+1||d.actions[x.index].holdSteps>1?'还在等回音。':'这次没等到回音。'))
    const unlocked=nodes.filter(x=>x.kind!=='idle'&&!turns[0].choices.some(y=>y.id===x.id))
    const names=[...new Set(unlocked.filter(x=>x.kind==='task'||x.kind==='ask').map(x=>d.actions[x.index].name))]
-   if(!phases[g.step%phases.length]?.replyOnly&&names.length){
+   if(!portraits&&!phases[g.step%phases.length]?.replyOnly&&names.length){
      const row=document.createElement('p')
      row.dataset.at=g.step*2
      row.textContent='现在可以 '
@@ -136,7 +170,7 @@ export function mount(app,d,g){
      quiet.innerHTML='<summary>旁边还有人说话</summary>'+e([...new Set(current.filter(x=>x[2]==='contact').map(x=>d.people[x[1]].name))].join('、'))+' · 没听清内容'
      spoken.append(quiet)
    }
-   if(!spoken.textContent.trim())say('此刻','没有新的消息。')
+   if(!portraits&&!spoken.textContent.trim())say('此刻','没有新的消息。')
  }
  for(const n of left.querySelectorAll('.socialCue'))spoken.append(n.cloneNode(true))
  const acts=box.querySelector('.acts')
@@ -148,7 +182,10 @@ export function mount(app,d,g){
  const pilot=left.querySelector('.pilot:has([data-tour])')||right.querySelector('.pilot')
  if(pilot)acts.append(pilot)
  const notice=right.querySelector('.reply-now')
- if(notice)acts.append(notice)
+ if(notice){
+   if(portraits&&!f.space&&!nodes.some(x=>x.kind==='hold'))notice.textContent='这一步过后，没回的话就错过了。'
+   acts.append(notice)
+ }
  const chooser=right.querySelector('#basket')
  if(chooser)acts.append(chooser)
  for(const n of [...right.querySelectorAll(':scope>.action,:scope>.family')])acts.append(n)
@@ -187,7 +224,7 @@ export function mount(app,d,g){
    }
    box.querySelectorAll('.family').forEach(node=>{node.hidden=!node.querySelector('[data-pick]:not([hidden])');node.open=k!=='all'&&!node.hidden})
    const target=d.people.find(p=>role(p)===k)
-   const desc=target?'与'+target.name+'有关的行动':k.startsWith('item')?'与此物品有关的行动':k.startsWith('to')?'确认前往':k==='all'&&count>=7&&near.some(p=>nodes.some(x=>x.peer===role(p)))?'点人物筛选行动，点「全部」还原':'接下来'
+   const desc=target?'与'+target.name+'有关的行动':k.startsWith('item')?'与此物品有关的行动':k.startsWith('to')?'确认前往':k==='all'&&portraits?'':k==='all'&&count>=7&&near.some(p=>nodes.some(x=>x.peer===role(p)))?'点人物筛选行动，点「全部」还原':'接下来'
    box.querySelector('.pickTitle').textContent=(count?desc+(f.space?' · 选好一起提交':''):'暂时没有相关行动，点「全部」返回')
  }
  box.addEventListener('click',ev=>{

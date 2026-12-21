@@ -267,3 +267,22 @@ dialog.director{width:min(94vw,620px);max-height:88dvh;overflow:auto;border:none
  .theatre .company:has(>.figure:nth-child(4):last-child) .figure{min-width:0}
  .theatre .company:has(>.figure:nth-child(4):last-child) .figure span{padding-inline:3px;overflow-wrap:anywhere}
 }
+.playCover{width:100%;max-height:54svh;object-fit:cover;border-radius:14px}
+.theatre.portraits{--night:#143d43;--paper:#fffbf2;--glow:#ffd9b4}
+.portraits .set{height:clamp(215px,32svh,350px)}
+.portraits .company{gap:5px;padding:0 8px 8px}
+.portraits .figure{min-width:0;max-width:130px;height:66%;justify-content:end}
+.portraits .figure img{position:static;object-fit:cover;object-position:center 32%;border-radius:45% 45% 12px 12px;border:2px solid var(--paper);width:100%;max-width:14svh;min-height:0}
+.portraits .figure span{margin:-8px 0 0;padding:5px 6px;line-height:1.2}
+.portraits .pickTitle:empty{padding:0}
+.portraits .figure[aria-pressed=true] span,.portraits .rack [aria-pressed=true]{background:#ad3e2c;color:white}
+.portraits .rack{flex-wrap:wrap;gap:5px}
+.portraits .rack button{padding:5px 6px;min-height:44px}
+.portraits .rack [data-focus^=to]{background:#e5efea;border-color:transparent}
+.portraits .rack [data-focus^=to][aria-pressed=true]{background:var(--night)}
+.portraits .spoken p+p{margin-top:5px}
+
+.portraits .spoken{max-height:none;overflow:visible;white-space:pre-line}
+.portraits .spoken:empty{display:none}
+.portraits .spoken .exchange{border-left:3px solid #ba503e;background:white;padding:6px 10px}
+.portraits .spoken em{font-size:12px;color:#993f31;font-style:normal}

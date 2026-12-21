@@ -1,6 +1,7 @@
 """Stage one verified workshop for Pages and the optional downloadable kit."""
 from pathlib import Path
 from importlib.metadata import version
+import base64
 import html
 import json
 import shutil
@@ -79,6 +80,34 @@ def stage_route(demos,name="route"):
     return dict(live=True,title=json.loads(raw)["world"]["title"],id=name,sha256=digest(raw))
 
 
+def stage_preview(night, demos, name):
+    folder = HERE / name
+    project = json.loads((HERE / "create/demos" / (name + ".json")).read_bytes())
+    check(project["runtime"] == VERSION, "preview SDK")
+    stage = json.loads((folder / "stage.json").read_bytes())
+    images = {}
+    for file in sorted((folder / "assets").glob("*.webp")):
+        raw = file.read_bytes()
+        check(raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", file.name)
+        images["assets/" + file.name] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+    world = project["world"]
+    check(stage["cover"] in images, "preview cover")
+    for person in world["people"]:
+        check(stage["people"][str(person["id"])]["base"] in images, "portrait")
+    for place in world["places"]:
+        check(stage["places"][str(place["id"])] in images, "backdrop")
+    for start, changes in stage.get("lighting", {}).items():
+        check(0 <= int(start) < world["rounds"], "lighting interval")
+        check(all(path in images for path in changes.values()), "lighting image")
+    project["stage"] = dict(stage, images=images)
+    project["dialogue"] = json.loads((folder / "dialogue.json").read_bytes())
+    output = demos / (name + ".json")
+    write(output, project)
+    (night / name).mkdir()
+    shutil.copyfile(folder / "index.html", night / name / "index.html")
+    return dict(id=name, live=True, unlisted=True, title=world["title"], sha256=digest(output.read_bytes()))
+
+
 def site(manifest, spec):
     night = DIST / "night"
     create = workshop(night, manifest, spec)
@@ -109,6 +138,7 @@ def site(manifest, spec):
         page = page.replace("<!--cast-"+item["id"]+"-->", cast)
     if "horizon" in spec["fields"]["people"]["optional"]:
         catalog.extend(stage_route(demos,k) for k in ("route","tide"))
+    catalog.append(stage_preview(night, demos, "harbor"))
     write(demos / "index.json", catalog)
     check(page.count("<!--root-->")==1 and "<!--cast-" not in page, "landing page markers")
     (night / "index.html").write_text(page, encoding="utf8")

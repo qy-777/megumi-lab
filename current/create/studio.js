@@ -68,7 +68,7 @@ function home(){
  const list=$('featured')
  if(list)fetch('./demos/index.json').then(r=>r.json()).then(entries=>{
   if(!list.isConnected)return
-  list.innerHTML=entries.filter(row=>/^[a-z0-9]+$/i.test(row.id)).map(row=>'<div class="spread"><span>'+e(row.title)+'</span><div class="row"><a href="?demo='+row.id+'&mode=play">试玩</a><a href="?demo='+row.id+'&mode=edit">改编</a></div></div>').join('')
+  list.innerHTML=entries.filter(row=>!row.unlisted&&/^[a-z0-9]+$/i.test(row.id)).map(row=>'<div class="spread"><span>'+e(row.title)+'</span><div class="row"><a href="?demo='+row.id+'&mode=play">试玩</a><a href="?demo='+row.id+'&mode=edit">改编</a></div></div>').join('')
  }).catch(()=>{list.textContent='示例清单暂时无法下载'})
  if(location.search==='?open=1'){
    app.querySelector('[data-do=open]').focus()
@@ -1152,6 +1152,13 @@ async function loadDemo(){
    document.title=d.title+' · MEGUMI Lab'
    if(intent==='edit')return start(d,null,'world',true,null,script)
    preparing()
+   if(script.stage?.images?.[script.stage.cover]){
+     const cover=document.createElement('img')
+     cover.src=script.stage.images[script.stage.cover]
+     cover.alt=d.title
+     cover.className='playCover'
+     app.querySelector('.lead').prepend(cover)
+   }
    const next={...initFor(d),package:true}
    if(query.has('seat')){
       const seat=query.get('seat')
