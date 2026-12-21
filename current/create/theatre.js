@@ -110,6 +110,8 @@ export function mount(app,d,g){
      }
    }
    if(portraits&&turns.every(frame=>frame.location===f.location)){
+     // Presence is observed after the actions that led to this frame.
+     if(narrative)when=g.step*2
      const before=turns[0].present
      for(const p of d.people){
        const id=role(p),here=f.present.includes(id)
@@ -281,7 +283,7 @@ export function mount(app,d,g){
  if(alarm&&g.step===alarm.at&&!g.fork&&!g.tour&&!f.space&&g.step===g.path.length&&Array.isArray(alarm.choices)){
    const panel=document.createElement('section')
    panel.className='wake'
-   panel.innerHTML='<b>闹钟定在几点？</b><small>睡着时会等待，遇到需要答复的事会停下来。</small>'
+   panel.innerHTML='<b>闹钟定在几点？</b><small>闹钟响前自动等待，有人等你答复时会提前醒来。</small>'
    for(const c of alarm.choices){
      if(!Number.isInteger(c.wake)||c.wake<g.step||c.wake>=d.rounds)continue
      const button=document.createElement('button')
@@ -290,6 +292,7 @@ export function mount(app,d,g){
      panel.append(button)
    }
    if(panel.querySelector('button')){
+     for(const child of box.children)if(!child.matches('header'))child.inert=true
      box.append(panel)
    }
  }
@@ -323,7 +326,12 @@ export function reunion(d,g){
  for(const person of d.people){
    const peer=role(person),time=met.get(peer)
    if(!accepted.has(peer))continue
-   if(time!==undefined)lines.push(person.name+' · '+(d.cycle?.phases[time]?.name||'结束时')+' 在'+place.name+'碰面')
+   if(time!==undefined){
+     let slot=time
+     while(slot>rule.from&&d.cycle?.phases[slot]?.replyOnly)slot--
+     const when=d.cycle?.phases[slot]?.name||'结束时'
+     lines.push(person.name+' · '+when+' 在'+place.name+'碰面'+(slot>rule.from?'，比约好的时间晚':''))
+   }
    else if(g.frames[g.step].meters[accepted.get(peer)]>0)lines.push(person.name+' · 约好了，没在'+place.name+'碰面')
  }
  return '<p><b>赴约记录</b><br>'+(lines.map(e).join('<br>')||'没有仍然有效的约定。')+'</p>'

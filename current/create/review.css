@@ -76,3 +76,5 @@
 .theatre .wake b{font-size:24px}
 .theatre .wake small{color:#dde6f3}
 .theatre .wake button{min-height:52px;font-size:20px;font-variant-numeric:tabular-nums;background:#fff6df;color:#14263d}
+.sleeping .theatre{display:none}
+.sleeping::before{content:'闹钟响前，继续等一会儿……';display:block;text-align:center;padding:20vh 8%;background:#132137;color:#fff6df;border-radius:14px}

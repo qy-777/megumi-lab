@@ -570,7 +570,7 @@ async function compute(next,after='play',docToCheck=doc,dialogue=null){
    while(next.path.length<result.frames.length-1){next.autos[next.path.length]='被动';next.path.push('idle')}
    next.step=next.path.length;next.flow=false
  }
- if(next.twist){next.captions=[];next.step=doc.rounds;next.twist=null;next.fork=null;next.reports=[];next.autos=[]}
+ if(next.twist){next.captions=[];next.step=doc.rounds;next.twist=null;next.fork=null;next.reports=[];next.autos=(next.autos||[]).slice(0,next.path.length-1)}
  game={...next,screening:false,history:null,revealed:null,disclosed:null,...result,step:next.step??next.path.length}
  playView()
 }
@@ -1024,16 +1024,21 @@ app.onclick=async ev=>{
     const wake=Number(k.wake)
     const panel=app.querySelector('.wake')
     if(!panel||!Number.isInteger(wake)||wake>doc.rounds)return
+    for(const child of panel.parentElement.children)child.inert=false
     panel.remove()
-    while(game.step<wake){
-      const frame=game.frames[game.step]
-      if(!frame.choices.some(x=>x.kind==='idle')||frame.choices.some(x=>!['idle','task','ask','move'].includes(x.kind)))break
-      const values=report(),before=game
-      if(!values)break
-      await submit('idle',values,'熟睡')
-      if(game===before||game.step<=before.step)break
-      for(let i=before.step;i<Math.min(game.step,wake);i++)game.autos[i]='熟睡'
-    }
+    app.classList.add('sleeping')
+    try{
+      while(game.step<wake){
+        const frame=game.frames[game.step]
+        if(!frame.choices.some(x=>x.kind==='idle')||frame.choices.some(x=>!['idle','task','ask','move'].includes(x.kind)))break
+        const values=report(),before=game
+        if(!values)break
+        await submit('idle',values,'熟睡')
+        if(game===before||game.step<=before.step)break
+        for(let i=before.step;i<Math.min(game.step,wake);i++)game.autos[i]='熟睡'
+      }
+    }finally{app.classList.remove('sleeping')}
+    if(game.step<wake)notify('还没到闹钟响的时候，有事需要你决定。')
     return
   }
   if((k.pick||k.reply)&&!game.eye){
