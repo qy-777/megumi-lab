@@ -89,6 +89,21 @@ const root=process.argv[2]||'http://127.0.0.1:19438/'
      assert.equal(visits[0],Math.max(18,wake+1))
      console.log('wake',wake,'first meeting',visits[0])
    }
+   if(invite===true&&wake===16){
+     await p.getByText('逐步回看 · 收支、目标与高级记录',{exact:true}).click()
+     await p.locator('.rewind>summary').click()
+     await p.locator('.rewind [data-frame="20"]').click()
+     await p.locator('[data-photo="false"]').click()
+     assert.match(await p.locator('.dawn').innerText(),/不交作业/)
+     await p.locator('.drawer>summary').click()
+     await p.locator('.rewind>summary').click()
+     await p.locator('.rewind [data-frame="16"]').click()
+     await p.locator('[data-wake="20"]').click()
+     await p.waitForFunction(()=>window.seen.at(-1).turn===20)
+     await p.locator('[data-photo="true"]').click()
+     assert.match(await p.locator('.dawn').innerText(),/咔嚓/)
+     console.log('rewound morning and alarm')
+   }
    assert.deepEqual(errors,[])
    console.log(seed,'complete')
   }
